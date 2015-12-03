@@ -9,7 +9,7 @@
 * [FAQ][FAQ]
 
 [home]: https://github.com/Microsoft/MIMWAL/wiki
-[activities]: https://github.com/Microsoft/MIMWAL/Activities
+[activities]: https://github.com/Microsoft/MIMWAL/wiki/Activities
 [functions]: https://github.com/Microsoft/MIMWAL/wiki/Functions
 [lookups]: https://github.com/Microsoft/MIMWAL/wiki/Lookups
 [deployment]: https://github.com/Microsoft/MIMWAL/wiki/deployment
