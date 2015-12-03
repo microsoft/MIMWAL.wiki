@@ -1,7 +1,7 @@
 Activities
 
 * [Add Delay][AddDelayActivity] - Add delay in workflow processing
-* [Create Resources][CreateResourcesActivity] - Create new MIM resources
+* [Create Resource][CreateResourceActivity] - Create new MIM resources
 * [Delete Resources][DeleteResourcesActivity] - Delete existing MIM resources
 * [Generate Unique Value][GenerateUniqueValueActivity] - Generate unique value for use in attributes
 * [Request Approval][RequestApprovalActivity] - Request Approval during authorization phase
@@ -12,7 +12,7 @@ Activities
 
 
 [AddDelayActivity]: https://github.com/Microsoft/MIMWAL/wiki/Add-Delay-Activity
-[CreateResourcesActivity]: https://github.com/Microsoft/MIMWAL/wiki/Create-Resources-Activity
+[CreateResourceActivity]: https://github.com/Microsoft/MIMWAL/wiki/Create-Resource-Activity
 [DeleteResourcesActivity]: https://github.com/Microsoft/MIMWAL/wiki/Delete-Resources-Activity
 [GenerateUniqueValueActivity]: https://github.com/Microsoft/MIMWAL/wiki/Generate-Unique-Value-Activity
 [RequestApprovalActivity]: https://github.com/Microsoft/MIMWAL/wiki/Request-Approval-Activity
