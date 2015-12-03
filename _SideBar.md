@@ -8,14 +8,14 @@
 * [Troubleshooting][troubleshooting]
 * [FAQ][FAQ]
 
-[home]: https://github.com/JefTek/MIMWALDocs/wiki
-[activities]: https://github.com/JefTek/MIMWALDocs/wiki/Activities
-[functions]: https://github.com/JefTek/MIMWALDocs/wiki/Functions
-[lookups]: https://github.com/JefTek/MIMWALDocs/wiki/Lookups
-[deployment]: https://github.com/JefTek/MIMWALDocs/wiki/deployment
-[scenarios]: https://github.com/JefTek/MIMWALDocs/wiki/Scenarios
-[troubleshooting]: https://github.com/JefTek/MIMWALDocs/wiki/troubleshooting
-[FAQ]: https://github.com/JefTek/MIMWALDocs/wiki/FAQ
+[home]: https://github.com/Microsoft/MIMWAL/wiki
+[activities]: https://github.com/Microsoft/MIMWAL/Activities
+[functions]: https://github.com/Microsoft/MIMWAL/wiki/Functions
+[lookups]: https://github.com/Microsoft/MIMWAL/wiki/Lookups
+[deployment]: https://github.com/Microsoft/MIMWAL/wiki/deployment
+[scenarios]: https://github.com/Microsoft/MIMWAL/wiki/Scenarios
+[troubleshooting]: https://github.com/Microsoft/MIMWAL/wiki/troubleshooting
+[FAQ]: https://github.com/Microsoft/MIMWAL/wiki/FAQ
  
 
 
