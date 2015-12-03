@@ -18,5 +18,5 @@ Activities
 [RequestApprovalActivity]: https://github.com/Microsoft/MIMWAL/wiki/Request-Approval-Activity
 [RunPowerShellScriptActivity]: https://github.com/Microsoft/MIMWAL/wiki/Run-PowerShell-Script-Activity
 [SendEmailNotificationActivity]: https://github.com/Microsoft/MIMWAL/wiki/Send-Email-Notification-Activity
-[UpdateResourcesActivity]: https://github.com/Microsoft/MIMWAL/Update-Resources-Activity
-[VerifyRequestActivity]: https://github.com/Microsoft/MIMWAL/Verify-Request-Activity
+[UpdateResourcesActivity]: https://github.com/Microsoft/MIMWAL/wiki/Update-Resources-Activity
+[VerifyRequestActivity]: https://github.com/Microsoft/MIMWAL/wiki/Verify-Request-Activity
