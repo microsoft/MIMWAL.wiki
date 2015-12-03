@@ -12,11 +12,11 @@ Activities
 
 
 [AddDelayActivity]: https://github.com/Microsoft/MIMWAL/wiki/Add-Delay-Activity
-[CreateResourcesActivity]: https://github.com/Microsoft/MIMWAL/wiki/Create-Resource-Activity
-[DeleteResourcesActivity]: https://github.com/Microsoft/MIMWAL/wiki/Delete-Resource-Activity
+[CreateResourcesActivity]: https://github.com/Microsoft/MIMWAL/wiki/Create-Resources-Activity
+[DeleteResourcesActivity]: https://github.com/Microsoft/MIMWAL/wiki/Delete-Resources-Activity
 [GenerateUniqueValueActivity]: https://github.com/Microsoft/MIMWAL/wiki/Generate-Unique-Value-Activity
 [RequestApprovalActivity]: https://github.com/Microsoft/MIMWAL/wiki/Request-Approval-Activity
 [RunPowerShellScriptActivity]: https://github.com/Microsoft/MIMWAL/wiki/Run-PowerShell-Script-Activity
 [SendEmailNotificationActivity]: https://github.com/Microsoft/MIMWAL/wiki/Send-Email-Notification-Activity
-[UpdateResourcesActivity]: https://github.com/Microsoft/MIMWAL/Update-Resource-Activity
+[UpdateResourcesActivity]: https://github.com/Microsoft/MIMWAL/Update-Resources-Activity
 [VerifyRequestActivity]: https://github.com/Microsoft/MIMWAL/Verify-Request-Activity
