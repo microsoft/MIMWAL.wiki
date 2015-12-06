@@ -9,9 +9,9 @@ The WAL is a powerful solution accelerator for MIM / FIM that provides foundatio
  * UI Framework for Building Custom Workflow Activities
  * Activity Tracing and Logging
  
-# Supported MIM Service Versions
- * ForeFront Identity Manager (FIM) 2010 R2 - 4.1.3496+
- * Microsoft Identity Manager (MIM) 2016 - 4.3.1935+
+# Supported Product Versions
+ * ForeFront Identity Manager (FIM) 2010 R2 - 4.1.3496 and above.
+ * Microsoft Identity Manager (MIM) 2016 - 4.3.1935 and above.
 
 # Documentation
 For more details and information on utilizing the MIMWAL please refer to the documentation in the [MIMWAL Wiki](https://github.com/Microsoft/MIMWAL/wiki)
