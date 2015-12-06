@@ -1,11 +1,12 @@
 # MIMWAL
-The MIMWAL is a Workflow Activity Library (WAL) for building complex Workflows in the Microsoft Identity Manager (MIM) 2016 and Forefront Identity Manager (FIM) 2010 R2 solution.
+The MIMWAL is a Workflow Activity Library (WAL) for building complex workflows in the Microsoft Identity Manager (MIM) 2016 and Forefront Identity Manager (FIM) 2010 R2 solution.
 
 The WAL is a powerful solution accelerator for MIM / FIM that provides foundational activities which can be combined to create complex workflows to implement business processes within a MIM / FIM solution simply by configuration instead of coding for days and months.
 
 # Features
- * Workflow Activities
- * Workflow Functions
+ * Building-block Workflow Activities
+ * Rich Library of Workflow Functions
+ * UI Framework for Building Custom Workflow Activities
  * Activity Tracing and Logging
  
 # Supported MIM Service Versions
