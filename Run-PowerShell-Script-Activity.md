@@ -2,7 +2,7 @@
 
 The Run PowerShell activity allows you to run PowerShell Script, and return values from the activity to use in child activities.
 
-### General Settings
+### Settings
 ![Run PowerShell Script - Settings](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityRunPowerShellScript02.png)
 
 #### Activity Display Name
