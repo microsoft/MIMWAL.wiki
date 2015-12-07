@@ -57,6 +57,10 @@ The WAL offers full support for the delta parameter and leverages it to provide 
 * [//Delta/ExplicitMember/Removed]
 * [//Delta/ExplicitMember/Added/DisplayName]
 * [//Delta/ExplicitMember/Removed/DisplayName]
+* [//Delta/ExplicitMember/Added/Manager/DisplayName]
+* [//Delta/ExplicitMember/Removed/Manager/CostCenter/CostCenterCode]
+
+
 
 ### Effective
 
