@@ -4,6 +4,7 @@
 * [Activity Advanced Features][ActivityAdvancedFeatures]
 * [Functions][functions]
 * [Lookups][lookups]
+* [Variables][variables]
 * [Deployment][deployment]
 * [Scenarios][scenarios]
 * [Troubleshooting][troubleshooting]
