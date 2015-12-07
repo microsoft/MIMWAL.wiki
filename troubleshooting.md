@@ -1,0 +1,1 @@
+* Attribute names are case-sensitive in all expressions
