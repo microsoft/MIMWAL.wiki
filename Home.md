@@ -5,12 +5,13 @@ The WAL is a powerful solution accelerator for MIM / FIM that provides foundatio
 
 # Features
  * Building-block Workflow Activities
+ * Conditional Execution Capability for Building-block Activities
+ * Deep Resolution Capability for FIM Lookup Grammar
  * Rich Library of Workflow Functions
- * UI Framework for Building Custom Workflow Activities
- * Activity Tracing and Logging
+ * UI Framework for Building Additional Custom Workflow Activities
  
 # Supported Product Versions
- * ForeFront Identity Manager (FIM) 2010 R2 - 4.1.3496 and above.
+ * Forefront Identity Manager (FIM) 2010 R2 - 4.1.3496 and above.
  * Microsoft Identity Manager (MIM) 2016 - 4.3.1935 and above.
 
 # Documentation
