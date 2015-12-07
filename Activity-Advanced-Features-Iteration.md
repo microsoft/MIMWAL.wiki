@@ -6,6 +6,10 @@ The iteration is equivalent to a ForEach concept, where the activity will evalua
 
 ![Advanced Feature Iteration](https://github.com/Microsoft/MIMWAL/wiki/images/AFIteration01.png)
 
+## Supported Activities
+* Create Resource
+* Update Resources
+
 ## Notes
 
 ## Examples
