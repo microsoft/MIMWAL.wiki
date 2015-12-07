@@ -1,6 +1,7 @@
 # MIM WAL Docs
 * [Home][home]
 * [Activities][activities]
+* [Activity Advanced Features][ActivityAdvancedFeatures]
 * [Functions][functions]
 * [Lookups][lookups]
 * [Deployment][deployment]
@@ -16,6 +17,7 @@
 [scenarios]: https://github.com/Microsoft/MIMWAL/wiki/Scenarios
 [troubleshooting]: https://github.com/Microsoft/MIMWAL/wiki/troubleshooting
 [FAQ]: https://github.com/Microsoft/MIMWAL/wiki/FAQ
+[ActivityAdvancedFeatures]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Advanced-Features
  
 
 
