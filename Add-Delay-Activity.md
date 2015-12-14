@@ -11,17 +11,17 @@ Optional. Name of the activity to be displayed on the MIMWAL workflow designer.
 
 #### Activity Execution Condition
 
-Optional. The condition which must be satisfied to for execution of this activity's core task (i.e. pause execution). This can be any WAL function expression resolving to a boolean value.
+Optional. The condition which must be satisfied to for execution of this activity's core task (i.e. pause workflow execution). This can be any WAL function expression resolving to a boolean value.
 
 #### Timeout Duration
 
-Required. A `Timespan` string (e.g. "00:30:00") or a WAL expression returning a `Timespan` value (e.g `DateTimeSubtract([//Target/EmployeeStartDate], [//Request/CreatedDate])`).
+Required. A `Timespan` string (e.g. "00:30:00") or a WAL expression returning a `Timespan` value (e.g. `DateTimeSubtract([//Target/EmployeeStartDate], [//Request/CreatedDate])`).
 
 ### Notes
 
-Use this activity to introduce a delay in your workflow instead of a [Run PowerShell Script][RunPowerShellScriptActivity] activity with a PowerShell script containing a Start-Sleep command as the workflow thread execution is not blocked for the entire duration of sleep.
+Use this activity to introduce a delay in your workflow instead of a [Run PowerShell Script][RunPowerShellScriptActivity] activity executing a PowerShell script containing a Start-Sleep command as the sleep command in the PowerShell script blocks the workflow thread for the entire duration of sleep.
 
-Use this activity to in conjunction with the transition into or out of a Temporal Set to perform processing at a precise time.
+Use this activity to in conjunction with a transition into or out of a Temporal Set to perform processing at a precise time.
 
 ### Examples
 
