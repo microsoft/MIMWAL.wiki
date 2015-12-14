@@ -2,7 +2,7 @@
 
 The Add Delay activity is used to pause the workflow execution for the specified timeout duration. The runtime behaviour is similar to the DelayActivity workflow activity of the .NET Framework 3.5 Workflow Foundation. 
 
-### General Settings
+### Activity UI
 ![Add Delay - General Settings](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityAddDelay01.png)
 
 #### Activity Display Name
@@ -17,7 +17,7 @@ Optional. The condition which must be satisfied to for execution of this activit
 
 Required. A `Timespan` string (e.g. "00:30:00") or a WAL expression returning a `Timespan` value (e.g. `DateTimeSubtract([//Target/EmployeeStartDate], [//Request/CreatedDate])`).
 
-### Notes
+### Implementation Notes
 
 Use this activity to introduce a delay in your workflow instead of a [Run PowerShell Script][RunPowerShellScriptActivity] activity executing a PowerShell script containing a Start-Sleep command as the sleep command in the PowerShell script blocks the workflow thread for the entire duration of sleep.
 
