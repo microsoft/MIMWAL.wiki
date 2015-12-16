@@ -1,6 +1,6 @@
 ### Overview
 
-The Run PowerShell activity allows you to run a PowerShell 2.0 script and return script output to the executing workflow to be consumed in the subsequent child activities.
+The Run PowerShell Script activity allows you to run a PowerShell 2.0 script and optionally return the script output to the executing workflow for consumption in the subsequent activities.
 
 ### Activity UI
 
@@ -8,13 +8,13 @@ The Run PowerShell activity allows you to run a PowerShell 2.0 script and return
 
 #### Activity Display Name
 
-Optional. Name of the activity to be displayed on the MIMWAL workflow designer.
+Optional. Name of the activity to be displayed on the MIM / FIM workflow designer.
 
 #### Advanced Features
 
 ##### Activity Execution Condition
 
-Optional. The condition which must be satisfied to for execution of this activity's core task (i.e. run the PowerShell script). This can be any WAL function expression resolving to a boolean value.
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. run the PowerShell script). This can be any WAL function expression resolving to a boolean value.
 
 ##### PowerShell Script User
 
@@ -84,21 +84,40 @@ Optional. Specifies how the script output should be processed. The available opt
 * Single Value
 * Table of Values
 
-The activity can capture a return value from the PowerShell script and publish it to a lookup. Alternatively, the PowerShell script may return a Hashtable of named values which can be published to the workflow data dictionary `WorkflowData` using corresponding key names.
+The activity can capture a return value from the PowerShell script and publish it to a lookup. Alternatively, the PowerShell script may return a `Hashtable` of key-value pairs which can be published to the workflow data dictionary `WorkflowData` using corresponding key names.
 
-It should be noted that, in contrast to a "return statement" in a C# function, the return value from a PowerShell script / function is not necessarily what is returned by a return statement. Hence, output from any command or function that is not the intended return value from the script should be ignored ("void"ed) or thrown away ("Out-Null"ed) so that it does not piped to the output stream which is what is "returned" by the script.
+It should be noted that, in contrast to a "return statement" in a C# function, the return value from a PowerShell script / function is not necessarily what is returned by a return statement. Hence, output from any command or function that is not the intended return value from the script should be ignored (`void`ed) or thrown away (`Out-Null`ed) so that it does not get piped to the output stream that is what is "returned" by the script.
 
 ##### Return Value Lookup
 
 Required when "Single Value" option is selected for Script Return Type. When this option is selected, the script return value is published to the specified WAL Lookup expression. 
 
-### Implementation Notes
+### Implementation Guidance
 
-With great power comes great responsibility :).The RunPowerShellScript activity is a "catch_all" activity in WAL. However, due to the obvious performance implications and the possibility of session throttling implemented by the remote systems such as Exchange, Lync/Skype, etc., use of this activity should be avoided in production environments and particularly so in large scale, high-transaction implementations. Instead you should look at exploiting other native WAL activities or take a Management Agent based approach as much as possible. If you think you can avoid the use of RunPowerShellScript activity if a feature were added to WAL, please submit a feature request to the WAL project team.
+The RunPowerShellScript activity is a "catch_all" activity in WAL as anything can be scripted and executed with other native WAL activities fall short. With great power comes great responsibility :). Due to the obvious performance implications and the possibility of failures due to session throttling implemented by the remote systems such as Exchange, Lync/Skype, etc., use of this activity should be avoided in production environments and particularly so in large scale, high-transaction implementations. Instead you should look at exploiting other native WAL activities or take a Management Agent based approach as much as possible. If you think you can avoid the use of RunPowerShellScript activity if a feature were added to WAL, please post the feedback on the WAL project forum.
 
 The RunPowerShellScript activity has no way of knowing which errors in your script are terminating errors and which ones can simply be ignored. To be safe than sorry, the activity will treat any errors as fatal errors and abort the workflow. Hence when developing your script take a "pessimistic" approach to the script development and test for the success of a command before issuing the command in your script.
 
-All MIM/FIM workflows run in a .NET Framework 3.5 runtime. This .NET runtime environment cannot execute scripts and command-lets that need PowerShell 3.0 or above runtime. If there is a need to execute a script containing PowerShell 3.0+ command-lets, they can be run out-of-process. e.g. using PowerShell Remoting or launching a new "powershell.exe" session using `Start-Process` command-let.
+All MIM/FIM workflows run in a .NET Framework 3.5 runtime. This is a product limitation. This .NET runtime environment cannot execute scripts and command-lets that need PowerShell 3.0 or above runtime. If there is a need to execute a script containing PowerShell 3.0+ command-lets, they can be made to run in a separate process to avoid the product limitation. e.g. using PowerShell Remoting or launching a new "powershell.exe" session using `Start-Process` command-let. An example of later technique is given below:
+
+```PowerShell
+&lt;#
+This script is not instrumented and there is absolutely no error handling
+#&gt;
+
+param
+(
+	[parameter(mandatory = $true)] $AccountName
+)
+
+function DeleteUserAndLeafObjects()
+{
+	# TODO: Redirect StdOut and StdErr and instrument any errors
+	Start-Process 'powershell.exe' -ArgumentList '-NonInteractive -Version "3.0" -Command 	"{ Get-ADUser $AccountName | Remove-ADObject –Recursive }"'
+}
+
+DeleteUserAndLeafObjects
+```
 
 The RunPowerShellScript activity passes the activity execution context as session variables AECWorkflowInstanceId, AECRequestId, AECActorId, AECTargetId and AECWorkflowDefinitionId). It also set ProgressPreference, DebugPreference and VerbosePreference as per trace levels in the app.config file of FIMService. It is recommended that you instrument your scripts using this information so that the workflow can be traced end-to-end. This is demonstrated in the sample script `RunPSLoggingSample.ps1` copied to the "SolutionOutput" folder.
 
