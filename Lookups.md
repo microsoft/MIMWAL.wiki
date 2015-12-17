@@ -87,6 +87,19 @@ For activities with built-in query capabilities, this lookup parameter is used t
 * [//Queries/Key/Manager/DisplayName]
 
 ### Request
+
+#### Description
+
+Resolution behavior is similar to FIM's native behavior, with added support for deep resolution against multivalued reference values.
+
+#### Notes
+#### Examples
+* [//Request]
+* [//Request/CreatedDate]
+* [//Request/Creator/DisplayName]
+* [//Request/Creator/Manager/DisplayName]
+* [//Request/RequestParameter]
+ 
 ### Requestor
 ### RequestParameter
 #### Description
@@ -125,6 +138,6 @@ Resolution behavior is similar to MIM's native behavior, with added support for 
 
 ### Lookup Chart
 | Parameter | Examples | Notes |
-| Request | [//Request][//Request/CreatedDate][//Request/Creator/DisplayName][//Request/Creator/Manager/DisplayName][//Request/RequestParameter] | Resolution behavior is similar to FIM's native behavior, with added support for deep resolution against multivalued reference values. |
+| Request | |
 | Requestor | [//Requestor][//Requestor/DisplayName][//Requestor/Manager/DisplayName] | Resolution behavior is similar to MIM's native behavior, with added support for deep resolution against multivalued reference values. |
 | WorkflowData | [//WorkflowData/Key][//WorkflowData/Key/DisplayName][//WorkflowData/Key/Manager/DisplayName] |    |
