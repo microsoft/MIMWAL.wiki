@@ -14,6 +14,7 @@
 * Value
 * WorkflowData
 
+**Note:**  Variables ($VariableName) are not used in Lookups
 
 ### Approvers
 
@@ -101,6 +102,17 @@ Resolution behavior is similar to FIM's native behavior, with added support for 
 * [//Request/RequestParameter]
  
 ### Requestor
+#### Description
+
+Resolution behavior is similar to MIM's native behavior, with added support for deep resolution against multivalued reference values.
+
+#### Notes
+
+#### Examples
+* [//Requestor]
+* [//Requestor/DisplayName]
+* [//Requestor/Manager/DisplayName]
+
 ### RequestParameter
 #### Description
 Resolution behavior is identical to MIM's native behavior. Only AllChangesAuthorizationTable and AllChangesActionTable are valid lookups.
@@ -139,5 +151,5 @@ Resolution behavior is similar to MIM's native behavior, with added support for 
 ### Lookup Chart
 | Parameter | Examples | Notes |
 | Request | |
-| Requestor | [//Requestor][//Requestor/DisplayName][//Requestor/Manager/DisplayName] | Resolution behavior is similar to MIM's native behavior, with added support for deep resolution against multivalued reference values. |
+| Requestor |  |
 | WorkflowData | [//WorkflowData/Key][//WorkflowData/Key/DisplayName][//WorkflowData/Key/Manager/DisplayName] |    |
