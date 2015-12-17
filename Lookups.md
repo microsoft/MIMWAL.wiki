@@ -147,9 +147,3 @@ Resolution behavior is similar to MIM's native behavior, with added support for 
 * [//WorkflowData/Key]
 * [//WorkflowData/Key/DisplayName]
 * [//WorkflowData/Key/Manager/DisplayName]
-
-### Lookup Chart
-| Parameter | Examples | Notes |
-| Request | |
-| Requestor |  |
-| WorkflowData | [//WorkflowData/Key][//WorkflowData/Key/DisplayName][//WorkflowData/Key/Manager/DisplayName] |    |
