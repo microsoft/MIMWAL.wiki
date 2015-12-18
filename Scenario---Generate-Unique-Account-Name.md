@@ -2,7 +2,8 @@
 
 **Generate Unique Value (Account Name):**This workflow is used to create a Unique Value to be set as the value of the Account Name in the FIM Portal which will then be used to during the provisioning of the user in Active Directory. This Workflow performs a look up using an LDAP Query to AD as well as within the FIMService DB itself for all users to determine if the value that is being created is unique. When using the Generate Unique Value workflow activity you have the option to perform the LDAP Query as it is not required to create a unique value but if you are creating users or resources for an external data source. Such as AD it would be recommended to add the LDAP Query, without the query you will create an object with the value to be used for Account Name in the FIM Portal (FIMService DB) as unique but there is no guarantee that the value will be unique in the Data source that this object will be provisioned to even if all users are believed to be in the portal. Additionally I would add this workflow activity as part of a workflow that is used when creating new users, this is to ensure Workflow integrity and controlling order of operations.
 
-
+![Scenarion Generate Unique Account Name 1](https://github.com/Microsoft/MIMWAL/wiki/images/Scenario-GUAWFPrt1.png) 
+![Scenarion Generate Unique Account Name 2](https://github.com/Microsoft/MIMWAL/wiki/images/Scenario-GUAWFPrt2.png) 
 
 | Generate Unique Value |   |
 | --- | --- |
