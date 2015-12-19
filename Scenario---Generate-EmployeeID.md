@@ -14,7 +14,7 @@ _**Employee ID Generator**_
   - Set the Value of the Employee ID of the new Employee Resource Object with a value you wish to start the Employee ID Generator from.
 8. Create an All Employee Objects Set
 
-+![Scenario Generate Employee ID 1](https://github.com/Microsoft/MIMWAL/wiki/images/Scenario_EmpIDGen_1.png)
+![Scenario Generate Employee ID 1](https://github.com/Microsoft/MIMWAL/wiki/images/Scenario_EmpIDGen_1.png)
 
 ![Scenario Generate Employee ID 2](https://github.com/Microsoft/MIMWAL/wiki/images/Scenario_EmpIDGen_2.png)
 ![Scenario Generate Employee ID 3](https://github.com/Microsoft/MIMWAL/wiki/images/Scenario_EmpIDGen_3.png)
