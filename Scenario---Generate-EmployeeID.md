@@ -1,4 +1,4 @@
-- Employee ID Generator
+_**Employee ID Generator**_
 
 **Employee ID Generator:** The Employee ID Generator uses a combination of Update Resource and Generate Unique Value Workflow Activities. This particular Workflow requires your FIM Environment to have a Resource in your FIM Environment called "Employee" as well as a custom Attribute Called "EmployeeID" If you need to assistance creating the "Employee" Resource or Creating and Binding Attributes within the FIM / MIM Portal, there are examples located on [the Connector Space Blog](http://blogs.msdn.com/b/connector_space/)
 
@@ -14,7 +14,7 @@
   - Set the Value of the Employee ID of the new Employee Resource Object with a value you wish to start the Employee ID Generator from.
 8. Create an All Employee Objects Set
 
-![Scenario Generate Employee ID 1](https://github.com/Microsoft/MIMWAL/wiki/images/Scenario_EmpIDGen_1.png)
++![Scenario Generate Employee ID 1](https://github.com/Microsoft/MIMWAL/wiki/images/Scenario_EmpIDGen_1.png)
 
 ![Scenario Generate Employee ID 2](https://github.com/Microsoft/MIMWAL/wiki/images/Scenario_EmpIDGen_2.png)
 ![Scenario Generate Employee ID 3](https://github.com/Microsoft/MIMWAL/wiki/images/Scenario_EmpIDGen_3.png)
