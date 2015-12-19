@@ -22,7 +22,7 @@ The type of function is determined by it's output format.  Some functions return
 * [RegexMatch][RegexMatchFunction]
 
 ### Value Functions
-* [Add][AddFunction] - Adds two numbers together.
+* [Add][AddFunction]
 * [BitAnd][BitAndFunction]
 * [BitNot][BitNotFunction]
 * [BitOr][BitOrFunction]
