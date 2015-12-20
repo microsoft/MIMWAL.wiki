@@ -1,0 +1,2 @@
+* [Generate Unique Account Name](https://github.com/Microsoft/MIMWAL/wiki/Scenario---Generate-Unique-Account-Name)
+* [Generate Employee ID](https://github.com/Microsoft/MIMWAL/wiki/Scenario---Generate-EmployeeID)
