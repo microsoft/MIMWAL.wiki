@@ -1,4 +1,4 @@
-### Description
+### Overview
 
 The Add Delay activity is used to pause the workflow execution for the specified timeout duration. The runtime behaviour is similar to the DelayActivity workflow activity of the .NET Framework 3.5 Workflow Foundation. 
 
