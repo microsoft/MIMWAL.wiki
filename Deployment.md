@@ -16,10 +16,20 @@
 	* OR 
 * Download the source code: https://github.com/Microsoft/MIMWAL/archive/master.zip and extract it on to C:\ (or any other) drive.
 	> **Important**. Before extracting the downloaded zip file, UNBLOCK the zip file by right clicking on the file and in the properties dialogue clicking the ‘UNBLOCK’ button.
+	
 * Replace the **WAL.snk** file **with your own** strong name key. It is recommended that you keep the filename same as WAL.snk so as to avoid making any changes to the solution / project settings. To generate your own strong name key, you can use the sn.exe –k command from the “Source\Scripts” folder with output file path specified as ..\WAL.snk: ``sn.exe -k ..\WAL.snk``.
 	> **Note**. If you have already deployed a previous version of WAL in production, it is strongly recommended that you do not generate a new strong name key file, but instead reuse the existing one.
 	
 ![Deploy - Build - SigningKeyGeneration](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-Build-SigningKeyGeneration01.png)
+
+* Ensure that the referenced assemblies are copied / placed in the "src\ReferencedAssemblies" folder:
+	* ReferencedAssemblies\
+		* System.Management.Automation.dll
+	* ReferencedAssemblies\4.1.3496.0
+		* Microsoft.IdentityManagement.WebUI.Controls.dll
+		* Microsoft.IdentityManagement.WFExtensionInterfaces.dll
+		* Microsoft.ResourceManagement.dll
+		* Microsoft.ResourceManagement.WorkflowContract.dll
 
 * Open the WAL.sln solution from the "src" folder and compile it in the "Release" mode (and NOT "Debug" mode) using "BUILD | Rebuild Solution" menu. All the files needed to complete the deployment of WAL get copied to the “src\SolutionOutput” folder as part of Post Build Event.
 
@@ -31,6 +41,8 @@
 
 
 ### Deploy
+
+> **Important**: Do not deploy a newer of WAL directly in production before testing all your existing WAL workflows thoroughly in a DEV / TEST environment.
 
 * Copy the content of "src\SolutionOutput" folder to a local folder on the MIM / FIM Service and Portal servers.
 * Open an administrative command prompt and execute `Register.ps1` script to on each of your MIM / FIM Service as well as MIM / FIM Portal server specifying the name of the IIS Website as the PortalSiteName parameter. e.g. `.\Register.ps1 -PortalSiteName "FIM Portal"`
@@ -48,9 +60,9 @@
 > **Note**:
 > If you get any access denied errors from FIM Service during the creation of AIC's, you may have forgotten to correct the typo "IsAuthoriztionActivity" to "IsAuthorizationActivity" in the built-in MPR called "Administration: Administrators control configuration related resources".
 > 
-> WAL supports ETW tracing. When you collect the ETW traces for Microsoft.ResourceManagement.Service, it will collect it for WAL as well. ETW tracing at verbose trace level is enabled by default for Microsoft.ResourceManagement.Service and hence for WAL. For the ongoing production operations, it is recommended that you turn off ETW tracing and turn it on only when there is a need to troubleshoot MIM / FIM issues. To capture ETW trace, please follow the steps documented in the Microsoft.ResourceManagement.Service.exe.config. After enabling ETW tracing at verbose trace level (if you have turned it off), you can use `CaptureTrace.cmd` to capture the trace.
+> WAL supports ETW tracing. When you collect the ETW traces for Microsoft.ResourceManagement.Service, it will collect it for WAL as well. ETW tracing at verbose trace level is enabled by default for Microsoft.ResourceManagement.Service and hence for WAL. For the ongoing production operations, it is recommended that you turn off ETW tracing and turn it on only when there is a need to troubleshoot MIM / FIM issues. To capture ETW trace, please follow the steps documented in the Microsoft.ResourceManagement.Service.exe.config. After enabling ETW tracing at verbose trace level (if you had turned it off), you can use `CaptureTrace.cmd` to capture the trace.
 
 * Update the WAL assembly version in the workflow XOMLs by running the `UpdateWorkflowXoml.ps1` script once from any MIM / FIM Service server.
 
 > **Important**:
-> Do not uninstall older versions of WAL binaries from GAC as it will abort the existing in-flight workflows. Once all the requests that were in-flight before this deployment are processed, you can then unregister the older version from GAC.
+> Do not uninstall older versions of WAL binaries from GAC at time point in time as it will abort any existing in-flight workflows that use WAL. Once all the requests that were in-flight before this deployment are processed, you can then safely unregister the older version from GAC.
