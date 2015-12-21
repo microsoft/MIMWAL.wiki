@@ -12,7 +12,7 @@
 		* This file is located at C:\Windows\assembly\GAC_MSIL\System.Management.Automation\1.0.0.0__31bf3856ad364e35)
 		
 ### Build
-* Clone the source code: git clone https://github.com/Microsoft/GraphView.git
+* Clone the source code: git clone https://github.com/Microsoft/MIMWAL.git
 	* OR 
 * Download the source code: https://github.com/Microsoft/MIMWAL/archive/master.zip and extract it on to C:\ (or any other) drive.
 	> **Important**. Before extracting the downloaded zip file, UNBLOCK the zip file by right clicking on the file and in the properties dialogue clicking the ‘UNBLOCK’ button.
