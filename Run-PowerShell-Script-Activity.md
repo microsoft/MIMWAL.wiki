@@ -101,9 +101,10 @@ The RunPowerShellScript activity has no way of knowing which errors in your scri
 All MIM/FIM workflows run in a .NET Framework 3.5 runtime. This is a product limitation. This .NET runtime environment cannot execute scripts and command-lets that need PowerShell 3.0 or above runtime. If there is a need to execute a script containing PowerShell 3.0+ command-lets, they can be made to run in a separate process to avoid the product limitation. e.g. using PowerShell Remoting or launching a new "powershell.exe" session using `Start-Process` command-let. An example of later technique is given below:
 
 ```PowerShell
-&lt;#
+
+<#
 This script is not instrumented and there is absolutely no error handling
-#&gt;
+#>
 
 param
 (

@@ -1,1 +1,56 @@
-Deployment
+### Prerequisites
+
+* .NET Framework 3.5
+* Visual Studio 2012 or later. Visual Studio 2015 Community is available for free [here](https://go.microsoft.com/fwlink/p/?LinkId=534599).
+* Copies of following binaries referenced in the project.
+	* FIM build v4.1.3496.0 (recommended)
+		* Microsoft.IdentityManagement.WebUI.Controls.dll
+		* Microsoft.IdentityManagement.WFExtensionInterfaces.dll
+		* Microsoft.ResourceManagement.dll
+		* Microsoft.ResourceManagement.WorkflowContract.dll
+	* System.Management.Automation.dll v1.0.0.0.
+		* This file is located at C:\Windows\assembly\GAC_MSIL\System.Management.Automation\1.0.0.0__31bf3856ad364e35)
+		
+### Build
+* Clone the source code: git clone https://github.com/Microsoft/GraphView.git
+	* OR 
+* Download the source code: https://github.com/Microsoft/MIMWAL/archive/master.zip and extract it on to C:\ (or any other) drive.
+	> **Important**. Before extracting the downloaded zip file, UNBLOCK the zip file by right clicking on the file and in the properties dialogue clicking the ‘UNBLOCK’ button.
+* Replace the **WAL.snk** file **with your own** strong name key. It is recommended that you keep the filename same as WAL.snk so as to avoid making any changes to the solution / project settings. To generate your own strong name key, you can use the sn.exe –k command from the “Source\Scripts” folder with output file path specified as ..\WAL.snk: ``sn.exe -k ..\WAL.snk``.
+	> **Note**. If you have already deployed a previous version of WAL in production, it is strongly recommended that you do not generate a new strong name key file, but instead reuse the existing one.
+	
+![Deploy - Build - SigningKeyGeneration](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-Build-SigningKeyGeneration01.png)
+
+* Open the WAL.sln solution from the "src" folder and compile it in the "Release" mode (and NOT "Debug" mode) using "BUILD | Rebuild Solution" menu. All the files needed to complete the deployment of WAL get copied to the “src\SolutionOutput” folder as part of Post Build Event.
+
+![Deploy - Build - SolutionCompilation](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-Build-SolutionCompilation01.png)
+
+* Open a command prompt, change directory to "src\SolutionOutput" and run the sign.cmd to fully sign the delay-signed WAL assemblies:
+
+![Deploy - Build - AssemblySigning](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-Build-AssemblySigning01.png)
+
+
+### Deploy
+
+* Copy the content of "src\SolutionOutput" folder to a local folder on the MIM / FIM Service and Portal servers.
+* Open an administrative command prompt and execute `Register.ps1` script to on each of your MIM / FIM Service as well as MIM / FIM Portal server specifying the name of the IIS Website as the PortalSiteName parameter. e.g. `.\Register.ps1 -PortalSiteName "FIM Portal"`
+
+![Deploy - RegisterWAL](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-RegisterWAL01.png)
+
+* Review the console messages from the `Register.ps1` script and confirm that following tasks were performed successfully:
+	* In the GAC of MIM / FIM Service server MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.dll is registered. 
+	* In the GAC of MIM / FIM Portal server  MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.dll and MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.UI.dll are registered. 
+	* The WAL Assembly Bindings redirects in the app.config and web.config are created / updated with the latest version of the WAL assemblies.
+	* A diagnostics source for WAL is present in the app.config and web.config.
+	* A ActivityInformationConfiguration object for each WAL activities is created / updated. All WAL AIC's are labelled with the "WAL: " prefix.
+	* An event log and a event source for WAL is registered. There will be a test event logged in the "WAL" event log.
+
+> **Note**:
+> If you get any access denied errors from FIM Service during the creation of AIC's, you may have forgotten to correct the typo "IsAuthoriztionActivity" to "IsAuthorizationActivity" in the built-in MPR called "Administration: Administrators control configuration related resources".
+> 
+> WAL supports ETW tracing. When you collect the ETW traces for Microsoft.ResourceManagement.Service, it will collect it for WAL as well. ETW tracing at verbose trace level is enabled by default for Microsoft.ResourceManagement.Service and hence for WAL. For the ongoing production operations, it is recommended that you turn off ETW tracing and turn it on only when there is a need to troubleshoot MIM / FIM issues. To capture ETW trace, please follow the steps documented in the Microsoft.ResourceManagement.Service.exe.config. After enabling ETW tracing at verbose trace level (if you have turned it off), you can use `CaptureTrace.cmd` to capture the trace.
+
+* Update the WAL assembly version in the workflow XOMLs by running the `UpdateWorkflowXoml.ps1` script once from any MIM / FIM Service server.
+
+> **Important**:
+> Do not uninstall older versions of WAL binaries from GAC as it will abort the existing in-flight workflows. Once all the requests that were in-flight before this deployment are processed, you can then unregister the older version from GAC.

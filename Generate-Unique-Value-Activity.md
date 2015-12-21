@@ -22,7 +22,7 @@ Required. The attribute name or workflow data dictionary key to which the genera
 
 Required. The XPath filter which identifies conflicts for the generated value. The `[//Value]` lookup is used in the filter to represent the value being evaluated for uniqueness. e.g. `/Person[AccountName = '[//Value]']`.
 
-In addition to the equality check, the use of starts-with() in the XPath filter is also supported. This will cause the `[//UniquenessKey]` (explained later in the section) to jump to the next available value than a simple incremental to the seed value. e.g. `/Person[starts-with(AccountName,'[//Value]')]`. So in this case, if the base `[//Value]` to be tested is "johndoe" and account names from "johndoe2" to "johndoe49" have already been taken, use of starts-with() will cause `[//UniquenessKey]` to be positioned at 50 and value "johndoe50" to be tested directly for uniqueness.
+In addition to the equality check, the use of starts-with() in the XPath filter is also supported. This will cause the `[//UniquenessKey]` (explained later in the section) to jump to the next available value than a simple incremental to the seed value. e.g. `/Person[starts-with(AccountName,'[//Value]')]`. So in this case, if the base `[//Value]` to be tested is "johndoe" and account names from "johndoe2" to "johndoe49", "johndoe51",.... have already been taken in FIMService database, use of starts-with() will cause `[//UniquenessKey]` to be positioned at 50 and value "johndoe50" to be tested directly for uniqueness.
 
 #### Query LDAP for Conflicts
 
