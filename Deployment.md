@@ -42,27 +42,27 @@
 
 ### Deploy
 
-> **Important**: Do not deploy a newer of WAL directly in production before testing all your existing WAL workflows thoroughly in a DEV / TEST environment.
+> **Important**: Do not deploy a newer version of WAL directly in production before testing all your existing WAL workflows thoroughly in a DEV / TEST environment.
 
 * Copy the content of "src\SolutionOutput" folder to a local folder on the MIM / FIM Service and Portal servers.
-* Open an administrative command prompt and execute `Register.ps1` script to on each of your MIM / FIM Service as well as MIM / FIM Portal server specifying the name of the IIS Website as the PortalSiteName parameter. e.g. `.\Register.ps1 -PortalSiteName "FIM Portal"`
+* Open an administrative command prompt and execute `Register.ps1` script on each of your MIM / FIM Service as well as MIM / FIM Portal server specifying the name of the IIS Website as the PortalSiteName parameter. e.g. `.\Register.ps1 -PortalSiteName "FIM Portal"`
 
 ![Deploy - RegisterWAL](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-RegisterWAL01.png)
 
-* Review the console messages from the `Register.ps1` script and confirm that following tasks were performed successfully:
-	* In the GAC of MIM / FIM Service server MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.dll is registered. 
-	* In the GAC of MIM / FIM Portal server  MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.dll and MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.UI.dll are registered. 
-	* The WAL Assembly Bindings redirects in the app.config and web.config are created / updated with the latest version of the WAL assemblies.
-	* A diagnostics source for WAL is present in the app.config and web.config.
+* Review the console messages from the `Register.ps1` script. If there are no errors, manually confirm that following tasks were performed successfully:
+	* In the GAC of the server with MIM / FIM Service role MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.dll is registered. 
+	* In the GAC of the server with MIM / FIM Portal role  MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.dll and MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.UI.dll are registered. 
+	* The WAL Assembly Bindings redirects in the app.config and / or web.config are created / updated with the latest version of the WAL assemblies.
+	* A diagnostics source for WAL is present in the app.config and / or web.config.
 	* A ActivityInformationConfiguration object for each WAL activities is created / updated. All WAL AIC's are labelled with the "WAL: " prefix.
 	* An event log and a event source for WAL is registered. There will be a test event logged in the "WAL" event log.
 
 > **Note**:
 > If you get any access denied errors from FIM Service during the creation of AIC's, you may have forgotten to correct the typo "IsAuthoriztionActivity" to "IsAuthorizationActivity" in the built-in MPR called "Administration: Administrators control configuration related resources".
 > 
-> WAL supports ETW tracing. When you collect the ETW traces for Microsoft.ResourceManagement.Service, it will collect it for WAL as well. ETW tracing at verbose trace level is enabled by default for Microsoft.ResourceManagement.Service and hence for WAL. For the ongoing production operations, it is recommended that you turn off ETW tracing and turn it on only when there is a need to troubleshoot MIM / FIM issues. To capture ETW trace, please follow the steps documented in the Microsoft.ResourceManagement.Service.exe.config. After enabling ETW tracing at verbose trace level (if you had turned it off), you can use `CaptureTrace.cmd` to capture the trace.
+> WAL supports ETW tracing. When you collect the ETW traces for Microsoft.ResourceManagement.Service, it will collect it for WAL as well. ETW tracing at verbose trace level is enabled by default for Microsoft.ResourceManagement.Service and hence for WAL. For the ongoing production operations, it is recommended that you turn off ETW tracing and turn it on only when there is a need to troubleshoot MIM / FIM issues. To capture ETW trace, please follow the steps documented in the Microsoft.ResourceManagement.Service.exe.config. After enabling ETW tracing at verbose trace level (if you had turned it off), you may choose to use `CaptureTrace.cmd` to capture the trace.
 
-* Update the WAL assembly version in the workflow XOMLs by running the `UpdateWorkflowXoml.ps1` script once from any MIM / FIM Service server.
+* Update the WAL assembly version in the workflow XOMLs by running the `UpdateWorkflowXoml.ps1` script once from any server with MIM / FIM Service role.
 
 > **Important**:
 > Do not uninstall older versions of WAL binaries from GAC at time point in time as it will abort any existing in-flight workflows that use WAL. Once all the requests that were in-flight before this deployment are processed, you can then safely unregister the older version from GAC.
