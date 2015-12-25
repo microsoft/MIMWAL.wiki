@@ -2,14 +2,17 @@
 
 * .NET Framework 3.5
 * Visual Studio 2012 or later. Visual Studio 2015 Community is available for free [here](https://go.microsoft.com/fwlink/p/?LinkId=534599).
-* Copies of following binaries referenced in the project.
-	* FIM build v4.1.3496.0 (recommended)
+* Copies of the following binaries referenced in the project:
+	* FIM build v[4.1.3496.0](https://support.microsoft.com/en-us/kb/2906832) (recommended)
 		* Microsoft.IdentityManagement.WebUI.Controls.dll
 		* Microsoft.IdentityManagement.WFExtensionInterfaces.dll
 		* Microsoft.ResourceManagement.dll
 		* Microsoft.ResourceManagement.WorkflowContract.dll
 	* System.Management.Automation.dll v1.0.0.0.
 		* This file is located at C:\Windows\assembly\GAC_MSIL\System.Management.Automation\1.0.0.0__31bf3856ad364e35)
+* Copies of the following .NET SDK utilities:
+	* sn.exe
+	* gacutil.exe
 		
 ### Build
 * Clone the source code: git clone https://github.com/Microsoft/MIMWAL.git
@@ -31,7 +34,7 @@
 		* Microsoft.ResourceManagement.dll
 		* Microsoft.ResourceManagement.WorkflowContract.dll
 
-* Open the WAL.sln solution from the "src" folder and compile it in the "Release" mode (and NOT "Debug" mode) using "BUILD | Rebuild Solution" menu. All the files needed to complete the deployment of WAL get copied to the “src\SolutionOutput” folder as part of Post Build Event.
+* Open the WAL.sln solution from the "src" folder and compile it in the "**Release**" mode (and NOT "Debug" mode) using "BUILD | Rebuild Solution" menu. All the files needed to complete the deployment of WAL get copied to the “src\SolutionOutput” folder as part of Post Build Event.
 
 ![Deploy - Build - SolutionCompilation](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-Build-SolutionCompilation01.png)
 
@@ -48,6 +51,8 @@
 * Open an administrative command prompt and execute `Register.ps1` script on each of your MIM / FIM Service as well as MIM / FIM Portal server specifying the name of the IIS Website as the PortalSiteName parameter. e.g. `.\Register.ps1 -PortalSiteName "FIM Portal"`
 
 ![Deploy - RegisterWAL](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-RegisterWAL01.png)
+
+> **Note**: If the server does not have MIM / FIM Portal deployed, the value of PortalSiteName is irrelevant and you can safely ignore any warning for the script about not being able to update web.config.
 
 * Review the console messages from the `Register.ps1` script. If there are no errors, manually confirm that following tasks were performed successfully:
 	* In the GAC of the server with MIM / FIM Service role MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.dll is registered. 
