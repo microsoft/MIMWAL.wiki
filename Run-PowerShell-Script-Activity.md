@@ -101,6 +101,9 @@ The RunPowerShellScript activity has no way of knowing which errors in your scri
 All MIM/FIM workflows run in a .NET Framework 3.5 runtime. This is a product limitation. This .NET runtime environment cannot execute scripts and command-lets that need PowerShell 3.0 or above runtime. If there is a need to execute a script containing PowerShell 3.0+ command-lets, they can be made to run in a separate process to avoid the product limitation. e.g. using PowerShell Remoting or launching a new "powershell.exe" session using `Start-Process` command-let. Examples of these two techniques are given below:
 
 ```PowerShell
+<#
+This script uses PowerShell.exe to execute ActiveDirectory PowerShell 3.0 cmdlets
+#>
 
 param
 (
@@ -127,19 +130,19 @@ function InvokeImmediateTermination
         }
         else
         {
-			# Can't easily consume use stdErrFile comes as CLIXML and includes Warning/Verbose/Debug streams as well. So we'll simply use stdOutFile
+			# Can't easily use stdErrFile as it comes as CLIXML and includes Warning/Verbose/Debug streams as well. So we'll simply use stdOutFile
             "!!Error!!"
             `$Error
         }
     }
 "@
 
-    $command
+    Write-Debug $command
 
-    $bytes = [System.Text.Encoding]::Unicode.GetBytes($command)
-    $encodedCommand = [Convert]::ToBase64String($bytes)
+    $commandBytes = [System.Text.Encoding]::Unicode.GetBytes($command)
+    $encodedCommand = [Convert]::ToBase64String($commandBytes)
 
-    Start-Process 'powershell.exe' `
+    Start-Process 'PowerShell.exe' `
         -ArgumentList "-Version 3.0 -NonInteractive -OutputFormat Text -EncodedCommand $encodedCommand" `
         -RedirectStandardOutput $stdOutFile `
         -RedirectStandardError $stdErrFile `
@@ -168,6 +171,7 @@ InvokeImmediateTermination
 
 ```PowerShell
 <#
+This script uses Remote PowerShell to execute ActiveDirectory PowerShell 3.0 cmdlets
 This script needs Remote PowerShell enabled on each FIMService server.
 It also needs FIMService service account permissions to execute remote commands.
 This can be configured using
@@ -179,7 +183,6 @@ param
 (
 	[parameter(mandatory = $true)] $AccountName
 )
-
 
 function InvokeImmediateTermination
 {
@@ -201,7 +204,7 @@ InvokeImmediateTermination
 
 ```
 
-The RunPowerShellScript activity passes the activity execution context as session variables AECWorkflowInstanceId, AECRequestId, AECActorId, AECTargetId and AECWorkflowDefinitionId). It also set ProgressPreference, DebugPreference and VerbosePreference as per trace levels in the app.config file of FIMService. It is recommended that you instrument your scripts using this information so that the workflow can be traced end-to-end. This is demonstrated in the sample script `RunPSLoggingSample.ps1` copied to the "SolutionOutput" folder.
+The RunPowerShellScript activity passes the activity execution context as session variables AECWorkflowInstanceId, AECRequestId, AECActorId, AECTargetId and AECWorkflowDefinitionId). It also set ProgressPreference, DebugPreference and VerbosePreference as per trace levels in the app.config file of FIMService. It is recommended that you instrument your scripts using this information so that the workflow can be traced end-to-end. This is demonstrated in the sample script `RunPSLoggingSample.ps1` that gets copied to the "SolutionOutput" folder.
 
 ### Examples
 
