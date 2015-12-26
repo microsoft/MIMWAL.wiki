@@ -18,14 +18,11 @@ Optional. If this setting is selected, the activity can be configured to query r
 
 Required when Query Resources setting is selected. Specify one or more XPath queries which should be run by the activity. e.g.
 
-```
-
 | Key 			| XPath Filter					|
 | :-----------	| :----------------------------	|
 | Terminations 	| /Person[EmployeeStatus = 'T']	|
 | OnLeaves 		| /Person[EmployeeStatus = 'L']	|
 
-```
 
 The Queries can be referenced in source value expressions or targets using lookups with the [//Queries/Key/...] grammar. e.g. `[//Queries/Terminations/Manager]` for consumption in a source value expression or `[//Queries/Terminations/Description]` for consumption in a target lookup for mass update. 
 > **Note**: The queries are executed in the order they are defined. Data from the first query could also be used in the filter criteria for the second query providing for the ability to further refine the result set.
@@ -77,27 +74,27 @@ The following Update Resources activity strips a permanent leaver `[//Target]` o
 
 <table>
     <tr>
-        <td>Activity Display Name</td>
+        <td><b>Activity Display Name</b></td>
         <td colspan="2">Remove Permanent Leaver from All Static Groups </td>
     </tr>
     <tr>
-        <td colspan="3">**Queries**</td>
+        <td colspan="3"><b>Queries</b></td>
     </tr>
     <tr>
-        <td>**Key**</td>
-        <td colspan="2">**XPath Filter**</td>
+        <td><b>Key</b></td>
+        <td colspan="2"><b>XPath Filter</b></td>
     </tr>
     <tr>
         <td>Groups</td>
         <td colspan="2">/Group[MembershipLocked = False and ExplicitMember = '[//Target]']</td>
     </tr>
     <tr>
-        <td colspan="3">**Updates**</td>
+        <td colspan="3"><b>Updates</b></td>
     </tr>
     <tr>
-        <td>**Value Expression**</td>
-        <td>**Target**</td>
-        <td>**Allow Null**</td>
+        <td><b>Value Expression</b></td>
+        <td><b>Target</b></td>
+        <td><b>Allow Null</b></td>
     </tr>
     <tr>
         <td>RemoveValues([//Target])</td>
