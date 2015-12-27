@@ -1,5 +1,5 @@
 ### Overview
-Update Resources is the "bread and butter" activity of WAL. It is used to update MIM / FIM resources as well as populate WorkflowData dictionary. This activity completely eliminates the need for the out-of-box Function Evaluator activity.
+Update Resources activity is the "bread and butter" activity of WAL. It is used to update MIM / FIM resources as well as populate `WorkflowData` dictionary. This activity completely eliminates the need for the out-of-box Function Evaluator activity.
 
 ### Activity UI
 ![Update Resources - General Settings](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityUpdateResources01.png)
@@ -44,6 +44,8 @@ Required. The user under whose context all the child requests (updates) are subm
 * Resolve From Expression
 * Search by Account Name
 
+Service Account (FIMService) is the default actor.
+
 ###### Actor Expression
 
 Required when "Resolve From Expression" option is selected for Request Actor. Specify a lookup or expression which will resolve to the desired actor.
@@ -58,19 +60,19 @@ Optional. When this setting is selected, the child update requests will be subje
 
 #### Updates
 
-Required. Specify the updates to be performed by the activity. Lookups are used in the value expressions and are also used to represent target resources and attributes. Variables may also be specified as a target and then used in the value expression for subsequent update definitions. The "Allow Null" option enforces the deletion of target values when the source resolves to a null value.
+Required. Specify the updates to be performed by the activity. Lookups are used in the value expressions and are also used to represent target resources and attributes. Variables may also be specified as a target and then used in the value expression for subsequent update definitions. The "Allow Null" option enforces the deletion of target values when the source value expression resolves to a null value.
 
 ### Implementation Guidance
 
-Do not use this activity simply to avoid coding of classic management agent rules extensions. Running workflows to do attribute transformations is orders of magnitude slower than executing rules extensions code.
+Do not use this activity simply to do the job that could be done with coding classic management agent rules extensions. Running workflows to do attribute transformations is orders of magnitude slower than executing rules extensions code.
 
-If you think you can avoid developing your own custom activity if a feature were added to WAL, please post the feedback on the WAL project forum.
+If you think you could avoid developing your own custom activity if a feature were added to WAL, please post the feedback on the WAL project forum.
 
-When developing your own additional custom activity when you must, simplify the development by focusing on the business task at hand and let the Update Resources activity do all the grammar resolution and FIM lookup and prepare the input data for your activity and make  any MIM / FIM resource updates for you.
+When developing your own additional custom activity when you must, simplify the development by focusing on the business task at hand and let the Update Resources activity do all the FIM plumbing such as the grammar resolutions and resource lookups, prepare the input data for your activity and make any MIM / FIM resource updates for you. Use `WorkflowData` dictionary as a mechanism to get data into and out of your activity.
 
 ### Examples
 
-The following Update Resources activity strips a permanent leaver `[//Target]` of membership of all static groups.
+The following Update Resources activity strips a permanent leaver `[//Target]` of membership of all static groups:
 
 <table>
     <tr>
@@ -99,6 +101,37 @@ The following Update Resources activity strips a permanent leaver `[//Target]` o
     <tr>
         <td>RemoveValues([//Target])</td>
         <td>[//Queries/Groups/ExplicitMember]</td>
+        <td></td>
+    </tr>
+</table>
+
+The following Update Resources activity submit an automated request to extend end-date for contractors by 6 months (which then triggers an authorization policy for seeking approval from manager):
+
+<table>
+    <tr>
+        <td><b>Activity Display Name</b></td>
+        <td colspan="2">Extend Contractor End-date</td>
+    </tr>
+    <tr>
+        <td><b>Request Actor</b></td>
+        <td colspan="2">Search by Account Name</td>
+    </tr>
+    <tr>
+        <td><b>Actor Account Name</b></td>
+        <td colspan="2">fim.automation.agent</td>
+    </tr>
+    <tr>
+        <td><b>Apply Authorization Policy</b></td>
+        <td colspan="2">True</td>
+    </tr>
+    <tr>
+        <td><b>Value Expression</b></td>
+        <td><b>Target</b></td>
+        <td><b>Allow Null</b></td>
+    </tr>
+    <tr>
+        <td>DateTimeAdd(DateTimeNow(), "180:00:00:00.0")</td>
+        <td>[//Target/EmployeeEndDate]</td>
         <td></td>
     </tr>
 </table>
