@@ -16,7 +16,7 @@ Optional. If this setting is selected, the activity can be configured to query r
 
 ###### Queries
 
-Required when Query Resources setting is selected. Specify one or more XPath queries which should be run by the activity. e.g.
+Required when "Query Resources" setting is selected. Specify one or more XPath queries which should be run by the activity. e.g.
 
 | Key 			| XPath Filter					|
 | :-----------	| :----------------------------	|
@@ -105,7 +105,7 @@ The following Update Resources activity strips a permanent leaver `[//Target]` o
     </tr>
 </table>
 
-The following Update Resources activity submit an automated request to extend end-date for contractors by 6 months (which then triggers an authorization policy for seeking approval from manager):
+The following Update Resources activity submits an automated request to extend end-date for contractors by 6 months (which then triggers an authorization policy for seeking approval from manager):
 
 <table>
     <tr>

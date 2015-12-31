@@ -1,8 +1,184 @@
-Create Resource Activity
+### Overview
 
-### General Settings
+Create Resource activity is used to create new resources in MIM / FIM.
+
+### Activity UI
 ![Create Resource - General Settings](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityCreateResource01.png)
 
+#### Activity Display Name
 
-### Advanced Settings
-![Create Resource - Advanced Settings](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityCreateResource02.png)
+Optional. Name of the activity to be displayed on the MIM / FIM workflow designer.
+
+#### Resource Type
+
+Required. The type of the resource to be created.
+
+#### Advanced Features
+
+##### Query Resources
+
+Optional. If this setting is selected, the activity can be configured to query resources which can be used in the attribute population as source value expressions as well as in the activity execution condition and iteration.
+
+###### Queries
+
+Required when "Query Resources" setting is selected. Specify one or more XPath queries which should be run by the activity. e.g.
+
+| Key 			| XPath Filter					|
+| :-----------	| :----------------------------	|
+| GroupOwner 	| /Group[DisplayName = '[//Target/OfficeLocation] Administrators']|
+
+##### Activity Execution Condition
+
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create specified resource(s)). This can be any WAL function expression resolving to a boolean value. e.g. `Eq(Count([//Queries/Group]),0)`
+
+##### Iteration
+
+Optional. This is a lookup or expression returning a collection of values to iterate over. See [Iteration](https://github.com/Microsoft/MIMWAL/wiki/Activity-Advanced-Features) wiki for more details.
+
+##### Request Actor
+
+Required. The user under whose context all the child requests (updates) are submitted. The possible values are:
+
+* Service Account
+* Requestor
+* Resolve From Expression
+* Search by Account Name
+
+Service Account (FIMService) is the default actor.
+
+###### Actor Expression
+
+Required when "Resolve From Expression" option is selected for Request Actor. Specify a lookup or expression which will resolve to the desired actor.
+
+###### Actor Account Name 
+
+Required when "Search by Account Name" option is selected for Request Actor. Specify a account name of the desired actor. The domain name can optionally be specified using the Domain\AccountName syntax.
+
+##### Apply Authorization Policy
+
+Optional. When this setting is selected, the child update requests will be subjected to any authorization MPRs configured.
+
+##### Target for Created Resource ID
+
+Optional. This is a lookup for an attribute or `WorkflowData` dictionary key to publish the `ObjectID` of the new resource created.
+
+##### Check for Conflict
+
+Optional. If this setting is selected, the activity will search for an conflicting resource before creating the new resource. 
+
+##### Conflict Resource Search Filter
+
+Required when "Check for Conflict" setting is selected. Specify the XPath search filter that will return any conflicting resource. e.g. `/Group[DisplayName = 'All [//Target/OfficeLocation] Users']`.
+
+##### Target for Conflicting Resource ID
+
+Optional. This is a lookup for an attribute or `WorkflowData` dictionary key to publish the `ObjectID` of the conflicting resource identified.
+
+##### Fail on Conflict
+
+Optional. If this setting is selected, the activity will generate an error when a conflict is identified.
+
+##### Attribute Population
+
+Required. Specify how attributes are to be populated on the new resource. Lookups are used in value expressions, but an attribute name must be specified as the target. Variables may also be specified as a target and then used in the value expression for subsequent definitions.
+
+### Implementation Guidance
+
+None.
+
+### Examples
+
+The following Create Resource activity creates a dynamic group for all users when a new office location is added in the system. It also assigns as the Owner of the group a corresponding Location Administrator static group (which is created using a separate Create Resource activity as a prior step in the workflow).
+
+<table>
+    <tr>
+        <td><b>Activity Display Name</b></td>
+        <td>Create Locational Security Groups</td>
+    </tr>
+    <tr>
+        <td><b>Resource Type</b></td>
+        <td>Group</td>
+    </tr>
+    <tr>
+        <td colspan="2"><b>Queries</b></td>
+    </tr>
+    <tr>
+        <td><b>Key</b></td>
+        <td><b>XPath Filter</b></td>
+    </tr>
+    <tr>
+        <td>GroupOwner</td>
+        <td>/Group[DisplayName = '[//Target/OfficeLocation] Administrators']</td>
+    </tr>
+    <tr>
+        <td><b>Target for Created Resource ID</b></td>
+        <td>[//WorkflowData/OfficeLocationUserGroupID]</td>
+    </tr>
+    <tr>
+        <td><b>Check for Conflict</b></td>
+        <td>True</td>
+    </tr>
+    <tr>
+        <td><b>Conflict Resource Search Filter</b></td>
+        <td>/Group[DisplayName = 'All [//Target/OfficeLocation] Users']</td>
+    </tr>
+    <tr>
+        <td><b>Target for Conflicting Resource ID</b></td>
+        <td>[//WorkflowData/OfficeLocationUserGroupID]</td>
+    </tr>
+    <tr>
+        <td><b>Fail on Conflict</b></td>
+        <td>False</td>
+    </tr>
+    <tr>
+        <td colspan="2"><b>Attribute Population</b></td>
+    </tr>
+    <tr>
+        <td><b>Value Expression</b></td>
+        <td><b>Target</b></td>
+    </tr>
+    <tr>
+        <td>"All " + [//Target/OfficeLocation] + " Users"</td>
+        <td>$DisplayName</td>
+    </tr>
+		<td>$DisplayName</td>
+		<td>DisplayName</td>
+    </tr>
+    </tr>
+		<td>RegexReplace($DisplayName,"[^A-Za-z0-9-]","")</td>
+		<td>AccountName</td>
+    </tr>
+    </tr>
+		<td>"Contoso"</td>
+		<td>Domain</td>
+    </tr>
+    </tr>
+		<td>WrapXPathFilter("/Person[OfficeLocation= '"+[//Target/OfficeLocation]+"']")</td>
+		<td>Filter</td>
+    </tr>
+    </tr>
+		<td>[//Queries/GroupOwner]</td>
+		<td>Owner</td>
+    </tr>
+    </tr>
+		<td>First([//Queries/GroupOwner])</td>
+		<td>DisplayedOwner</td>
+    </tr>
+    </tr>
+		<td>"true"</td>
+		<td>MembershipLocked</td>
+    </tr>
+    </tr>
+		<td>"None"</td>
+		<td>MembershipAddWorkflow</td>
+    </tr>
+    </tr>
+		<td>"Universal"</td>
+		<td>Scope</td>
+    </tr>
+    </tr>
+		<td>"Security"</td>
+		<td>Type</td>
+    </tr>
+</table> 
+ 

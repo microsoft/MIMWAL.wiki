@@ -1,7 +1,11 @@
 ### Prerequisites
 
-* .NET Framework 3.5
+#### *Build / Developer Machine*
+
+The following prerequisites are required ***only*** on the build / developer machine: 
+
 * Visual Studio 2012 or later. Visual Studio 2015 Community is available for free [here](https://go.microsoft.com/fwlink/p/?LinkId=534599).
+* .NET Framework 3.5 (if not installed as part of Visual Studio).
 * Copies of the following binaries referenced in the project:
 	* FIM build v[4.1.3496.0](https://support.microsoft.com/en-us/kb/2906832) (recommended)
 		* Microsoft.IdentityManagement.WebUI.Controls.dll
@@ -10,29 +14,44 @@
 		* Microsoft.ResourceManagement.WorkflowContract.dll
 	* System.Management.Automation.dll v1.0.0.0.
 		* This file is located at C:\Windows\assembly\GAC_MSIL\System.Management.Automation\1.0.0.0__31bf3856ad364e35)
-* Copies of the following .NET SDK utilities:
-	* sn.exe
+* Copies of the following .NET Framework 3.5 SDK utilities:
 	* gacutil.exe
+	* sn.exe
+ 
+#### *MIM / FIM Server*
+
+The following are the prerequisites for the deployment of the compiled WAL assemblies:
+
+* Microsoft Identity Manager (MIM) 2016 at build version 4.3.1935 and above.
+	* ***OR***
+* Forefront Identity Manager (FIM) 2010 R2 at build version 4.1.3496 and above.
+* Solution Output files ("Src\SolutionOutput") from the build machine accessible during the deployment. 
 		
 ### Build
+
 * Clone the source code: git clone https://github.com/Microsoft/MIMWAL.git
-	* OR 
+	* ***OR*** 
 * Download the source code: https://github.com/Microsoft/MIMWAL/archive/master.zip and extract it on to C:\ (or any other) drive.
 	> **Important**. Before extracting the downloaded zip file, UNBLOCK the zip file by right clicking on the file and in the properties dialogue clicking the ‘UNBLOCK’ button.
+	> 
+	> To avoid compliation issues due to long file paths, it's is recommended that you place the WAL source code directory in the drive root or a folder closer to it.
 	
-* Replace the **WAL.snk** file **with your own** strong name key. It is recommended that you keep the filename same as WAL.snk so as to avoid making any changes to the solution / project settings. To generate your own strong name key, you can use the sn.exe –k command from the “Source\Scripts” folder with output file path specified as ..\WAL.snk: ``sn.exe -k ..\WAL.snk``.
-	> **Note**. If you have already deployed a previous version of WAL in production, it is strongly recommended that you do not generate a new strong name key file, but instead reuse the existing one.
-	
-![Deploy - Build - SigningKeyGeneration](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-Build-SigningKeyGeneration01.png)
-
-* Ensure that the referenced assemblies are copied / placed in the "src\ReferencedAssemblies" folder:
-	* ReferencedAssemblies\
+* Ensure that the referenced assemblies and .NET utilities are copied / placed in the source code folder structure:
+	* src\Scripts
+		* gacutil.exe
+		* sn.exe
+	* src\ReferencedAssemblies\
 		* System.Management.Automation.dll
-	* ReferencedAssemblies\4.1.3496.0
+	* src\ReferencedAssemblies\4.1.3496.0
 		* Microsoft.IdentityManagement.WebUI.Controls.dll
 		* Microsoft.IdentityManagement.WFExtensionInterfaces.dll
 		* Microsoft.ResourceManagement.dll
 		* Microsoft.ResourceManagement.WorkflowContract.dll
+
+* Replace the **WAL.snk** file **with your own** strong name key. It is recommended that you keep the filename same as WAL.snk so as to avoid making any changes to the solution / project settings. To generate your own strong name key, you can use the sn.exe –k command from the "src\Scripts" folder with output file path specified as ..\WAL.snk: ``sn.exe -k ..\WAL.snk``.
+	> **Note**. If you have already deployed a previous version of WAL in production, it is strongly recommended that you do not generate a new strong name key file, but instead reuse the existing one.
+	
+![Deploy - Build - SigningKeyGeneration](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-Build-SigningKeyGeneration01.png)
 
 * Open the WAL.sln solution from the "src" folder and compile it in the "**Release**" mode (and NOT "Debug" mode) using "BUILD | Rebuild Solution" menu. All the files needed to complete the deployment of WAL get copied to the “src\SolutionOutput” folder as part of Post Build Event.
 
