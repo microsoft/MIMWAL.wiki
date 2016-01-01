@@ -41,7 +41,7 @@ As a result, your group object will look like this
 
 ### Custom object type
 
-Create new object type: `ApprovalMatrix` as depicted below, where `\*Department` attributes are references to SAP Division objects (some standard attributes are not shown)
+Create new object type: `ApprovalMatrix` as depicted below, where `*Department` attributes are references to SAP Division objects (some standard attributes are not shown)
 
 ### Fill approval matrix
  
@@ -49,19 +49,24 @@ Create new object type: `ApprovalMatrix` as depicted below, where `\*Department`
 Now the interesting part. The workflow that does all the magic.
 First, see the workflow logic:
  
-1. `Find duplicated requests`. Checks whether a similar request has been made in the past, if it is in active and approved state with overlapping access request start and end dates. We want to deny a request if user was already given a requested group/role.
-So, the first part of this step is to query MIM Service for duplicated requests
- 
+#### Find duplicated requests. 
+Checks whether a similar request has been made in the past, if it is in active and approved state with overlapping access request start and end dates. We want to deny a request if user was already given a requested group/role.
+
+So, the first part of this step is to query MIM Service for duplicated requests.
+
 The XPath filter is 
 `/AddAccessRequest[(Applicant='[//Target/Applicant]') and (Target='[//Target/Target]') and ((RequestStatus='Completed') or (RequestStatus='Approved'))]`
+
 This query tries to find `AddAccessRequest` object (custom type) holding our user and group. 
+
 The second part of this step is to make an iteration on each found object (`[//Queries/dups]`) and run some checks on it.
- 
 What it tries to do is to check all possible cases (5 cases) when an old access requests overlaps with submitted access requests. Then store the ID of conflicting request in the workflow data.
+
 Example of such exception is depicted below (made up picture, original text was not in English).
 
-A couple of explanations here:
-Check if an old request had non-empty start and end dates and store this as a Boolean value `IsPresent([//Value/AccessRequestStartDate]) -> $nonEmptyOldStart`
+**A couple of explanations here:**
+Check if an old request had non-empty start and end dates and store this as a Boolean value
+`IsPresent([//Value/AccessRequestStartDate]) -> $nonEmptyOldStart`
 
 If an old request had both start and end dates empty, we consider this as a conflict of type 1:
 `And(not($nonEmptyOldStart),not($nonEmptyOldEnd)) -> $conflict1`
@@ -69,7 +74,8 @@ If an old request had both start and end dates empty, we consider this as a conf
 After we completed all checks, store the result, if there’s a conflict or not:
 `IIF(Or(Or(Or(Or($conflict1,$conflict2),$conflict3),$conflict4),$conflict5),true,false) -> [//WorkflowData/conflict]`
  
-2. Read approval matrix dictionary. Reads all approval matrix objects and tries to find if any of them contains an application, a prefix, a suffix that match requested group.
+#### Read approval matrix dictionary. 
+Reads all approval matrix objects and tries to find if any of them contains an application, a prefix, a suffix that match requested group.
  
 XPath filter queries MIM Services for those objects that reference either the same application as requested group is linked to or ‘All Systems’: 
 `/ApprovalMatrix[(Application='[//Target/Target/Application]') or (Application=/Application[DisplayName='All systems']/ObjectID)]`
