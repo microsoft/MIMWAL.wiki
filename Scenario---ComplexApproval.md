@@ -25,7 +25,7 @@ Answer: you use MIM WAL with its `Update Resource`, `Verify Request` and `Reques
 2. Create a custom object type `ApprovalMatrix` to hold approval definitions from the table above
 3. Create your own authorization workflow
 
->this scenario leverages a custom object type `AddAccessRequest` which contains 2 references to an applicant and to a target, therefore unlike in a regular `join a group` request, the group requested will be kept in `target\target` as the `target` itself points to `AddAccessRequest` no to the group, and the user to be added to the group will be kept in `target\applicant`
+>this scenario leverages a custom object type `AddAccessRequest` which contains 2 references to an applicant and to a target, therefore unlike in a regular `join a group` request, the group requested will be kept in `target\target` as the `target` itself points to `AddAccessRequest`, and the user to be added to the group will be kept in `target\applicant`
 
 ## Implementation steps
 
@@ -51,7 +51,7 @@ Create new object type: `ApprovalMatrix` as depicted below, where `*Department` 
 Now the interesting part. The workflow that does all the magic.
 First, see the workflow logic:
  
-#### Find duplicated requests. 
+#### Find duplicated requests
 Checks whether a similar request has been made in the past, if it is in active and approved state with overlapping access request start and end dates. We want to deny a request if user was already given a requested group/role.
 
 So, the first part of this step is to query MIM Service for duplicated requests.
@@ -76,20 +76,20 @@ If an old request had both start and end dates empty, we consider this as a conf
 After we completed all checks, store the result, if there’s a conflict or not:
 `IIF(Or(Or(Or(Or($conflict1,$conflict2),$conflict3),$conflict4),$conflict5),true,false) -> [//WorkflowData/conflict]`
  
-#### Read approval matrix dictionary. 
+#### Read approval matrix dictionary
 Reads all approval matrix objects and tries to find if any of them contains an application, a prefix, a suffix that match requested group.
  
 XPath filter queries MIM Services for those objects that reference either the same application as requested group is linked to or ‘All Systems’: 
 `/ApprovalMatrix[(Application='[//Target/Target/Application]') or (Application=/Application[DisplayName='All systems']/ObjectID)]`
 Then we iterate through each and every object found. Unfortunately, there’s no ‘break’ command, so the result of the workflow step will be ‘the last matching condition found’, not the first one.
  
-Updates, since the XPath dialect in MIM supports only `starts-with(attributename,value)` but not the other way round (as we need), we cannot run the XPath query to find matching approval matrix objects. We have to use `RegexMatch` function of MIMWAL.
+Since the XPath dialect in MIM supports only `starts-with(attributename,value)` but not the other way round (as we need), we cannot run the XPath query to find matching approval matrix objects. We have to use `RegexMatch` function of MIMWAL.
 
 Check if the approval matrix role name prefix matches the group display name. We do not want to run Regex query on empty value, so we use IsPresent First.
-If the prefix contains an asterisk, the match is found. Otherwise, check if the role name contains ‘: <prefix>’ in its name
+If the prefix contains an asterisk, the match is found. Otherwise, check if the role name contains ‘*: <prefix>*’ in its name
 `IIF(IsPresent([//Value/ApprovalMatrixRolePrefix]),IIF(Eq([//Value/ApprovalMatrixRolePrefix],"*"),true,IIF(RegexMatch([//Target/Target/DisplayName],": "+ReplaceString([//Value/ApprovalMatrixRolePrefix],"*","")),true,false)),true) -> $prefixMatch`
 
-Then check if the suffix matches the group name (mind the $ sign indicating match in the end of the string).
+Then check if the suffix matches the group name (mind the *$* sign indicating match in the end of the string).
 `IIF(IsPresent([//Value/ApprovalMatrixRoleSuffix]),IIF(Eq([//Value/ApprovalMatrixRoleSuffix],"*"),true,IIF(RegexMatch([//Target/Target/DisplayName],ReplaceString([//Value/ApprovalMatrixRoleSuffix],"*","")+"$"),true,false)),true) -> $suffixMatch`
 
 If the match is found, we need a reference to approvers’ department and his job title, and we want to keep it in WorkflowData:
@@ -97,20 +97,23 @@ If the match is found, we need a reference to approvers’ department and his jo
 
 `IIF($found,IIF(IsPresent([//Value/ApprovalMatrixPrimaryApproverJobTitle]),InsertValues([//Value/ApprovalMatrixPrimaryApproverJobTitle]),Null()),Null()) -> [//WorkflowData/MatrixPrimaryJob]`
 
-3. Check approval matrix ids. As a result of the previous step it could happen that we find nothing. None of the approval matrix objects will match requested group name. We do not want subsequent queries to fail, so we fall back to default values if nothing was found.
+#### Check approval matrix ids
+As a result of the previous step it could happen that we find nothing. None of the approval matrix objects will match requested group name. We do not want subsequent queries to fail, so we fall back to default values if nothing was found.
  
 `IIF(IsPresent([//WorkflowData/MatrixPrimaryDepartment]),First([//WorkflowData/MatrixPrimaryDepartment]),"00000000-FF00-0000-0000-000000000000") -> [//WorkflowData/MatrixPrimaryDepartment]`
 This statement resets Primary Approver’s department to the fake ObjectID which doesn’t exist in MIM Service and guaranties that further queries will find nothing instead of failing because of empty value.
 
-4. Find matrix approvers. Finally, we are ready to start searching for any person who has SAP division reference and Job Title matching our approval matrix query results.
+####Find matrix approvers
+Finally, we are ready to start searching for any person who has SAP division reference and Job Title matching our approval matrix query results.
  
 The XPath query for the primary approver:
 `/Person[_DivisionRef='[//WorkflowData/MatrixPrimaryDepartment]' and JobTitle='[//WorkflowData/MatrixPrimaryJob]']`
  
-
 `IIF(IsPresent([//Queries/prime]),First([//Queries/prime/ObjectID]),Null()) -> [//WorkflowData/PrimaryApprover]`
 If nothing is found, use Null() and Allow Null option, so the `[//WorkflowData/PrimaryApprover]` will not be created at all.
-5.	Get approvers and update request. This step checks the approval type, whether its matrix (99% of requests), a regular Role or Application owner approval (approver is specified in the group properties or application properties), whether approval is required at all, combines primary and secondary approver into one list and converts their GUIDs to `UniqueIdentifier` types to be used in approval activity later.
+
+#### Get approvers and update request
+This step checks the approval type, whether its matrix (99% of requests), a regular Role or Application owner approval (approver is specified in the group properties or application properties), whether approval is required at all, combines primary and secondary approver into one list and converts their GUIDs to `UniqueIdentifier` types to be used in approval activity later.
  
 As a bonus, let’s do approval delegation. Like this
 
@@ -119,30 +122,33 @@ As a bonus, let’s do approval delegation. Like this
 As approval delegation is a subject for another long session, I’ll just leave that monstrous expression ‘as-is’.
 It also updates request name to be
 `DateTimeFormat(DateTimeNow(),"yyyy-MM-dd HH:mm")+" Grant "+ IIF(Eq([//Target/Target/ObjectType],"Role"),"role '"+[//Target/Target/DisplayName] + "'",[//Target/Target/Application/DisplayName]+":'"+[//Target/Target/DisplayName]) + "' to '" + [//Target/Applicant/DisplayName] + "'" -> [//Request/DisplayName]`
+
 Approver will see not a ‘*Update to group*’ in the approval request list, but a ‘*Grant Application:GroupName for John Doe*’ as a request display name
  
-6. Get owner details. When we done all calculations regarding who’ll be an approver we need to check his status, AD account present and so on…
+#### Get owner details
+When we done all calculations regarding who’ll be an approver we need to check his status, AD account present and so on…
 We can actually do this (getting his status) in 2 ways:
 a)	Specify an expression `[//WorkflowData/PrimaryApprover/EmployeeStatus]`
 b)	Run a query
 I would prefer the latter for no real reason. However, let’s use condition for execution and will run such a query if approval is required and if approver is found.
-
  
 Execution condition: `And(And([//WorkflowData/ApprovalRequired],true),IsPresent([//WorkflowData/PrimaryApprover]))`
  
 If approver has an account the use it, otherwise put nothing into workflow data
 `IIF(IsPresent([//Queries/appowner/AccountName]),[//Queries/appowner/AccountName],Null()) -> [//WorkflowData/ApproverAccount]`
 
-7. Verify request. Now, we can check if there’s a duplicated access request, if the approver is not found while approval type is not ‘None’, if the approver and applicant are working and so on…
+#### Verify request 
+Now, we can check if there’s a duplicated access request, if the approver is not found while approval type is not ‘None’, if the approver and applicant are working and so on…
  
 Approver status validation for cases when approval is required:
 `Or(not([//WorkflowData/ApprovalRequired]),not(Eq([//WorkflowData/ApproverStatus],"Dismissed")))`
 
-8. Fill variables for approval. Name is not that good. What it does, it stores all the values like approver’s name in the WorkflowData for later use in approval activity templates. Sure, it had execution condition: `And([//WorkflowData/ApprovalRequired],true)`
+#### Fill variables for approval
+Name is not that good. What it does, it stores all the values like approver’s name in the WorkflowData for later use in approval activity templates. Sure, it had execution condition: `And([//WorkflowData/ApprovalRequired],true)`
  
-9. Request approval. Finally, we raise approval request (only if needed, if approval type is None, then it will be skipped).
+####Request approval
+
+Finally, we raise approval request (only if needed, if approval type is None, then it will be skipped).
  
 
 # The listing
- 
-
