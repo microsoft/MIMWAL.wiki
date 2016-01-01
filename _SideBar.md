@@ -15,7 +15,7 @@
 * [Lookups][lookups]
 * [Variables][variables]
 * [Deployment][deployment]
-* [Scenarios][scenarios]
+* [Real World Scenarios][scenarios]
 * [Troubleshooting][troubleshooting]
 * [FAQ][FAQ]
 
