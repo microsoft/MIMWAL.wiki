@@ -25,6 +25,8 @@ Answer: you use MIM WAL with its `Update Resource`, `Verify Request` and `Reques
 2. Create a custom object type `ApprovalMatrix` to hold approval definitions from the table above
 3. Create your own authorization workflow
 
+>this scenario leverages a custom object type `AddAccessRequest` which contains 2 references to an applicant and to a target, therefore unlike in a regular `join a group` request, the group requested will be kept in `target\target` as the `target` itself points to `AddAccessRequest` no to the group, and the user to be added to the group will be kept in `target\applicant`
+
 ## Implementation steps
 
 ### Custom attributes on group object
