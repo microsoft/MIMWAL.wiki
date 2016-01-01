@@ -4,7 +4,7 @@ The Generate Unique Value activity is used to generate a string value based on t
 
 ### Activity UI
 
-![Generate Unique Value - Settings](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityGenerateUniqueValue01.png)
+![Generate Unique Value - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityGenerateUniqueValue01.png)
 
 #### Activity Display Name
 

@@ -3,7 +3,7 @@
 Create Resource activity is used to create new resources in MIM / FIM.
 
 ### Activity UI
-![Create Resource - General Settings](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityCreateResource01.png)
+![Create Resource - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityCreateResource01.png)
 
 #### Activity Display Name
 
@@ -29,11 +29,11 @@ Required when "Query Resources" setting is selected. Specify one or more XPath q
 
 ##### Activity Execution Condition
 
-Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create specified resource(s)). This can be any WAL function expression resolving to a boolean value. e.g. `Eq(Count([//Queries/Group]),0)`
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create specified resource(s)). This can be any WAL function expression resolving to a boolean value. e.g. `Eq(Count([//Queries/GroupOwner]),0)`
 
 ##### Iteration
 
-Optional. This is a lookup or expression returning a collection of values to iterate over. See [Iteration](https://github.com/Microsoft/MIMWAL/wiki/Activity-Advanced-Features) wiki for more details.
+Optional. This is a lookup or function expression returning a collection of values to iterate over. use of iteration disables publication of created resource Id ("Target for Created Resource ID") and conflicting resource Id ("Target for Conflicting Resource ID").
 
 ##### Request Actor
 
@@ -48,7 +48,7 @@ Service Account (FIMService) is the default actor.
 
 ###### Actor Expression
 
-Required when "Resolve From Expression" option is selected for Request Actor. Specify a lookup or expression which will resolve to the desired actor.
+Required when "Resolve From Expression" option is selected for Request Actor. Specify a lookup or function expression which will resolve to the desired actor.
 
 ###### Actor Account Name 
 
@@ -88,7 +88,7 @@ While the activity supports iteration, it is best to refrain from creating more 
 
 ### Examples
 
-The following Create Resource activity creates a dynamic group for all users when a new office location is added in the system. It also assigns as the Owner of the group a corresponding Location Administrator static group (which is created using a separate Create Resource activity as a prior step in the workflow).
+The following Create Resource activity creates a dynamic group for all users when a new office location is added in the system. It also assigns as the Owner of the group a corresponding Location Administrator static group (which is created using a separate Create Resource activity as a prior step in the workflow):
 
 <table>
     <tr>

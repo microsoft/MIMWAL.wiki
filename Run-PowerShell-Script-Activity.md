@@ -4,7 +4,7 @@ The Run PowerShell Script activity allows you to run a PowerShell 2.0 script and
 
 ### Activity UI
 
-![Run PowerShell Script - Settings](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityRunPowerShellScript02.png)
+![Run PowerShell Script - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityRunPowerShellScript02.png)
 
 #### Activity Display Name
 

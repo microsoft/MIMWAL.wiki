@@ -2,7 +2,7 @@
 Update Resources activity is the "bread and butter" activity of WAL. It is used to update MIM / FIM resources as well as populate `WorkflowData` dictionary. This activity completely eliminates the need for the out-of-box Function Evaluator activity.
 
 ### Activity UI
-![Update Resources - General Settings](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityUpdateResources01.png)
+![Update Resources - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityUpdateResources01.png)
 
 #### Activity Display Name
 
@@ -33,7 +33,7 @@ Optional. The condition which must be satisfied for execution of this activity's
 
 ##### Iteration
 
-Optional. This is a lookup or expression returning a collection of values to iterate over. e.g. `[//Delta/MembersToAdd/Added]`. The instance value can be referenced in update definitions using lookup with the `[//Value/..]` grammar. e.g. `[//Value/Manager]`.
+Optional. This is a lookup or function expression returning a collection of values to iterate over. e.g. `[//Delta/MembersToAdd/Added]`. The instance value can be referenced in update definitions using lookup with the `[//Value/..]` grammar. e.g. `[//Value/Manager]`.
 
 ##### Request Actor
 
@@ -48,7 +48,7 @@ Service Account (FIMService) is the default actor.
 
 ###### Actor Expression
 
-Required when "Resolve From Expression" option is selected for Request Actor. Specify a lookup or expression which will resolve to the desired actor.
+Required when "Resolve From Expression" option is selected for Request Actor. Specify a lookup or function expression which will resolve to the desired actor.
 
 ###### Actor Account Name 
 
