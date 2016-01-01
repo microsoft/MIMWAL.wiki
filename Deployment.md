@@ -34,7 +34,7 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 * Download the source code: https://github.com/Microsoft/MIMWAL/archive/master.zip and extract it on to C:\ (or any other) drive.
 	> **Important**. Before extracting the downloaded zip file, UNBLOCK the zip file by right clicking on the file and in the properties dialogue clicking the ‘UNBLOCK’ button.
 	> 
-	> To avoid compliation issues due to long file paths, it's is recommended that you place the WAL source code directory in the drive root or a folder closer to it.
+	> To avoid compilation issues due to long file paths, it's is recommended that you place the WAL source code directory in the drive root or a folder closer to it.
 	
 * Ensure that the referenced assemblies and .NET utilities are copied / placed in the source code folder structure:
 	* src\Scripts
@@ -78,7 +78,7 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 	* In the GAC of the server with MIM / FIM Portal role  MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.dll and MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.UI.dll are registered. 
 	* The WAL Assembly Bindings redirects in the app.config and / or web.config are created / updated with the latest version of the WAL assemblies.
 	* A diagnostics source for WAL is present in the app.config and / or web.config.
-	* A ActivityInformationConfiguration object for each WAL activities is created / updated. All WAL AIC's are labelled with the "WAL: " prefix.
+	* An ActivityInformationConfiguration (AIC) object for each WAL activities is created / updated. All WAL AIC's are labelled with the "WAL: " prefix.
 	* An event log and a event source for WAL is registered. There will be a test event logged in the "WAL" event log.
 
 > **Note**:
@@ -89,4 +89,4 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 * Update the WAL assembly version in the workflow XOMLs by running the `UpdateWorkflowXoml.ps1` script once from any server with MIM / FIM Service role.
 
 > **Important**:
-> Do not uninstall older versions of WAL binaries from GAC at time point in time as it will abort any existing in-flight workflows that use WAL. Once all the requests that were in-flight before this deployment are processed, you can then safely unregister the older version from GAC.
+> Do not uninstall older versions of WAL binaries from the GAC at this point in time as it will abort any existing in-flight workflows that use WAL activities. Once all the requests that were in-flight before this deployment are processed, you can then choose to safely unregister the older version from the GAC.

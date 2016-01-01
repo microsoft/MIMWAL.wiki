@@ -84,7 +84,7 @@ Required. Specify how attributes are to be populated on the new resource. Lookup
 
 ### Implementation Guidance
 
-None.
+While the activity supports iteration, it is best to refrain from creating more than one resources in a single activity.
 
 ### Examples
 
@@ -141,42 +141,43 @@ The following Create Resource activity creates a dynamic group for all users whe
         <td>"All " + [//Target/OfficeLocation] + " Users"</td>
         <td>$DisplayName</td>
     </tr>
+    <tr>
 		<td>$DisplayName</td>
 		<td>DisplayName</td>
     </tr>
-    </tr>
+    <tr>
 		<td>RegexReplace($DisplayName,"[^A-Za-z0-9-]","")</td>
 		<td>AccountName</td>
     </tr>
-    </tr>
+    <tr>
 		<td>"Contoso"</td>
 		<td>Domain</td>
     </tr>
-    </tr>
+    <tr>
 		<td>WrapXPathFilter("/Person[OfficeLocation= '"+[//Target/OfficeLocation]+"']")</td>
 		<td>Filter</td>
     </tr>
-    </tr>
+    <tr>
 		<td>[//Queries/GroupOwner]</td>
 		<td>Owner</td>
     </tr>
-    </tr>
+    <tr>
 		<td>First([//Queries/GroupOwner])</td>
 		<td>DisplayedOwner</td>
     </tr>
-    </tr>
+    <tr>
 		<td>"true"</td>
 		<td>MembershipLocked</td>
     </tr>
-    </tr>
+    <tr>
 		<td>"None"</td>
 		<td>MembershipAddWorkflow</td>
     </tr>
-    </tr>
+    <tr>
 		<td>"Universal"</td>
 		<td>Scope</td>
     </tr>
-    </tr>
+    <tr>
 		<td>"Security"</td>
 		<td>Type</td>
     </tr>
