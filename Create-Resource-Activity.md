@@ -1,6 +1,6 @@
 ### Overview
 
-Create Resource activity is used to create new resources in MIM / FIM.
+Create Resource activity is used to create new resources in MIM / FIM. It implements the Conflict Detection features so that creation of duplicate objects can be avoided. It also allows the publication of the Resource ID which makes it a snap to store a reference to the newly created object in order to maintain a forward-link or back-link to the new object.
 
 ### Activity UI
 ![Create Resource - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityCreateResource01.png)
@@ -60,7 +60,7 @@ Optional. When this setting is selected, the child update requests will be subje
 
 ##### Target for Created Resource ID
 
-Optional. This is a lookup for an attribute or `WorkflowData` dictionary key to publish the `ObjectID` of the new resource created.
+Optional. This is a lookup for an attribute or `WorkflowData` dictionary key to publish the `ObjectID` of the new resource created. This makes it a snap to store a reference to the newly created object in order to maintain a forward-link or back-link to the new object.
 
 ##### Check for Conflict
 
@@ -83,6 +83,10 @@ Optional. If this setting is selected, the activity will generate an error when 
 Required. Specify how attributes are to be populated on the new resource. Lookups are used in value expressions, but an attribute name must be specified as the target. Variables may also be specified as a target and then used in the value expression for subsequent definitions.
 
 ### Implementation Guidance
+
+Use a [Verify Request][VerifyRequestActivity] activity prior to a Create Resource activity to ensure the resulting object will not result in a duplicate. While the Create Resource activity can detect conflicts, it cannot fail the request during the authorization phase with a *configurable* error and alert the user to the error like [Verify Request][VerifyRequestActivity] activity can.
+
+During attribute population, ensure that all required attributes are specified or the request will fail with a PostProcessingError since the Create request will fail.
 
 While the activity supports iteration, it is best to refrain from creating more than one resources in a single activity.
 
@@ -181,5 +185,7 @@ The following Create Resource activity creates a dynamic group for all users whe
 		<td>"Security"</td>
 		<td>Type</td>
     </tr>
-</table> 
+</table>
+
+[VerifyRequestActivity]: https://github.com/Microsoft/MIMWAL/wiki/Verify-Request-Activity
  
