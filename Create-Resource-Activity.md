@@ -1,6 +1,6 @@
 ### Overview
 
-Create Resource activity is used to create new resources in MIM / FIM. It implements the Conflict Detection features so that creation of duplicate objects can be avoided. It also allows the publication of the Resource ID which makes it a snap to store a reference to the newly created object in order to maintain a forward-link or back-link to the new object.
+The **Create Resource** activity is used to create new resources in MIM / FIM. It implements the Conflict Detection features so that creation of duplicate objects can be avoided. It also allows the publication of the Resource ID which makes it a snap to store a reference to the newly created object in order to maintain a forward-link or back-link to the new object.
 
 ### Activity UI
 ![Create Resource - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityCreateResource01.png)

@@ -1,5 +1,5 @@
 ### Overview
-Update Resources activity is the "bread and butter" activity of WAL. It is used to update MIM / FIM resources as well as populate `WorkflowData` dictionary. This activity completely eliminates the need for the out-of-box Function Evaluator activity.
+The **Update Resources** activity is the "bread and butter" activity of WAL. It is used to update MIM / FIM resources as well as populate `WorkflowData` dictionary. This activity completely eliminates the need for the out-of-box Function Evaluator activity.
 
 ### Activity UI
 ![Update Resources - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityUpdateResources01.png)

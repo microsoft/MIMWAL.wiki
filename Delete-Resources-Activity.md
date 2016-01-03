@@ -1,6 +1,6 @@
 ### Overview
 
-Delete Resources activity is used to delete one or more resources in MIM / FIM.
+The **Delete Resources** activity is used to delete one or more resources in MIM / FIM.
 
 ### Activity UI
 
