@@ -42,7 +42,7 @@ The activity internally uses the Notification activity shipped with MIM / FIM to
 
 ### Examples
 
-The following Send Email Notification activity sends a notification to the submitter when a request transitions into a "Failed Requests" set:
+The following Send Email Notification activity sends a notification to the submitter when a request transitions into a "Failed Requests" set (and after the FIMService Temporal Events SQL Agent Job is run). Before the activity executes, an [Update Resources][UpdateResources] activity is configured to populate a `WorkflowData` dictionary key using `ParametersTable()` function that is consumed in the email template to print details of what was requested:
 
 <table>
     <tr>
@@ -62,8 +62,9 @@ The following Send Email Notification activity sends a notification to the submi
         <td>[//Target/Creator]</td>
     </tr>
     <tr>
-        <td><b>SuppressException</b></td>
+        <td><b>Suppress Exception</b></td>
         <td>True</td>
     </tr>
 </table>
 
+[UpdateResources]: https://github.com/Microsoft/MIMWAL/wiki/Update-Resources-Activity

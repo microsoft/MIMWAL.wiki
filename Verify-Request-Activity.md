@@ -1,5 +1,5 @@
 ### Overview
-The** Verify Request** activity is an Authorization phase activity used to perform validation of the current request and reject the current request if it does not meet the validation criteria.
+The ** Verify Request** activity is an Authorization phase activity used to perform validation of the current request and reject the current request if it does not meet the validation criteria.
 
 ### Activity UI
 ![Verify Request - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityVerifyRequest01.png)
@@ -59,7 +59,7 @@ The following Verify Request activity ensures that when a user's account status 
 <table>
     <tr>
         <td><b>Activity Display Name</b></td>
-        <td>Ensure Account Status Reason is Provided</td>
+        <td>Ensure Account Status Update Reason is Provided</td>
     </tr>
     <tr>
         <td colspan="2"><b>Conditions</b></td>
