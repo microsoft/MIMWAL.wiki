@@ -110,7 +110,7 @@ XPath filter queries MIM Services for those objects that reference either the sa
 
 Then we iterate through each and every object found. Unfortunately, there’s no ‘break’ command, so the result of the workflow step will be ‘the last matching condition found’, not the first one.
 
->by the time this was implemented there was no 'break' command, as for now you can stop iterations by setting $__BREAK_ITERATION__ variable to true, regarding to the situation described below we simply need to add one extra expression: $found = $__BREAK_ITERATION__
+>by the time this was implemented there was no 'break' command, as for now you can stop iterations by setting $\__BREAK_ITERATION__ variable to true, regarding to the situation described below we simply need to add one extra expression: $found = $\__BREAK_ITERATION__
 
 ![](https://github.com/Microsoft/MIMWAL/wiki/images/ComplexApprovalScenario/image021.png)
  
