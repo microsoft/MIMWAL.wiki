@@ -1,5 +1,6 @@
 # MIM WAL Docs
 * [Home][home]
+* [Build and Deployment][deployment]
 * [Activities][activities]
 	* [Add Delay][AddDelayActivity]
 	* [Create Resource][CreateResourceActivity]
@@ -14,7 +15,6 @@
 * [Functions][functions]
 * [Lookups][lookups]
 * [Variables][variables]
-* [Build and Deployment][deployment]
 * [Real World Scenarios][scenarios]
 * [Troubleshooting][troubleshooting]
 * [FAQ][FAQ]
