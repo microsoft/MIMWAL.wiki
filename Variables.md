@@ -10,7 +10,7 @@ The following screenshot snippet shows a [Create Resource][CreateResource] activ
 
 ![Variables-Example01-CreateResource](https://github.com/Microsoft/MIMWAL/wiki/images/Variables-Example01-CreateResource.png)
 
-For an example of [Update Resources][UpdateResources] activity, see [https://github.com/Microsoft/MIMWAL/wiki/Scenario---ComplexApproval](https://github.com/Microsoft/MIMWAL/wiki/Scenario---ComplexApproval)
+For an example of [Update Resources][UpdateResources] activity making use of variables, see [Complex Approval Scenario][Scenario-ComplexApproval].
 
 ### Variable Scope
 
@@ -18,11 +18,12 @@ The variables are local to the activity they are defined in and cannot be used o
 
 ### Variables vs WorkflowData
 
-Variables is a WAL construct providing a temporary storage location for information that is used by the subsequent "update definitions" in the **same** [Update Resources][UpdateResources] or [Create Resource][CreateResource] activity while the  `WorkflowData`  dictionary is a FIM / MIM mechanism to provide a temporary storage location for information that may be required by **other downstream activities** within the same sequential workflow.
+Variables is a WAL construct providing a temporary storage location for information that is used by the subsequent "update definitions" in the **same activity** while the  `WorkflowData`  dictionary is a FIM / MIM mechanism to provide a temporary storage location for information that may be required by **other downstream activities** within the **same workflow**.
 
-`[//WorkflowData/..]` lookup is used to read and write to the `WorkflowData` dictionary where as the variable is accessed by it's name.
+`[//WorkflowData/..]` lookup is used to read and write to the `WorkflowData` dictionary where as the variable is accessed by its name.
 
 [UpdateResources]: https://github.com/Microsoft/MIMWAL/wiki/Update-Resources-Activity
 [CreateResource]: https://github.com/Microsoft/MIMWAL/wiki/Create-Resource-Activity
 [Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Advanced-Features-Iteration
+[Scenario-ComplexApproval]: https://github.com/Microsoft/MIMWAL/wiki/Scenario---ComplexApproval
 
