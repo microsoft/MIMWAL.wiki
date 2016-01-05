@@ -2,7 +2,7 @@
 
 The Workflow Parameter Lookups (aka Lookup Parameters, Lookup Expressions or simply Lookups) are used to extract a value for a field or attribute from one of the parameters passed to the workflow when it is launched. Lookups act as a token or variable that is evaluated when the Workflow is processed. Lookups consist of a Workflow Parameter and a Parameter Attribute.
 
-In addition to supporting and extending the capabilities of Lookup Parameters that are supported by the product, viz. `Request`, `Requestor`, `WorkflowData`, `Target` `RequestParameter` and `Delta`), WAL also supports `Approvers`, `ComparedRequest`, `Effective`, `Queries` and `Value` lookups. These are described below.
+In addition to supporting and extending the capabilities of Lookup Parameters that are supported by the product, viz. `Request`, `Requestor`, `WorkflowData`, `Target` `RequestParameter` and `Delta`, WAL also supports `Approvers`, `ComparedRequest`, `Effective`, `Queries` and `Value` lookups. These are described below.
 
 
 ### Lookup Parameters
@@ -204,12 +204,12 @@ The `Value` lookup is used in conjunction with the [Iteration][Iteration] featur
 
 #### Notes
 
-This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar. The [Generate Unique Value][GenerateUniqueValue] activity does not support deep resolution of `[\\Value]` lookup.
+This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar. The [Generate Unique Value][GenerateUniqueValue] activity does not support deep resolution of `[//Value]` lookup.
 
 #### Examples
 
-* `[\\Value]`
-* `[\\Value\AccountName]`
+* `[//Value]`
+* `[//Value/AccountName]`
 
 -----------
 
