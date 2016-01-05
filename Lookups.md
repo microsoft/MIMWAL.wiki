@@ -1,6 +1,11 @@
-## What are Lookups?
+### What are Workflow Lookups?
 
-## Lookup Parameters
+The Workflow Parameter Lookups (aka Lookup Parameters, Lookup Expressions or simply Lookups) are used to extract a value for a field or attribute from one of the parameters passed to the workflow when it is launched. Lookups act as a token or variable that is evaluated when the Workflow is processed. Lookups consist of a Workflow Parameter and a Parameter Attribute.
+
+In addition to supporting and extending the capabilities of Lookup Parameters that are supported by the product, viz. `Request`, `Requestor`, `WorkflowData`, `Target` `RequestParameter` and `Delta`), WAL also supports `Approvers`, `ComparedRequest`, `Effective`, `Queries` and `Value` lookups. These are described below.
+
+
+### Lookup Parameters
 
 * Approvers
 * ComparedRequest
@@ -14,136 +19,219 @@
 * Value
 * WorkflowData
 
-**Note:**  Variables ($VariableName) are not used in Lookups
+**Note:**  The WAL [Variables][Variables] are not supported for use in Lookups.
+
+-----------
 
 ### Approvers
 
 #### Description
 
-Returns a list of all approvers for the current request, in order of the date/time at which they approved it.
+The `Approvers` lookup is used to retrieve a list of all approvers for the current request, in order of the date/time at which they approved it.
 
 #### Notes
 
+This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar.
+
 #### Examples
 
-* [//Approvers]
-* [//Approvers/DisplayName]
-* [//Approvers/Manager/DisplayName]
+* `[//Approvers]`
+* `[//Approvers/DisplayName]`
+* `[//Approvers/Manager/DisplayName]`
+
+-----------
 
 ### ComparedRequest
 
 #### Description
-This parameter is used with the Verify Requests activity when doing request conflict identification.  It is used when specifying a match condition and refers to the request currently being evaluated.  The parameter behaves exactly like the [//Request] parameter, with additional support for the [//ComparedRequest/Delta] grammar which gives access to the request parameters of the compared request.
+The `ComparedRequest` lookup is used in the [Verify Request][VerifyRequest] activity when doing request conflict identification.  It is used when specifying a match condition and refers to the request currently being evaluated.  The lookup behaves exactly like the WAL `Request` lookup, with additional support for the `[//ComparedRequest/Delta]` grammar which gives access to the request parameters of the compared request.
 
 #### Notes
 
+This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar.
+
 #### Examples
-* [//ComparedRequest]
-* [//ComparedRequest/Creator/DisplayName]
-* [//ComparedRequest/Delta/DisplayName]
-* [//ComparedRequest/Delta/Manager/DisplayName]
+
+* `[//ComparedRequest]`
+* `[//ComparedRequest/Creator/DisplayName]`
+* `[//ComparedRequest/Delta/DisplayName]`
+* `[//ComparedRequest/Delta/Manager/DisplayName]`
+
+-----------
 
 ### Delta
 
 #### Description
-The WAL offers full support for the delta parameter and leverages it to provide access to request parameter data.  Any attribute populated/modified by a request can be accessed via the delta lookup.  Additionally, modifications to any multivalued attribute can be accessed using the [//Delta/Attribute/Added] and [//Delta/Attribute/Removed] grammar.
+
+The WAL offers full support for the delta parameter and leverages it to provide access to request parameter data.  Any attribute populated/modified by a request can be accessed via the delta lookup.  Additionally, modifications to any multivalued attribute can be accessed using the [//Delta/Attribute/Added] and [//Delta/Attribute/Removed] grammar. The deep resolution against the multi-valued references is also supported.
 
 #### Notes
 
+The WAL extends the `Delta` lookup by supporting any available attribute on a resource, not just `ExplicitMember/Added` and `ExplicitMember/Removed`. Note that if an attribute is deleted / cleared during a request, it will **not** appear in the `Delta` lookup. Hence using `Delta` lookup it will not be possible to differentiate deleted attribute in a request and existing attribute with no value in the target. If there is a need to know if the attribute is deleted, perform a `ParametersContain([//Request/RequestParameter], "<AttributeName>")` check.
+
 #### Examples
-* [//Delta/DisplayName]
-* [//Delta/Manager]
-* [//Delta/Manager/DisplayName]
-* [//Delta/ExplicitMember/Added]
-* [//Delta/ExplicitMember/Removed]
-* [//Delta/ExplicitMember/Added/DisplayName]
-* [//Delta/ExplicitMember/Removed/DisplayName]
-* [//Delta/ExplicitMember/Added/Manager/DisplayName]
-* [//Delta/ExplicitMember/Removed/Manager/CostCenter/CostCenterCode]
+* `[//Delta/DisplayName]`
+* `[//Delta/Manager]`
+* `[//Delta/Manager/DisplayName]`
+* `[//Delta/ExplicitMember/Added]`
+* `[//Delta/ExplicitMember/Removed]`
+* `[//Delta/ExplicitMember/Added/DisplayName]`
+* `[//Delta/ExplicitMember/Removed/DisplayName]`
+* `[//Delta/ExplicitMember/Added/Manager/DisplayName]`
+* `[//Delta/ExplicitMember/Removed/Manager/CostCenter/CostCenterCode]`
 
-
+-----------
 
 ### Effective
 
 #### Description
-When running an activity in an authorization workflow, effective will return the value of an attribute after the request is committed. If the attribute was changed as part of the request, this will match its Delta equivalent.  If not, it will match its Target equivalent.  When running in an action workflow, Effective will always match Target.
+
+When running an activity in an authorization workflow, the `Effective` lookup will return the value of an attribute as if the request is committed. If the attribute was changed as part of the request, this will match its `Delta` equivalent.  If not, it will match its `Target` equivalent.  When running in an action workflow, `Effective` will always match `Target`.
 
 #### Notes
 
+This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar. For clarity of purpose, use a `Delta` or `Target` lookup syntax unless you really mean you need the `Effective` value. 
+
 #### Examples
-* [//Effective]
-* [//Effective/DisplayName]
-* [//Effective/Manager/DisplayName]
-* [//Effective/Manager/Manager/DisplayName]
+
+* `[//Effective]`
+* `[//Effective/DisplayName]`
+* `[//Effective/Manager/DisplayName]`
+* `[//Effective/Manager/Manager/DisplayName]`
+
+-----------
 
 ### Queries
 
 #### Description
-For activities with built-in query capabilities, this lookup parameter is used to access the results of specified queries. Queries are run once and then accessible within the context of the parent activity.
+
+For activities with built-in query capabilities, the `Queries` lookup parameter is used to access the results of specified queries. Queries are run once and then accessible within the context of the same activity.
 
 #### Notes
+
+This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar.
+
 #### Examples
-* [//Queries/Key]
-* [//Queries/Key/DisplayName]
-* [//Queries/Key/Manager/DisplayName]
+
+For a query named `Leavers` with XPath search filter defined as `/Person[EmployeeStatus = 'Leaver']`, the results can be accessed as:
+
+* `[//Queries/Leavers]`
+* `[//Queries/Leavers/DisplayName]`
+* `[//Queries/Leavers/Manager/DisplayName]`
+
+-----------
 
 ### Request
 
 #### Description
 
-Resolution behavior is similar to FIM's native behavior, with added support for deep resolution against multivalued reference values.
+The `Request` lookup is used to access the attributes of the current request.
 
 #### Notes
+
+The WAL extends the `Request` lookup by supporting any attribute on the current request, not just the `CreatedDate`. The deep resolution against the multi-valued references is also supported. To access the attributes populated / modified on the Target of the request, use `[//Request/RequestParameter]` in conjunction with `Parameter*` functions.
+
 #### Examples
-* [//Request]
-* [//Request/CreatedDate]
-* [//Request/Creator/DisplayName]
-* [//Request/Creator/Manager/DisplayName]
-* [//Request/RequestParameter]
+
+* `[//Request]`
+* `[//Request/CreatedDate]`
+* `[//Request/Creator/DisplayName]`
+* `[//Request/Creator/Manager/DisplayName]`
+* `[//Request/RequestParameter]`
+
+-----------
  
 ### Requestor
+
 #### Description
 
-Resolution behavior is similar to MIM's native behavior, with added support for deep resolution against multivalued reference values.
+The `Requestor` lookup is used to access the attributes of the submitter of the request.
 
 #### Notes
 
+Resolution behaviour of `Requestor` lookup the is similar to MIM's native behaviour, with added support for deep resolution against multivalued reference values.
+
 #### Examples
-* [//Requestor]
-* [//Requestor/DisplayName]
-* [//Requestor/Manager/DisplayName]
+
+* `[//Requestor]`
+* `[//Requestor/DisplayName]`
+* `[//Requestor/Manager/DisplayName]`
+
+-----------
 
 ### RequestParameter
+
 #### Description
-Resolution behavior is identical to MIM's native behavior. Only AllChangesAuthorizationTable and AllChangesActionTable are valid lookups.
+
+Resolution behaviour for `RequestParameter` is identical to MIM's native behaviour. Only `AllChangesAuthorizationTable` and `AllChangesActionTable` are valid lookups.
 
 #### Notes
 
+The use of `RequestParameter` lookup is **discouraged / deprecated** in WAL activities in favour of `[//Request/RequestParameter]` lookup.
+
 #### Examples
-* [//RequestParameter/AllChangesAuthorizationTable]
-* [//RequestParameter/AllChangesActionTable]
+
+* `[//RequestParameter/AllChangesAuthorizationTable]`
+* `[//RequestParameter/AllChangesActionTable]`
+
+-----------
 
 ### Target
+
 #### Description
-Resolution behavior is similar to MIM's native behavior, with added support for deep resolution against multivalued reference values.
+
+The `Target` lookup is used to access the attributes of the resource that is currently being created, modified or deleted.
 
 #### Notes
 
+The WAL extends the `Target` lookup by supporting create requests, not just update or delete requests. The deep resolution against the multi-valued references is also supported.
+
 #### Examples
-* [//Target]
-* [//Target/DisplayName]
-* [//Target/Manager/DisplayName]
-* [//Target/Manager/Manager/DisplayName]
-* [//Target/ExplicitMember/DisplayName]
-* [//Target/ExplicitMember/Manager/DisplayName]
+* `[//Target]`
+* `[//Target/DisplayName]`
+* `[//Target/Manager/DisplayName]`
+* `[//Target/Manager/Manager/DisplayName]`
+* `[//Target/ExplicitMember/DisplayName]`
+* `[//Target/ExplicitMember/Manager/DisplayName]`
+
+-----------
+
+### Value
+
+#### Description
+
+The `Value` lookup is used in conjunction with the [Iteration][Iteration] feature of the WAL activities to access the current instance value of the collection over which the activity is iterating. It is also used in the [Generate Unique Value][GenerateUniqueValue] activity to access the current generate value candidate for uniqueness testing.  
+
+#### Notes
+
+This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar. The [Generate Unique Value][GenerateUniqueValue] activity does not support deep resolution of `[\\Value]` lookup.
+
+#### Examples
+
+* `[\\Value]`
+* `[\\Value\AccountName]`
+
+-----------
 
 ### WorkflowData
+
 #### Description
-Resolution behavior is similar to MIM's native behavior, with added support for deep resolution against multivalued and single-valued reference values.
+
+The `WorkflowData` dictionary is a temporary storage location for information that may be required by other downstream activities within the same sequential workflow.  Variables of standard types can be created on the fly here and retrieved as easily. There is no need to specify the data type during creation; it is derived from the data on-hand. Data in the dictionary is persisted along with the entire workflow during dehydration and is available again after rehydration.
+
+The `WorkflowData` lookup is used to read and write to the `WorkflowData` dictionary.
 
 #### Notes
 
+The `WorkflowData` lookup resolution behaviour is similar to MIM's native behaviour, with added support for deep resolution against multivalued and single-valued reference values.
+
 #### Examples
-* [//WorkflowData/Key]
-* [//WorkflowData/Key/DisplayName]
-* [//WorkflowData/Key/Manager/DisplayName]
+* `[//WorkflowData/Key]`
+* `[//WorkflowData/Key/DisplayName]`
+* `[//WorkflowData/Key/Manager/DisplayName]`
+
+
+[Variables]: https://github.com/Microsoft/MIMWAL/wiki/Variables
+[VerifyRequest]: https://github.com/Microsoft/MIMWAL/wiki/Verify-Request-Activity
+[Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Advanced-Features-Iteration
+[GenerateUniqueValue]: https://github.com/Microsoft/MIMWAL/wiki/Generate-Unique-Value-Activity
