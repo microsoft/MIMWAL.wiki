@@ -12,7 +12,7 @@ The following prerequisites are required ***only*** on the build / developer mac
 		* Microsoft.IdentityManagement.WFExtensionInterfaces.dll
 		* Microsoft.ResourceManagement.dll
 		* Microsoft.ResourceManagement.WorkflowContract.dll
-		> **Note:** It's purely a (strong) recommendation and not a hard and fast requirement that you use get these files from FIM build v4.1.3496.0.  
+			* **Note:** It's purely a (strong) recommendation and not a hard and fast requirement that you use get these files from FIM build v4.1.3496.0.		
 	* System.Management.Automation.dll v1.0.0.0.
 		* This file is located at C:\Windows\assembly\GAC_MSIL\System.Management.Automation\1.0.0.0__31bf3856ad364e35)
 * Copies of the following .NET Framework 3.5 SDK utilities:
