@@ -1,6 +1,6 @@
 # Complex approval scenario using an approval matrix and approval delegation
 
->The original intention of this page is show a real-world usage of WAL's activities, how to use update resource and verify request activities, how to use variables and workflow data, how to do 'for-each' calculations and so on... While solution described below works in the production environment, it could not be easily copy-pasted to your environment due to other schema differences, policies, RCDC objects and millions of other things... 
+>The original intention of this page was to show a real-world usage of WAL's activities, how to use update resource and verify request activities, how to use variables and workflow data, how to do 'for-each' calculations and so on... While solution described below works in the production environment, it could not be easily copy-pasted to your environment due to other schema differences, policies, RCDC objects and millions of other things... 
 
 ## Problem definition
 
