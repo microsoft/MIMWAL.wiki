@@ -24,7 +24,7 @@
 [functions]: https://github.com/Microsoft/MIMWAL/wiki/Functions
 [lookups]: https://github.com/Microsoft/MIMWAL/wiki/Lookups
 [variables]: https://github.com/Microsoft/MIMWAL/wiki/Variables
-[deployment]: https://github.com/Microsoft/MIMWAL/wiki/deployment
+[deployment]: https://github.com/Microsoft/MIMWAL/wiki/build-and-deployment
 [scenarios]: https://github.com/Microsoft/MIMWAL/wiki/Scenarios
 [troubleshooting]: https://github.com/Microsoft/MIMWAL/wiki/troubleshooting
 [FAQ]: https://github.com/Microsoft/MIMWAL/wiki/FAQ
