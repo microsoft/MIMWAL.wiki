@@ -1,12 +1,38 @@
-## Description
+### Overview
 
-## Types of Functions
+WAL functions enable you to modify attribute values prior to flowing them to a target in a value expression or when defining a XPath search filter. Each function can be grouped into one or more of the following categories. 
 
-The type of function is determined by it's output format.  Some functions return a boolean, while others return a value
+> A listing of functions in alphabetical order can be found here [MIMWAL Functions Table][MIMWalFunctionsTable].
 
-### Boolean Functions
+### Conversion Functions
 
+* [ConvertFromBase64][ConvertFromBase64Function]
+* [ConvertSIDToString][ConvertSIDToStringFunction]
+* [ConvertStringToGUID / ConvertToGUID][ConvertStringToGUIDFunction]
+* [ConvertToBase64][ConvertToBase64Function]
+* [ConvertToBoolean][ConvertToBooleanFunction]
+* [ConvertToNumber][ConvertToNumberFunction]
+* [ConvertToString][ConvertToStringFunction]
+* [ConvertToUniqueIdentifier][ConvertToUniqueIdentifierFunction]
+* [DateTimeFromFileTimeUTC][DateTimeFromFileTimeUTCFunction]
+* [DateTimeToFileTimeUTC][DateTimeToFileTimeUTCFunction]
 
+### DateTime Functions
+
+* [After][AfterFunction]
+* [Before][BeforeFunction]
+* [DateTimeAdd][DateTimeAddFunction]
+* [DateTimeFormat][DateTimeFormatFunction]
+* [DateTimeFromFileTimeUTC][DateTimeFromFileTimeUTCFunction]
+* [DateTimeNow][DateTimeNowFunction]
+* [DateTimeSubtract][DateTimeSubtractFunction]
+* [DateTimeToFileTimeUTC][DateTimeToFileTimeUTCFunction]
+
+### Directory Functions
+
+* [EscapeDNComponent][EscapeDNComponentFunction]
+
+### Inspection Functions
 
 * [After][AfterFunction]
 * [And][AndFunction]
@@ -20,37 +46,45 @@ The type of function is determined by it's output format.  Some functions return
 * [Or][OrFunction]
 * [ParametersContain][ParametersContainFunction]
 * [RegexMatch][RegexMatchFunction]
+* [ValueType][ValueTypeFunction]
 
-### Value Functions
+### Math Functions
+
 * [Add][AddFunction]
 * [BitAnd][BitAndFunction]
 * [BitNot][BitNotFunction]
 * [BitOr][BitOrFunction]
-* [Concatenate][ConcatenateFunction]
+* [RandomNum][RandomNumFunction]
+* [Subtract][SubtractFunction]
+
+### Multi-valued Functions
+
 * [ConcatenateMultivaluedString][ConcatenateMultivaluedStringFunction]
-* [ConvertFromBase64][ConvertFromBase64Function]
-* [ConvertSIDToString][ConvertSIDToStringFunction]
-* [ConvertStringToGUIDConvertToGUID][ConvertStringToGUIDConvertToGUIDFunction]
-* [ConvertToBase64][ConvertToBase64Function]
-* [ConvertToBoolean][ConvertToBooleanFunction]
-* [ConvertToNumber][ConvertToNumberFunction]
-* [ConvertToString][ConvertToStringFunction]
 * [ConvertToUniqueIdentifier][ConvertToUniqueIdentifierFunction]
 * [Count][CountFunction]
-* [CRLF][CRLFFunction]
-* [DateTimeAdd][DateTimeAddFunction]
-* [DateTimeFormat][DateTimeFormatFunction]
-* [DateTimeFromFileTimeUTC][DateTimeFromFileTimeUTCFunction]
-* [DateTimeNow][DateTimeNowFunction]
-* [DateTimeSubtract][DateTimeSubtractFunction]
-* [DateTimeToFileTimeUTC][DateTimeToFileTimeUTCFunction]
-* [EscapeDNComponent][EscapeDNComponentFunction]
-* [EvaluateExpression][EvaluateExpressionFunction]
-* [First][FirstFunction]
-* [GenerateRandomPassword][GenerateRandomPasswordFunction]
-* [IIF][IIFFunction]
 * [InsertValues][InsertValuesFunction]
+* [First][FirstFunction]
 * [Last][LastFunction]
+* [ParametersList][ParametersListFunction]
+* [ParametersTable][ParametersTableFunction]
+* [ParameterValue][ParameterValueFunction]
+* [ParameterValueAdded][ParameterValueAddedFunction]
+* [ParameterValueRemoved][ParameterValueRemovedFunction]
+* [RemoveDuplicates][RemoveDuplicatesFunction]
+* [RemoveValues][RemoveValuesFunction]
+* [SortList][SortListFunction]
+* [ValueByIndex][ValueByIndexFunction]
+
+### Program Flow Functions
+
+* [IIF][IIFFunction]
+
+### Text Functions
+
+* [Concatenate][ConcatenateFunction]
+* [CRLF][CRLFFunction]
+* [EvaluateExpression][EvaluateExpressionFunction]
+* [GenerateRandomPassword][GenerateRandomPasswordFunction]
 * [Left][LeftFunction]
 * [LeftPad][LeftPadFunction]
 * [Length][LengthFunction]
@@ -59,35 +93,19 @@ The type of function is determined by it's output format.  Some functions return
 * [Mid][MidFunction]
 * [NormalizeString][NormalizeStringFunction]
 * [Null][NullFunction]
-* [ParametersList][ParametersListFunction]
-* [ParametersTable][ParametersTableFunction]
-* [ParameterValue][ParameterValueFunction]
-* [ParameterValueAdded][ParameterValueAddedFunction]
-* [ParameterValueRemoved][ParameterValueRemovedFunction]
 * [ProperCase][ProperCaseFunction]
-* [RandomNum][RandomNumFunction]
+* [RegexMatch][RegexMatchFunction]
 * [RegexReplace][RegexReplaceFunction]
-* [RemoveDuplicates][RemoveDuplicatesFunction]
-* [RemoveValues][RemoveValuesFunction]
 * [ReplaceString][ReplaceStringFunction]
 * [Right][RightFunction]
 * [RightPad][RightPadFunction]
 * [RTrim][RTrimFunction]
-* [SortList][SortListFunction]
 * [SplitString][SplitStringFunction]
-* [Subtract][SubtractFunction]
 * [TitleCase][TitleCaseFunction]
 * [Trim][TrimFunction]
 * [UpperCase][UpperCaseFunction]
-* [ValueByIndex][ValueByIndexFunction]
-* [ValueType][ValueTypeFunction]
 * [Word][WordFunction]
 * [WrapXPathFilter][WrapXPathFilterFunction]
-
-## Function Table
-A complete table of MIM WAL Functions can be found here [MIM WAL Functions Table][MIMWalFunctionsTable]
-
-
 
 [AddFunction]: https://github.com/Microsoft/MIMWAL/wiki/Add-Function
 [AfterFunction]: https://github.com/Microsoft/MIMWAL/wiki/After-Function
@@ -101,7 +119,7 @@ A complete table of MIM WAL Functions can be found here [MIM WAL Functions Table
 [ContainsFunction]: https://github.com/Microsoft/MIMWAL/wiki/Contains-Function
 [ConvertFromBase64Function]: https://github.com/Microsoft/MIMWAL/wiki/ConvertFromBase64-Function
 [ConvertSIDToStringFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertSIDToString-Function
-[ConvertStringToGUIDConvertToGUIDFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertStringToGUIDConvertToGUID-Function
+[ConvertStringToGUIDFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertStringToGUID-Function
 [ConvertToBase64Function]: https://github.com/Microsoft/MIMWAL/wiki/ConvertToBase64-Function
 [ConvertToBooleanFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertToBoolean-Function
 [ConvertToNumberFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertToNumber-Function
@@ -162,8 +180,5 @@ A complete table of MIM WAL Functions can be found here [MIM WAL Functions Table
 [ValueTypeFunction]: https://github.com/Microsoft/MIMWAL/wiki/ValueType-Function
 [WordFunction]: https://github.com/Microsoft/MIMWAL/wiki/Word-Function
 [WrapXPathFilterFunction]: https://github.com/Microsoft/MIMWAL/wiki/WrapXPathFilter-Function
-
-
-
 [MIMWalFunctionsTable]: https://github.com/Microsoft/MIMWAL/wiki/Functions-Table
 

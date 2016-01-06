@@ -56,7 +56,7 @@
 [DirectoryFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Directory-Functions
 [InspectionFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Inspection-Functions
 [MathFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Math-Functions
-[MultiValuedFunctions]: https://github.com/Microsoft/MIMWAL/wiki/MultiValued-Functions
-[ProgramFlowFunctions]: https://github.com/Microsoft/MIMWAL/wiki/ProgramFlow-Functions
+[MultiValuedFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Multi-Valued-Functions
+[ProgramFlowFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Program-Flow-Functions
 [TextFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Text-Functions
 [ExternalWALExamples]: https://github.com/Microsoft/MIMWAL/wiki/WAL-On-Web
