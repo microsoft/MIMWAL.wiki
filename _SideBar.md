@@ -13,6 +13,14 @@
 	* [Verify Request][VerifyRequestActivity]
 * [Activity Advanced Features][ActivityAdvancedFeatures]
 * [Functions][Functions]
+	* [Conversion Functions][ConversionFunctions]
+	* [DateTime Functions][DateTimeFunctions]
+	* [Directory Functions][DirectoryFunctions]
+	* [Inspection Functions][InspectionFunctions]
+	* [Math Functions][MathFunctions]
+	* [Multi-valued Functions][MultiValuedFunctions]
+	* [Program Flow Functions][ProgramFlowFunctions]
+	* [Text Functions][TextFunctions]
 * [Lookups][Lookups]
 * [Variables][Variables]
 * [XPath Search Filter][XPathSearchFilter]
@@ -42,3 +50,11 @@
 [VerifyRequestActivity]: https://github.com/Microsoft/MIMWAL/wiki/Verify-Request-Activity
 [XPathSearchFilter]: https://github.com/Microsoft/MIMWAL/wiki/XPath-Search-Filter
 [CustomActivityDevelopment]: https://github.com/Microsoft/MIMWAL/wiki/Custom-Activity-Development
+[ConversionFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Conversion-Functions
+[DateTimeFunctions]: https://github.com/Microsoft/MIMWAL/wiki/DateTime-Functions
+[DirectoryFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Directory-Functions
+[InspectionFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Inspection-Functions
+[MathFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Math-Functions
+[MultiValuedFunctions]: https://github.com/Microsoft/MIMWAL/wiki/MultiValued-Functions
+[ProgramFlowFunctions]: https://github.com/Microsoft/MIMWAL/wiki/ProgramFlow-Functions
+[TextFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Text-Functions

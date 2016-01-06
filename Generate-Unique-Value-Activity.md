@@ -53,7 +53,7 @@ Workflows in MIM, in general, are not meant to be run on batch / bulk updates. T
 
 ### Examples
 
-The following Generate Unique Value activity generates an account name that is unique in the FIMSerive database as well as Active Directory. The account name is generated using user's first name and last name and suffixed with a number, if required, to make it unique.
+The following Generate Unique Value activity generates an account name that is unique in the FIMSerive database as well as Active Directory. The account name is generated using user's first name and last name, optionally middle name and suffixed with a number, if required, to make it unique.
 
 <table>
     <tr>
@@ -87,10 +87,13 @@ The following Generate Unique Value activity generates an account name that is u
         <td colspan="2"><b>Value Expressions</b></td>
     </tr>
     <tr>
-        <td colspan="2">NormalizeString([//Target/FirstName]+[//Target/LastName])</td>
+        <td colspan="2">NormalizeString([//Target/FirstName] + [//Target/LastName])</td>
     </tr>
     <tr>
-        <td colspan="2">NormalizeString([//Target/FirstName]+[//Target/LastName]) + [//UniquenessKey]</td>
+        <td colspan="2">NormalizeString([//Target/FirstName] + Left([//Target/MiddleName], 1) + [//Target/LastName])</td>
+    </tr>
+    <tr>
+        <td colspan="2">NormalizeString([//Target/FirstName] + [//Target/LastName]) + [//UniquenessKey]</td>
     </tr>
 </table> 
  
