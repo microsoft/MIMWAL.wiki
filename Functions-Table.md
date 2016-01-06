@@ -88,7 +88,7 @@
 [ContainsFunction]: https://github.com/Microsoft/MIMWAL/wiki/Contains-Function
 [ConvertFromBase64Function]: https://github.com/Microsoft/MIMWAL/wiki/ConvertFromBase64-Function
 [ConvertSIDToStringFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertSIDToString-Function
-[ConvertStringToGUIDConvertToGUIDFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertStringToGUIDConvertToGUID-Function
+[ConvertStringToGUIDFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertStringToGUID-Function
 [ConvertToBase64Function]: https://github.com/Microsoft/MIMWAL/wiki/ConvertToBase64-Function
 [ConvertToBooleanFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertToBoolean-Function
 [ConvertToNumberFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertToNumber-Function
