@@ -1,83 +1,82 @@
-### WAL Function Listing in Alphabetical Order
-
+### WAL Function Listing in Alphabetical Order			
+			
 Function	|	 Description 	|
  --- 	|	 --- 	|
-[Add][AddFunction] `Add(value:int, value:int)`	|	Adds two numbers.	|
-[After][AfterFunction] `After(value:datetime, comparison:datetime)`	|	Returns Boolean value indicating whether the first date is later than the second.	|
-[And][AndFunction] `And(condition:bool, condition:bool)`	|	Returns Boolean value indicating whether or not both conditions are true.	|
-[Before][BeforeFunction] `Before(value:datetime, comparison:datetime)`	|	Returns Boolean value indicating whether the first date is earlier than the second.	|
-[BitAnd][BitAndFunction] `BitAnd(mask:integer, value:flag)`	|	Applies a bitmask on a flag to 0.	|
-[BitNot][BitNotFunction] `BitNot(value:flag)`	|	Inverses each bit.	|
-[BitOr][BitOrFunction] `BitOr(mask:integer, value:flag)`	|	Applies a bitmask on a flag to 1.	|
-[Concatenate][ConcatenateFunction] `Concatenate(string1:string, string2:string, ....)`	|	Concatenates two or more strings.	|
-[ConcatenateMultivaluedString][ConcatenateMultivaluedStringFunction] `ConcatenateMultivaluedString(values:List<string>, delimiter:string)`	|	Used to generate a string which represents multiple string values.	|
-[Contains][ContainsFunction] `Contains(values:List<>, value:object)`	|	Returns Boolean value indicating whether the value exists in the list of values. String comparisons will be performed without case sensitivity.	|
-[ConvertFromBase64][ConvertFromBase64Function] `ConvertFromBase64(base64string:string)`	|	Converts a base64 string to a byte array	|
-[ConvertSIDToString][ConvertSIDToStringFunction] `ConvertSidToString(sid:binary)`	|	Converts a byte array containing a security identifier to a string.	|
-[ConvertStringToGUID / ConvertToGUID][ConvertStringToGUIDFunction] `ConvertStringToGuid(value:string)`	|	Converts the string representation of a GUID to a binary representation of the GUID.	|
-[ConvertToBase64][ConvertToBase64Function] `ConvertToBase64(input:binary)`	|	Converts a byte array to a base64 encoded string.	|
-[ConvertToBoolean][ConvertToBooleanFunction] `ConvertToBoolean(value:string) or ConvertToBoolean(value:integer)`	|	Converts a string or a number to a boolean value.	|
-[ConvertToNumber][ConvertToNumberFunction] `ConvertToNumber(value:string) or ConvertToNumber(value:boolean)`	|	Converts a string or a boolean value to a number.	|
-[ConvertToString][ConvertToStringFunction] `ConvertToString(value:integer) or ConvertToString(value:boolean)`	|	Convert a value to its string representation.	|
-[ConvertToUniqueIdentifier][ConvertToUniqueIdentifierFunction] `ConvertToUniqueIdentifier(guid(s):[list or object])`	|	Converts all supplied guids to a unique identifiers so they can be used in native FIM activities such as the Approval activity.	|
-[Count][CountFunction] `Count(values:[list or object])`	|	Returns the number of entries in a list. If an object is passed (single string or resource ID, for example), the count will be 1. If a null value is supplied, the count will be 0.	|
-[CRLF][CRLFFunction] `CRLF()`	|	Generates a Carriage Return/Line Feed.	|
-[DateTimeAdd][DateTimeAddFunction] `DateTimeAdd(date:datetime, timespan:string)`	|	This function can be used to add/subtract a timespan to/from the supplied date/time.	|
-[DateTimeFormat][DateTimeFormatFunction] `DateTimeFormat(date:datetime, format:string)`	|	Formats the value of the first DateTime parameter in the format specified in the second string parameter.	|
-[DateTimeFromFileTimeUTC][DateTimeFromFileTimeUTCFunction] `DateTimeFromFileTimeUtc(long:fileTime)`	|	Converts the specified Windows file time to an equivalent UTC time.	|
-[DateTimeNow][DateTimeNowFunction] `DateTimeNow()`	|	Returns the current date/time in UTC.	|
-[DateTimeSubtract][DateTimeSubtractFunction] `DateTimeToFileTimeUtc(date:DateTime)`	|	Converts a date in the Windows file time format.	|
-[DateTimeToFileTimeUTC][DateTimeToFileTimeUTCFunction] `DateTimeSubtract(date:DateTimeEndDate, date:DatetimeStartDate)`	|	Gets the timespan between the two dates.	|
-[Eq][EqFunction] `Eq(value:object, value:object)`	|	Determines the equivalence between two objects or values and returns true if they are equal.	|
-[EscapeDNComponent][EscapeDNComponentFunction] `EscapeDNComponent(dnComponent:string)`	|	Escape the DN component of a distinguished name specified in LDAP format.	|
-[EvaluateExpression][EvaluateExpressionFunction] `EvaluateExpression(expression:string)`	|	Evaluate the specified expression. The caller activity must read the all lookups used in the expression separately.	|
-[First][FirstFunction] `First(values:[list or object])`	|	Returns the first value in a list.	|
-[GenerateRandomPassword][GenerateRandomPasswordFunction] `GenerateRandomPassword(length:int)`	|	Generates an alphanumeric password of the specified length.	|
-[GreaterThan][GreaterThanFunction] `GreaterThan(value:int, comparison:int)`	|	Returns Boolean value indicating whether the first integer is greater than the second.	|
-[IIF][IIFFunction] `IIF(condition:bool, trueReturn:object, falseReturn:object)`	|	Return the second or third parameter based on the evaluation of the condition specified as first parameter.	|
-[InsertValues][InsertValuesFunction] `InsertValues(value(s):[list or object])`	|	Used with the Update Resources activity to specify that a value or list of values should be inserted into a multivalued target attribute.	|
-[IsPresent][IsPresentFunction] `IsPresent(value:object)`	|	Returns false if the supplied value is null. Returns true if it is not.	|
-[Last][LastFunction] `Last(values:[list or object])`	|	Returns the last value in a list.	|
-[Left][LeftFunction] `Left(value:string, length:int)`	|	Returns he leading substring of specified length. If the specified length is greater than the input string, the entire input string is returned.	|
-[LeftPad][LeftPadFunction] `LeftPad(value:string, length:int, padding:char)`	|	Returns a new string that is equivalent to string specified in the first input parameter, but right-aligned and padded on the left with as many padding characters as needed to create the specified length.	|
-[Length][LengthFunction] `Length(value:string)`	|	Returns the length of the string.	|
-[LessThan][LessThanFunction] `LessThan(value:int, comparison:int)`	|	Returns Boolean value indicating whether the first integer is less than the second.	|
-[LowerCase][LowerCaseFunction] `LowerCase(value:string)`	|	Converts all characters in a string to the lower case based on current culture.	|
-[LTrim][LTrimFunction] `LTrim(value:string,[trimChars:string])`	|	remove leading white spaces or specified characters from a string.	|
-[Mid][MidFunction] `Mid(value:string, start:int, length:int)`	|	Returns a specified number of characters from a specified position in a string.	|
-[NormalizeString][NormalizeStringFunction] `NormalizeString(value:string, substitutions:string)`	|	Normalizes the first string, first by replacing the character substitutions specified in the second string and then removing all diacritics using the .NET string normalization function.	|
-[Not][NotFunction] `Not(condition:bool)`	|	Flips the Boolean value of the supplied condition.	|
-[Null][NullFunction] `Null()`	|	Returns a null value. You can use this function in Update Resources with the "Allow Null" checkbox to clear the value of an attribute.	|
-[Or][OrFunction] `Or(condition:bool, condition:bool)`	|	Returns Boolean value indicating if either condition is true.	|
-[ParametersList][ParametersListFunction] `ParametersContain(requestparameters:List<RequestParameter>, attribute:string)`	|	When supplied the request parameters for a request (for example, [//Request/RequestParameter]) and an attribute name, returns a Boolean value indicating if the attribute was modified by the request.	|
-[ParametersContain][ParametersContainFunction] `ParametersList(requestparameters:List<RequestParameter>)`	|	Returns the list of attribute names in the request parameters of an arbitrary request	|
-[ParametersTable][ParametersTableFunction] `ParametersTable(requestparameters:List<RequestParameter>)`	|	Returns a table of attribute name, modification type and modified values in the request parameters of an arbitrary request	|
-[ParameterValue][ParameterValueFunction] `ParameterValue(requestparameters:List<RequestParameter>, attribute:string)`	|	Returns the value of a request parameter of an arbitrary request. When the request is for an update of a multi-valued attribute, ParameterValueAdded() and ParameterValueRemoved() must be used.	|
-[ParameterValueAdded][ParameterValueAddedFunction] `ParameterValueAdded(requestparameters:List<RequestParameter>, attribute:string)`	|	Returns the added values of a multi-valued request parameter of an arbitrary request.	|
-[ParameterValueRemoved][ParameterValueRemovedFunction] `ParameterValueRemoved(requestparameters:List<RequestParameter>, attribute:string)`	|	Returns the removed values of a multi-valued request parameter of an arbitrary request.	|
-[ProperCase][ProperCaseFunction] `ProperCase(value:string)`	|	Converts the first character of each space-delimited word in a string to upper case and all other characters are converted to lower case.	|
-[RandomNum][RandomNumFunction] `SortList(values:[list or object])`	|	Sorts the specified List.	|
-[RegexMatch][RegexMatchFunction] `SplitString(input:string, separator:string, [count:integer])`	|	Splits the string into substring delimited by the specified separator.	|
-[RegexReplace][RegexReplaceFunction] `Subtract(value:integer, value:integer)`	|	Subtracts the second integer value from the first.	|
-[RemoveDuplicates][RemoveDuplicatesFunction] `RandomNum(start:int, end:int)`	|	Returns a random number within a specified interval.	|
-[RemoveValues][RemoveValuesFunction] `RegexMatch(value:string, pattern:string)`	|	Returns a Boolean value indicating if the string matches the regex pattern.	|
-[ReplaceString][ReplaceStringFunction] `RegexReplace(value:string, pattern:string, with:string)`	|	Replaces the regex patter with the specified string.	|
-[Right][RightFunction] `RemoveDuplicates(input:list of string)`	|	Removes duplicate values from a list of items.	|
-[RightPad][RightPadFunction] `RemoveValues(value(s):[list or object])`	|	Used with the Update Resources activity to specify that a value or list of values should be removed from a multivalued target attribute.	|
-[RTrim][RTrimFunction] `ReplaceString(value:string, replace:string, with:string)`	|	Replaces all occurrences of a string to another string.	|
-[SortList][SortListFunction] `Right(value:string, length:int)`	|	Returns a trailing substring of specified length. If the specified length is greater than the input string, the entire input string is returned.	|
-[SplitString][SplitStringFunction] `RightPad(value:string, length:int, padding:char)`	|	Returns a new string that is equivalent to string specified in the first input parameter, but left-aligned and padded on the right with as many padding characters as needed to create the specified length.	|
-[Subtract][SubtractFunction] `RTrim(value:string, [trimChars:string])`	|	Removes trailing white spaces or specified characters from a string.	|
-[TitleCase][TitleCaseFunction] `TitleCase(value:string)`	|	Converts the specified string to title case (except for words that are entirely in uppercase, which are considered to be acronyms).	|
-[Trim][TrimFunction] `Trim(value:string, [trimChars:string])`	|	Removes leading and trailing white spaces or specified characters from a string.	|
-[UpperCase][UpperCaseFunction] `UpperCase(value:string)`	|	Converts all characters in a string to the upper case based on current culture.	|
-[ValueByIndex][ValueByIndexFunction] `ValueByIndex(values:[list or object], index:int)`	|	Returns the value which exists at the specified index.	|
-[ValueType][ValueTypeFunction] `ValueType(value:object)`	|	Returns the type of the supplied input object	|
-[Word][WordFunction] `Word(value:string, index:int, delimeter:char)`	|	Returns a word contained within a string, based on parameters describing the delimiters to use and the word number to return.	|
-[WrapXPathFilter][WrapXPathFilterFunction] `WrapXPathFilter(filter:string)`	|	Wraps the supplied XPath filter in the necessary XML to prepare for use in a criteria-based group or set definition.	|
-
-
-
+[Add][AddFunction] `int Add(value:int, value:int)`	|	Adds two numbers.	|
+[After][AfterFunction] `bool After(value:datetime, comparison:datetime)`	|	Returns Boolean value indicating whether the first date is later than the second.	|
+[And][AndFunction] `bool And(condition:bool, condition:bool)`	|	Returns Boolean value indicating whether or not both conditions are true.	|
+[Before][BeforeFunction] `bool Before(value:datetime, comparison:datetime)`	|	Returns Boolean value indicating whether the first date is earlier than the second.	|
+[BitAnd][BitAndFunction] `int BitAnd(mask:int, value:flag)`	|	Applies a bitmask on a flag to 0.	|
+[BitNot][BitNotFunction] `int BitNot(value:flag)`	|	Inverses each bit.	|
+[BitOr][BitOrFunction] `int BitOr(mask:int, value:flag)`	|	Applies a bitmask on a flag to 1.	|
+[Concatenate][ConcatenateFunction] `string Concatenate(string1:string, string2:string, ....)`	|	Concatenates two or more strings.	|
+[ConcatenateMultivaluedString][ConcatenateMultivaluedStringFunction] `string ConcatenateMultivaluedString(values:List<string>, delimiter:string)`	|	Used to generate a string which represents multiple string values.	|
+[Contains][ContainsFunction] `bool Contains(values:List<object>, value:object)`	|	Returns Boolean value indicating whether the value exists in the list of values. String comparisons will be performed without case sensitivity.	|
+[ConvertFromBase64][ConvertFromBase64Function] `bin ConvertFromBase64(base64string:string)`	|	Converts a base64 string to a byte array	|
+[ConvertSIDToString][ConvertSIDToStringFunction] `string ConvertSidToString(sid:bin)`	|	Converts a byte array containing a security identifier to a string.	|
+[ConvertStringToGUID / ConvertToGUID][ConvertStringToGUIDFunction] `bin ConvertStringToGuid(value:string)`	|	Converts the string representation of a GUID to a binary representation of the GUID.	|
+[ConvertToBase64][ConvertToBase64Function] `base64string ConvertToBase64(input:bin)`	|	Converts a byte array to a base64 encoded string.	|
+[ConvertToBoolean][ConvertToBooleanFunction] `bool ConvertToBoolean(value:string) / bool ConvertToBoolean(value:integer)`	|	Converts a string or a number to a boolean value.	|
+[ConvertToNumber][ConvertToNumberFunction] `int ConvertToNumber(value:string) / int ConvertToNumber(value:boolean)`	|	Converts a string or a boolean value to a number.	|
+[ConvertToString][ConvertToStringFunction] `string ConvertToString(value:integer) / string ConvertToString(value:boolean)`	|	Convert a value to its string representation.	|
+[ConvertToUniqueIdentifier][ConvertToUniqueIdentifierFunction] `uid ConvertToUniqueIdentifier(guid(s):[list or object])`	|	Converts all supplied guids to a unique identifiers so they can be used in native FIM activities such as the Approval activity.	|
+[Count][CountFunction] `int Count(values:[list or object])`	|	Returns the number of entries in a list. If an object is passed (single string or resource ID, for example), the count will be 1. If a null value is supplied, the count will be 0.	|
+[CRLF][CRLFFunction] `string CRLF()`	|	Generates a Carriage Return/Line Feed.	|
+[DateTimeAdd][DateTimeAddFunction] `DateTime DateTimeAdd(date:datetime, timespan:string)`	|	This function can be used to add/subtract a timespan to/from the supplied date/time.	|
+[DateTimeFormat][DateTimeFormatFunction] `string DateTimeFormat(date:datetime, format:string)`	|	Formats the value of the first DateTime parameter in the format specified in the second string parameter.	|
+[DateTimeFromFileTimeUTC][DateTimeFromFileTimeUTCFunction] `DateTime DateTimeFromFileTimeUtc(long:fileTime)`	|	Converts the specified Windows file time to an equivalent UTC time.	|
+[DateTimeNow][DateTimeNowFunction] `DateTime DateTimeNow()`	|	Returns the current date/time in UTC.	|
+[DateTimeSubtract][DateTimeSubtractFunction] `TimeSpan DateTimeSubtract(date:DateTimeEndDate, date:DatetimeStartDate)`	|	Gets the timespan between the two dates.	|
+[DateTimeToFileTimeUTC][DateTimeToFileTimeUTCFunction] `int? DateTimeToFileTimeUtc(date:DateTime)`	|	Converts a date in the Windows file time format.	|
+[Eq][EqFunction] `bool Eq(value:object, value:object)`	|	Determines the equivalence between two objects or values and returns true if they are equal.	|
+[EscapeDNComponent][EscapeDNComponentFunction] `string EscapeDNComponent(dnComponent:string)`	|	Escape the DN component of a distinguished name specified in LDAP format.	|
+[EvaluateExpression][EvaluateExpressionFunction] `object EvaluateExpression(expression:string)`	|	Evaluate the specified expression. The caller activity must read the all lookups used in the expression separately.	|
+[First][FirstFunction] `object First(values:[list or object])`	|	Returns the first value in a list.	|
+[GenerateRandomPassword][GenerateRandomPasswordFunction] `string GenerateRandomPassword(length:int)`	|	Generates an alphanumeric password of the specified length.	|
+[GreaterThan][GreaterThanFunction] `bool GreaterThan(value:int, comparison:int)`	|	Returns Boolean value indicating whether the first integer is greater than the second.	|
+[IIF][IIFFunction] `object IIF(condition:bool, trueReturn:object, falseReturn:object)`	|	Return the second or third parameter based on the evaluation of the condition specified as first parameter.	|
+[InsertValues][InsertValuesFunction] `List<object> InsertValues(value(s):[list or object])`	|	Used with the Update Resources activity to specify that a value or list of values should be inserted into a multivalued target attribute.	|
+[IsPresent][IsPresentFunction] `bool IsPresent(value:object)`	|	Returns false if the supplied value is null. Returns true if it is not.	|
+[Last][LastFunction] `object Last(values:[list or object])`	|	Returns the last value in a list.	|
+[Left][LeftFunction] `string Left(value:string, length:int)`	|	Returns he leading substring of specified length. If the specified length is greater than the input string, the entire input string is returned.	|
+[LeftPad][LeftPadFunction] `string LeftPad(value:string, length:int, padding:char)`	|	Returns a new string that is equivalent to string specified in the first input parameter, but right-aligned and padded on the left with as many padding characters as needed to create the specified length.	|
+[Length][LengthFunction] `int Length(value:string)`	|	Returns the length of the string.	|
+[LessThan][LessThanFunction] `bool LessThan(value:int, comparison:int)`	|	Returns Boolean value indicating whether the first integer is less than the second.	|
+[LowerCase][LowerCaseFunction] `string LowerCase(value:string)`	|	Converts all characters in a string to the lower case based on current culture.	|
+[LTrim][LTrimFunction] `string LTrim(value:string,[trimChars:string])`	|	remove leading white spaces or specified characters from a string.	|
+[Mid][MidFunction] `string Mid(value:string, start:int, length:int)`	|	Returns a specified number of characters from a specified position in a string.	|
+[NormalizeString][NormalizeStringFunction] `string NormalizeString(value:string, substitutions:string)`	|	Normalizes the first string, first by replacing the character substitutions specified in the second string and then removing all diacritics using the .NET string normalization function.	|
+[Not][NotFunction] `bool Not(condition:bool)`	|	Flips the Boolean value of the supplied condition.	|
+[Null][NullFunction] `void Null()`	|	Returns a null value. You can use this function in Update Resources with the "Allow Null" checkbox to clear the value of an attribute.	|
+[Or][OrFunction] `bool Or(condition:bool, condition:bool)`	|	Returns Boolean value indicating if either condition is true.	|
+[ParametersList][ParametersListFunction] `bool ParametersContain(requestparameters:List<RequestParameter>, attribute:string)`	|	When supplied the request parameters for a request (for example, [//Request/RequestParameter]) and an attribute name, returns a Boolean value indicating if the attribute was modified by the request.	|
+[ParametersContain][ParametersContainFunction] `List<string> ParametersList(requestparameters:List<RequestParameter>)`	|	Returns the list of attribute names in the request parameters of an arbitrary request	|
+[ParametersTable][ParametersTableFunction] `string ParametersTable(requestparameters:List<RequestParameter>)`	|	Returns a table of attribute name, modification type and modified values in the request parameters of an arbitrary request	|
+[ParameterValue][ParameterValueFunction] `object ParameterValue(requestparameters:List<RequestParameter>, attribute:string)`	|	Returns the value of a request parameter of an arbitrary request. When the request is for an update of a multi-valued attribute, ParameterValueAdded() and ParameterValueRemoved() must be used.	|
+[ParameterValueAdded][ParameterValueAddedFunction] `object ParameterValueAdded(requestparameters:List<RequestParameter>, attribute:string)`	|	Returns the added values of a multi-valued request parameter of an arbitrary request.	|
+[ParameterValueRemoved][ParameterValueRemovedFunction] `object ParameterValueRemoved(requestparameters:List<RequestParameter>, attribute:string)`	|	Returns the removed values of a multi-valued request parameter of an arbitrary request.	|
+[ProperCase][ProperCaseFunction] `string ProperCase(value:string)`	|	Converts the first character of each space-delimited word in a string to upper case and all other characters are converted to lower case.	|
+[RandomNum][RandomNumFunction] `object SortList(values:[list or object])`	|	Sorts the specified List.	|
+[RegexMatch][RegexMatchFunction] `List<string> SplitString(input:string, separator:string, [count:integer])`	|	Splits the string into substring delimited by the specified separator.	|
+[RegexReplace][RegexReplaceFunction] `int Subtract(value:int, value:int)`	|	Subtracts the second integer value from the first.	|
+[RemoveDuplicates][RemoveDuplicatesFunction] `int RandomNum(start:int, end:int)`	|	Returns a random number within a specified interval.	|
+[RemoveValues][RemoveValuesFunction] `bool RegexMatch(value:string, pattern:string)`	|	Returns a Boolean value indicating if the string matches the regex pattern.	|
+[ReplaceString][ReplaceStringFunction] `string RegexReplace(value:string, pattern:string, with:string)`	|	Replaces the regex patter with the specified string.	|
+[Right][RightFunction] `List<string> RemoveDuplicates(input:list of string)`	|	Removes duplicate values from a list of items.	|
+[RightPad][RightPadFunction] `List<object> RemoveValues(value(s):[list or object])`	|	Used with the Update Resources activity to specify that a value or list of values should be removed from a multivalued target attribute.	|
+[RTrim][RTrimFunction] `string ReplaceString(value:string, replace:string, with:string)`	|	Replaces all occurrences of a string to another string.	|
+[SortList][SortListFunction] `string Right(value:string, length:int)`	|	Returns a trailing substring of specified length. If the specified length is greater than the input string, the entire input string is returned.	|
+[SplitString][SplitStringFunction] `string RightPad(value:string, length:int, padding:char)`	|	Returns a new string that is equivalent to string specified in the first input parameter, but left-aligned and padded on the right with as many padding characters as needed to create the specified length.	|
+[Subtract][SubtractFunction] `string RTrim(value:string, [trimChars:string])`	|	Removes trailing white spaces or specified characters from a string.	|
+[TitleCase][TitleCaseFunction] `string TitleCase(value:string)`	|	Converts the specified string to title case (except for words that are entirely in uppercase, which are considered to be acronyms).	|
+[Trim][TrimFunction] `string Trim(value:string, [trimChars:string])`	|	Removes leading and trailing white spaces or specified characters from a string.	|
+[UpperCase][UpperCaseFunction] `string UpperCase(value:string)`	|	Converts all characters in a string to the upper case based on current culture.	|
+[ValueByIndex][ValueByIndexFunction] `object ValueByIndex(values:[list or object], index:int)`	|	Returns the value which exists at the specified index.	|
+[ValueType][ValueTypeFunction] `string ValueType(value:object)`	|	Returns the type of the supplied input object	|
+[Word][WordFunction] `string Word(value:string, index:int, delimeter:char)`	|	Returns a word contained within a string, based on parameters describing the delimiters to use and the word number to return.	|
+[WrapXPathFilter][WrapXPathFilterFunction] `string WrapXPathFilter(filter:string)`	|	Wraps the supplied XPath filter in the necessary XML to prepare for use in a criteria-based group or set definition.	|
+			
+			
 [AddFunction]: https://github.com/Microsoft/MIMWAL/wiki/Add-Function
 [AfterFunction]: https://github.com/Microsoft/MIMWAL/wiki/After-Function
 [AndFunction]: https://github.com/Microsoft/MIMWAL/wiki/And-Function
@@ -152,4 +151,3 @@ Function	|	 Description 	|
 [WordFunction]: https://github.com/Microsoft/MIMWAL/wiki/Word-Function
 [WrapXPathFilterFunction]: https://github.com/Microsoft/MIMWAL/wiki/WrapXPathFilter-Function
 [MIMWalFunctionsTable]: https://github.com/Microsoft/MIMWAL/wiki/Functions-Table
-
