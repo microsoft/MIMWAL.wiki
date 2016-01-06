@@ -1,15 +1,19 @@
 ### Conversion Functions
 
-* [ConvertFromBase64][ConvertFromBase64Function]
-* [ConvertSIDToString][ConvertSIDToStringFunction]
-* [ConvertStringToGUID / ConvertToGUID][ConvertStringToGUIDFunction]
-* [ConvertToBase64][ConvertToBase64Function]
-* [ConvertToBoolean][ConvertToBooleanFunction]
-* [ConvertToNumber][ConvertToNumberFunction]
-* [ConvertToString][ConvertToStringFunction]
-* [ConvertToUniqueIdentifier][ConvertToUniqueIdentifierFunction]
-* [DateTimeFromFileTimeUTC][DateTimeFromFileTimeUTCFunction]
-* [DateTimeToFileTimeUTC][DateTimeToFileTimeUTCFunction]
+Function|Description|
+----------|----------|
+[ConvertFromBase64][ConvertFromBase64Function]|Converts a base64 string to a byte array.|
+[ConvertSIDToString][ConvertSIDToStringFunction]|Converts a byte array containing a security identifier to a string.|
+[ConvertStringToGUID / ConvertToGUID][ConvertStringToGUIDFunction]|Converts the string representation of a GUID to a binary representation of the GUID.|
+[ConvertToBase64][ConvertToBase64Function]|Converts a byte array to a base64 encoded string.|
+[ConvertToBoolean][ConvertToBooleanFunction]|Converts a string or a number to a boolean value.|
+[ConvertToNumber][ConvertToNumberFunction]|Converts a string or a boolean value to a number.|
+[ConvertToString][ConvertToStringFunction]|Converts a value to its string representation.|
+[ConvertToUniqueIdentifier][ConvertToUniqueIdentifierFunction]|Converts all supplied GUIDs to unique identifiers so they can be used in native FIM activities such as the Approval activity.|
+[DateTimeFromFileTimeUTC][DateTimeFromFileTimeUTCFunction]|Converts the specified Windows file time to an equivalent UTC time.|
+[DateTimeToFileTimeUTC][DateTimeToFileTimeUTCFunction]|Converts a date in the Windows file time format.|
+
+
 
 [AddFunction]: https://github.com/Microsoft/MIMWAL/wiki/Add-Function
 [AfterFunction]: https://github.com/Microsoft/MIMWAL/wiki/After-Function

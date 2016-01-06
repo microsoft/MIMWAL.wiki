@@ -1,6 +1,10 @@
 ### Directory Functions
 
-* [EscapeDNComponent][EscapeDNComponentFunction]
+Function|Description|
+----------|----------|
+[EscapeDNComponent][EscapeDNComponentFunction]|Escapes the DN component of a distinguished name specified in LDAP format.|
+
+
 
 [AddFunction]: https://github.com/Microsoft/MIMWAL/wiki/Add-Function
 [AfterFunction]: https://github.com/Microsoft/MIMWAL/wiki/After-Function

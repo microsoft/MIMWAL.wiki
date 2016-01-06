@@ -1,18 +1,21 @@
 ### Inspection Functions
 
-* [After][AfterFunction]
-* [And][AndFunction]
-* [Before][BeforeFunction]
-* [Contains][ContainsFunction]
-* [Eq][EqFunction]
-* [GreaterThan][GreaterThanFunction]
-* [IsPresent][IsPresentFunction]
-* [LessThan][LessThanFunction]
-* [Not][NotFunction]
-* [Or][OrFunction]
-* [ParametersContain][ParametersContainFunction]
-* [RegexMatch][RegexMatchFunction]
-* [ValueType][ValueTypeFunction]
+Function|Description|
+----------|----------|
+[After][AfterFunction]|Returns a Boolean value indicating whether the first date is later than the second.|
+[And][AndFunction]|Returns a Boolean value indicating whether or not both conditions are true.|
+[Before][BeforeFunction]|Returns a Boolean value indicating whether the first date is earlier than the second.|
+[Contains][ContainsFunction]|Returns a Boolean value indicating whether the value exists in the list of values. Comparisons for strings are performed without case sensitivity.|
+[Eq][EqFunction]|Determines the equivalence between two objects or values and returns true if they are equal.|
+[GreaterThan][GreaterThanFunction]|Returns a Boolean value indicating whether the first integer is greater than the second.|
+[IsPresent][IsPresentFunction]|Returns false if the supplied value is null. Returns true if it is not.|
+[LessThan][LessThanFunction]|Returns a Boolean value indicating whether the first integer is less than the second.|
+[Not][NotFunction]|Flips the Boolean value of the supplied condition.|
+[Or][OrFunction]|Returns a Boolean value indicating if either condition is true.|
+[ParametersContain][ParametersContainFunction]|When supplied the request parameters for a request (for example, [//Request/RequestParameter]) and an attribute name, returns a Boolean value indicating if the attribute was modified by the request.|
+[RegexMatch][RegexMatchFunction]|Returns a Boolean value indicating if the string matches the regex pattern.|
+[ValueType][ValueTypeFunction]|Returns the type of the supplied input object|
+
 
 [AddFunction]: https://github.com/Microsoft/MIMWAL/wiki/Add-Function
 [AfterFunction]: https://github.com/Microsoft/MIMWAL/wiki/After-Function

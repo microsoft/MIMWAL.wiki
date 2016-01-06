@@ -1,30 +1,33 @@
 ### Text Functions
 
-* [Concatenate][ConcatenateFunction]
-* [CRLF][CRLFFunction]
-* [EvaluateExpression][EvaluateExpressionFunction]
-* [GenerateRandomPassword][GenerateRandomPasswordFunction]
-* [Left][LeftFunction]
-* [LeftPad][LeftPadFunction]
-* [Length][LengthFunction]
-* [LowerCase][LowerCaseFunction]
-* [LTrim][LTrimFunction]
-* [Mid][MidFunction]
-* [NormalizeString][NormalizeStringFunction]
-* [Null][NullFunction]
-* [ProperCase][ProperCaseFunction]
-* [RegexMatch][RegexMatchFunction]
-* [RegexReplace][RegexReplaceFunction]
-* [ReplaceString][ReplaceStringFunction]
-* [Right][RightFunction]
-* [RightPad][RightPadFunction]
-* [RTrim][RTrimFunction]
-* [SplitString][SplitStringFunction]
-* [TitleCase][TitleCaseFunction]
-* [Trim][TrimFunction]
-* [UpperCase][UpperCaseFunction]
-* [Word][WordFunction]
-* [WrapXPathFilter][WrapXPathFilterFunction]
+Function|Description|
+----------|----------|
+[Concatenate][ConcatenateFunction]|Concatenates two or more strings.|
+[CRLF][CRLFFunction]|Generates a Carriage Return/Line Feed.|
+[EvaluateExpression][EvaluateExpressionFunction]|Evaluates the specified expression. The caller activity must read the all lookups used in the expression separately.|
+[GenerateRandomPassword][GenerateRandomPasswordFunction]|Generates an alphanumeric password of the specified length.|
+[Left][LeftFunction]|Returns the leading substring of specified length. If the specified length is greater than the input string, the entire input string is returned.|
+[LeftPad][LeftPadFunction]|Returns a new string that is equivalent to string specified in the first input parameter, but right-aligned and padded on the left with as many padding characters as needed to create the specified length.|
+[Length][LengthFunction]|Returns the length of the string.|
+[LowerCase][LowerCaseFunction]|Converts all characters in a string to the lower case based on current culture.|
+[LTrim][LTrimFunction]|Removes leading white spaces or specified characters from a string.|
+[Mid][MidFunction]|Returns a specified number of characters from a specified position in a string.|
+[NormalizeString][NormalizeStringFunction]|Normalizes the first string, first by replacing the character substitutions specified in the second string and then removing all diacritics using the .NET string normalization function.|
+[Null][NullFunction]|Returns a null value. Typically used in Update Resources activity with the "Allow Null" checkbox to clear the value of an attribute.|
+[ProperCase][ProperCaseFunction]|Converts the first character of each space-delimited word in a string to upper case and all other characters are converted to lower case.|
+[RegexMatch][RegexMatchFunction]|Returns a Boolean value indicating if the string matches the regex pattern.|
+[RegexReplace][RegexReplaceFunction]|Replaces the Regex pattern with the specified string.|
+[ReplaceString][ReplaceStringFunction]|Replaces all occurrences of a string to another string.|
+[Right][RightFunction]|Returns a trailing substring of specified length. If the specified length is greater than the input string, the entire input string is returned.|
+[RightPad][RightPadFunction]|Returns a new string that is equivalent to string specified in the first input parameter, but left-aligned and padded on the right with as many padding characters as needed to create the specified length.|
+[RTrim][RTrimFunction]|Removes trailing white spaces or specified characters from a string.|
+[SplitString][SplitStringFunction]|Splits the string into substring delimited by the specified separator.|
+[TitleCase][TitleCaseFunction]|Converts the specified string to title case (except for words that are entirely in uppercase, which are considered to be acronyms).|
+[Trim][TrimFunction]|Removes leading and trailing white spaces or specified characters from a string.|
+[UpperCase][UpperCaseFunction]|Converts all characters in a string to the upper case based on current culture.|
+[Word][WordFunction]|Returns a word contained within a string, based on parameters describing the delimiters to use and the word number to return.|
+[WrapXPathFilter][WrapXPathFilterFunction]|Wraps the supplied XPath filter in the necessary XML to prepare for use in a criteria-based group or set definition.|
+
 
 [AddFunction]: https://github.com/Microsoft/MIMWAL/wiki/Add-Function
 [AfterFunction]: https://github.com/Microsoft/MIMWAL/wiki/After-Function

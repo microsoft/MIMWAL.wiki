@@ -1,20 +1,23 @@
 ### Multi-valued Functions
 
-* [ConcatenateMultivaluedString][ConcatenateMultivaluedStringFunction]
-* [ConvertToUniqueIdentifier][ConvertToUniqueIdentifierFunction]
-* [Count][CountFunction]
-* [InsertValues][InsertValuesFunction]
-* [First][FirstFunction]
-* [Last][LastFunction]
-* [ParametersList][ParametersListFunction]
-* [ParametersTable][ParametersTableFunction]
-* [ParameterValue][ParameterValueFunction]
-* [ParameterValueAdded][ParameterValueAddedFunction]
-* [ParameterValueRemoved][ParameterValueRemovedFunction]
-* [RemoveDuplicates][RemoveDuplicatesFunction]
-* [RemoveValues][RemoveValuesFunction]
-* [SortList][SortListFunction]
-* [ValueByIndex][ValueByIndexFunction]
+Function|Description|
+----------|----------|
+[ConcatenateMultivaluedString][ConcatenateMultivaluedStringFunction]|Concatenates the values in a multi-valued string.|
+[ConvertToUniqueIdentifier][ConvertToUniqueIdentifierFunction]|Converts all supplied GUIDs to unique identifiers so they can be used in native FIM activities such as the Approval activity.|
+[Count][CountFunction]|Returns the number of entries in a list. If an object is passed (single string or resource ID, for example), the count will be 1. If a null value is supplied, the count will be 0.|
+[First][FirstFunction]|Returns the first value in a list.|
+[InsertValues][InsertValuesFunction]|Inserts the specified values in the target list. Typically used inconjuction with the Update Resources / Create Resource activity to specify that a value or list of values should be inserted into a multivalued target attribute.|
+[Last][LastFunction]|Returns the last value in a list.|
+[ParametersList][ParametersListFunction]|Returns the list of attribute names in the request parameters of an arbitrary request.|
+[ParametersTable][ParametersTableFunction]|Returns a table of attribute name, modification type and modified values in the request parameters of an arbitrary request|
+[ParameterValue][ParameterValueFunction]|Returns the value of a request parameter of an arbitrary request. When the request is for an update of a multi-valued attribute, ParameterValueAdded() and ParameterValueRemoved() must be used.|
+[ParameterValueAdded][ParameterValueAddedFunction]|Returns the added values of a multi-valued request parameter of an arbitrary request.|
+[ParameterValueRemoved][ParameterValueRemovedFunction]|Returns the removed values of a multi-valued request parameter of an arbitrary request.|
+[RemoveDuplicates][RemoveDuplicatesFunction]|Removes duplicate values from a list of items.|
+[RemoveValues][RemoveValuesFunction]|Inserts the specified values in the target list. Typically used inconjuction with the Update Resources / Create Resource activity to specify that a value or list of values should be removed from a multivalued target attribute.|
+[SortList][SortListFunction]|Sorts the specified List.|
+[ValueByIndex][ValueByIndexFunction]|Returns the value which exists at the specified index.|
+
 
 [AddFunction]: https://github.com/Microsoft/MIMWAL/wiki/Add-Function
 [AfterFunction]: https://github.com/Microsoft/MIMWAL/wiki/After-Function
