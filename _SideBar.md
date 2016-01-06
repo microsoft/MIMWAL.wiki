@@ -25,9 +25,10 @@
 * [Variables][Variables]
 * [XPath Search Filter][XPathSearchFilter]
 * [Custom Activity Development][CustomActivityDevelopment]
-* [Real World Scenarios][Scenarios]
 * [Troubleshooting][Troubleshooting]
 * [FAQ][FAQ]
+* [Real World Scenarios][Scenarios]
+* [World Wide Web Examples][ExternalWALExamples]
 
 [Home]: https://github.com/Microsoft/MIMWAL/wiki
 [Activities]: https://github.com/Microsoft/MIMWAL/wiki/Activities
@@ -58,3 +59,4 @@
 [MultiValuedFunctions]: https://github.com/Microsoft/MIMWAL/wiki/MultiValued-Functions
 [ProgramFlowFunctions]: https://github.com/Microsoft/MIMWAL/wiki/ProgramFlow-Functions
 [TextFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Text-Functions
+[ExternalWALExamples]: https://github.com/Microsoft/MIMWAL/wiki/WAL-On-Web
