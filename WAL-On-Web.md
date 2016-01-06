@@ -6,7 +6,7 @@ If you develop a workflow that you think is cool and will be useful to others, p
 
 -----------------------
 
-#### [Listing Headline and Link](https://github.com/Microsoft/MIMWAL/wiki)
+##### [Listing Headline and Link](https://github.com/Microsoft/MIMWAL/wiki)
 
 Here goes a brief description of the example. Limit this to one or two lines.
 
