@@ -84,7 +84,7 @@ The second part of this step is to make an iteration on each found object (`[//Q
 
 ![](https://github.com/Microsoft/MIMWAL/wiki/images/ComplexApprovalScenario/image015.png)
 
-What it tries to do is to check all possible cases (5 cases) when an old access requests overlaps with submitted access requests. Then store the ID of conflicting request in the workflow data.
+What it tries to do is to check all possible cases (5 cases) when an old access request overlaps with submitted access requests. Then store the ID of conflicting request in the workflow data.
 
 Example of such exception is depicted below (made up picture, original text was not in English).
 
