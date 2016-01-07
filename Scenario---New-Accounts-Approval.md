@@ -50,3 +50,22 @@ If a manager will not approve this request and an account will not be created in
 ![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img9.png)
 
 You may also extend criteria for `!new users without AD accounts` set and add other conditions to request account for specific users only while having everyone on a portal.
+
+## Mailboxes
+
+In some cases, you may need to provision AD accounts without mailboxes and request mailboxes for specific set of users with manager approval.
+
+Extend the FIM/MIM Service schema and add `ProvisionToExchange` Boolean attribute.
+
+Do not export `mailnickName` in default `AD: OSR: provision new users` sync rule, instead, create one more outbound sync rule `AD: OSR: create a mailbox` scoped to *ProvisionToExchange equal true*.
+
+![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img10.png)
+ 
+Your goal is to apply this sync rule to a user after manager approval.
+
+Use the same technique as described above for AD accounts to create another workflow to submit requests to set `ProvisionToExchange` to true, have another transition IN policy to initiate such requests and have another policy to collect approvals.
+
+![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img11.png)
+
+![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img12.png)
+
