@@ -3,3 +3,4 @@
 * [Complex approval scenario with approval matrix and approval delegation](https://github.com/Microsoft/MIMWAL/wiki/Complex-Approvals)
 * [How to approve new AD accounts and mailboxes before they are created when requests are coming from HR] (https://github.com/Microsoft/MIMWAL/wiki/New-Accounts-Approval)
 * [Automated end date extension for contractors with manager approval] (https://github.com/Microsoft/MIMWAL/wiki/Automated-Contractors-End-Date-Extension-with-Approval)
+* [How to send notifications on dynamic groups membership changes] (https://github.com/Microsoft/MIMWAL/wiki/Dynamic-Memberhsip-Notifications)
