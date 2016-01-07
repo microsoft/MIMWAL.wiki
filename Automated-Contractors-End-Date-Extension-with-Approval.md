@@ -13,29 +13,29 @@ Using the same technique described for AD account and mailbox approval in scenar
 ## Key points:
 Create a set `!users expiring in 1 month` with users who have expiration date after today and before 31 days from today.
 
-![](https://raw.githubusercontent.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img13.png)
+![](https://github.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img13.png)
  
 This is needed to prevent requests be submitted for users resigned long time ago.
 
 Create a transition IN policy `!AD: make request to extend an account` and a workflow `!AD: submit request to extend contractor's end date`.
 
-![](https://raw.githubusercontent.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img14.png)
+![](https://github.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img14.png)
 
-![](https://raw.githubusercontent.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img15.png)
+![](https://github.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img15.png)
 
 The only one step in workflow will be Update Resource activity.
 
-![](https://raw.githubusercontent.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img20.png)
+![](https://github.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img20.png)
 
 Sure, you have to create one more policy that will grant permissions and will require approvals for requests submitted by `contoso\fim.agent`.
 
 They are very regular MPR: `!AD: approve requests from FIM Agent - account extension` and Authorization Workflow: `!AD: approve account end date extension`.
 
-![](https://raw.githubusercontent.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img16.png)
+![](https://github.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img16.png)
 
-![](https://raw.githubusercontent.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img17.png)
+![](https://github.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img17.png)
 
-![](https://raw.githubusercontent.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img18.png)
+![](https://github.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img18.png)
 
-![](https://raw.githubusercontent.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img19.png)
+![](https://github.com/wiki/Microsoft/MIMWAL/images/EMHOL309/img19.png)
 
