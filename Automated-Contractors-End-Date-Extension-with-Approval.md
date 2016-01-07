@@ -39,3 +39,4 @@ They are very regular MPR: `!AD: approve requests from FIM Agent - account exten
 
 ![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img19.png)
 
+Mind the step prior to approval activity. It changes request name from *'Update to person...'* to *'Extend end date for John Doe'*. To do so you set the `[//Request/DisplayName]` to be `Extend end date for [//Target/DisplayName]` 
