@@ -97,3 +97,7 @@ The following Generate Unique Value activity generates an account name that is u
     </tr>
 </table> 
  
+#### notes
+1. **Directory Entry Path** supports lookups, e.g. [//WorkflowData/LDAP] to dynamically query different forests
+
+2. To exclude a user itself from query results and use the same WF for new users/updated users replace **Conflict Filter** with `/Person[AccountName = '[//Value]' and not(ObjectID='[//Target/ObjectID]')]`, also replace **LDAP Filter** with `(&(objectClass=user)(objectCategory=person)(sAMAccountName=[//Value])(!(employeeID=[//Target/EmployeeID])))` - in a case you have employeeID populated in AD.
