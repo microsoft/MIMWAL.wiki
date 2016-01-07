@@ -20,5 +20,5 @@ However, when you have an external source for such a data like HR DB and request
 As a solution, you may want to add a boolean attribute `ProvisionToAD` to FIM/MIM Service Schema and change your synchronization rule to be applied only for users with this attribute set to true.
 
 First, create a set `!new users not yet in AD` with `ProvisionToAD` set to true (no users will be in this set until you or someone/something will set this attribute to true).
-![](https://github.com/Microsoft/MIMWAL/wiki/images/img1.png)
+![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img1.png)
 
