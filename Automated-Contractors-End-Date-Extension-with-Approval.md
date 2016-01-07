@@ -27,7 +27,7 @@ The only one step in workflow will be Update Resource activity.
 
 ![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img20.png)
 
-Sure, you have to create one more policy that will grant permissions and will require approvals for requests submitted by `contoso\fim.agent`.
+Sure, you have to create one more policy that will grant permissions and will require approvals for requests submitted by *contoso\fim.agent*.
 
 They are very regular MPR: `!AD: approve requests from FIM Agent - account extension` and Authorization Workflow: `!AD: approve account end date extension`.
 
