@@ -27,6 +27,7 @@ First, create a set `!new users without AD accounts` with criteria *Provision to
 ![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img1.png)
 
 Second, create an action workflow `AD: submit request to approve an account`. Add **Update Resources** activity. Configure it as depicted below (mind *Apply Authorization policy* option checked):
+
 ![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img4.png)
 
 The *Actor Account Name* contains a special service account you create in advance in FIM/MIM Service. MIMWAL will use this identity to submit requests to set `ProvisionToAD` attribute to true causing AuthZ policies to be applied. This in turn means that there must be another policy granting permissions to make such updates to this account.
