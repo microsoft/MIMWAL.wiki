@@ -36,24 +36,24 @@ Function `Syntax`|Description|
 [GenerateRandomPassword][GenerateRandomPasswordFunction]`string GenerateRandomPassword(length:int)`|Generates an alphanumeric password of the specified length.|
 [GreaterThan][GreaterThanFunction]`bool GreaterThan(value:int, comparison:int)`|Returns a Boolean value indicating whether the first integer is greater than the second.|
 [IIF][IIFFunction]`object IIF(condition:bool, trueReturn:object, falseReturn:object)`|Returns the second or third parameter based on the evaluation of the condition specified as first parameter.|
-Error 2015
+[InsertValues][InsertValuesFunction]`List<object> InsertValues(value(s):[list or object])`|Inserts the specified values in the target list. Typically used inconjuction with the Update Resources / Create Resource activity to specify that a value or list of values should be inserted into a multivalued target attribute.|
 [IsPresent][IsPresentFunction]`bool IsPresent(value:object)`|Returns false if the supplied value is null. Returns true if it is not.|
 [Last][LastFunction]`object Last(values:[list or object])`|Returns the last value in a list.|
 [Left][LeftFunction]`string Left(value:string, length:int)`|Returns the leading substring of specified length. If the specified length is greater than the input string, the entire input string is returned.|
-Error 2015
+[LeftPad][LeftPadFunction]`string LeftPad(value:string, length:int, padding:char)`|Returns a new string that is equivalent to string specified in the first input parameter, but right-aligned and padded on the left with as many padding characters as needed to create the specified length.|
 [Length][LengthFunction]`int Length(value:string)`|Returns the length of the string.|
 [LessThan][LessThanFunction]`bool LessThan(value:int, comparison:int)`|Returns a Boolean value indicating whether the first integer is less than the second.|
 [LowerCase][LowerCaseFunction]`string LowerCase(value:string)`|Converts all characters in a string to the lower case based on current culture.|
 [LTrim][LTrimFunction]`string LTrim(value:string,[trimChars:string])`|Removes leading white spaces or specified characters from a string.|
 [Mid][MidFunction]`string Mid(value:string, start:int, length:int)`|Returns a specified number of characters from a specified position in a string.|
-Error 2015
+[NormalizeString][NormalizeStringFunction]`string NormalizeString(value:string, [substitutions:string])`|Normalizes the first string, first by replacing the character substitutions specified in the second string and then removing all diacritics using the .NET string normalization function.|
 [Not][NotFunction]`bool Not(condition:bool)`|Flips the Boolean value of the supplied condition.|
 [Null][NullFunction]`void Null()`|Returns a null value. Typically used in Update Resources activity with the "Allow Null" checkbox to clear the value of an attribute.|
 [Or][OrFunction]`bool Or(condition:bool, condition:bool)`|Returns a Boolean value indicating if either condition is true.|
-Error 2015
+[ParametersContain][ParametersContainFunction]`bool ParametersContain(requestparameters:List<RequestParameter>, attribute:string)`|When supplied the request parameters for a request (for example, [//Request/RequestParameter]) and an attribute name, returns a Boolean value indicating if the attribute was modified by the request.|
 [ParametersList][ParametersListFunction]`List<string> ParametersList(requestparameters:List<RequestParameter>)`|Returns the list of attribute names in the request parameters of an arbitrary request.|
 [ParametersTable][ParametersTableFunction]`string ParametersTable(requestparameters:List<RequestParameter>)`|Returns a table of attribute name, modification type and modified values in the request parameters of an arbitrary request|
-Error 2015
+[ParameterValue][ParameterValueFunction]`object ParameterValue(requestparameters:List<RequestParameter>, attribute:string)`|Returns the value of a request parameter of an arbitrary request. When the request is for an update of a multi-valued attribute, ParameterValueAdded() and ParameterValueRemoved() must be used.|
 [ParameterValueAdded][ParameterValueAddedFunction]`object ParameterValueAdded(requestparameters:List<RequestParameter>, attribute:string)`|Returns the added values of a multi-valued request parameter of an arbitrary request.|
 [ParameterValueRemoved][ParameterValueRemovedFunction]`object ParameterValueRemoved(requestparameters:List<RequestParameter>, attribute:string)`|Returns the removed values of a multi-valued request parameter of an arbitrary request.|
 [ProperCase][ProperCaseFunction]`string ProperCase(input:string)`|Converts the first character of each space-delimited word in a string to upper case and all other characters are converted to lower case.|
@@ -61,10 +61,10 @@ Error 2015
 [RegexMatch][RegexMatchFunction]`bool RegexMatch(input:string, pattern:string)`|Returns a Boolean value indicating if the string matches the regex pattern.|
 [RegexReplace][RegexReplaceFunction]`string RegexReplace(input:string, pattern:string, with:string)`|Replaces the Regex pattern with the specified string.|
 [RemoveDuplicates][RemoveDuplicatesFunction]`List<string> RemoveDuplicates(input:list of string)`|Removes duplicate values from a list of items.|
-Error 2015
+[RemoveValues][RemoveValuesFunction]`List<object> RemoveValues(value(s):[list or object])`|Inserts the specified values in the target list. Typically used inconjuction with the Update Resources / Create Resource activity to specify that a value or list of values should be removed from a multivalued target attribute.|
 [ReplaceString][ReplaceStringFunction]`string ReplaceString(input:string, replace:string, with:string)`|Replaces all occurrences of a string to another string.|
 [Right][RightFunction]`string Right(input:string, length:int)`|Returns a trailing substring of specified length. If the specified length is greater than the input string, the entire input string is returned.|
-Error 2015
+[RightPad][RightPadFunction]`string RightPad(input:string, length:int, padding:char)`|Returns a new string that is equivalent to string specified in the first input parameter, but left-aligned and padded on the right with as many padding characters as needed to create the specified length.|
 [RTrim][RTrimFunction]`string RTrim(input:string, [trimChars:string])`|Removes trailing white spaces or specified characters from a string.|
 [SortList][SortListFunction]`object SortList(values:[list or object])`|Sorts the specified List.|
 [SplitString][SplitStringFunction]`List<string> SplitString(input:string, separator:string, [count:integer])`|Splits the string into substring delimited by the specified separator.|

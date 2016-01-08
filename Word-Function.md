@@ -10,7 +10,7 @@ Returns a word contained within a string, based on parameters describing the del
 
 ### Remarks
 
-Error 2015
+If the second input parameter (index) or the third input parameter (delimiter char) is null, an exception is thrown. If the input string is null, the function returns a null value. If string contains less than number of words, or string does not contain any words identified by delimiters, a null value.
 
 
 ### Supported Version

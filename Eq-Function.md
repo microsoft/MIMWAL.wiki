@@ -10,7 +10,7 @@ Determines the equivalence between two objects or values and returns true if the
 
 ### Remarks
 
-Error 2015
+If the third optional input parameter (compare case) is specified, it must be a Boolean value. If both of the first two input parameters are null, the function returns true. If only one of the first two input parameters is null, the function returns false.
 
 
 ### Supported Version
