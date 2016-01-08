@@ -127,8 +127,8 @@ Function `Syntax`|Description|
 [NotFunction]: https://github.com/Microsoft/MIMWAL/wiki/Not-Function
 [NullFunction]: https://github.com/Microsoft/MIMWAL/wiki/Null-Function
 [OrFunction]: https://github.com/Microsoft/MIMWAL/wiki/Or-Function
-[ParametersListFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersList-Function
 [ParametersContainFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersContain-Function
+[ParametersListFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersList-Function
 [ParametersTableFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersTable-Function
 [ParameterValueFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParameterValue-Function
 [ParameterValueAddedFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParameterValueAdded-Function

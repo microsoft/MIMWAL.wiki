@@ -28,7 +28,7 @@ Function|Description|
 [FirstFunction]: https://github.com/Microsoft/MIMWAL/wiki/First-Function
 [InsertValuesFunction]: https://github.com/Microsoft/MIMWAL/wiki/InsertValues-Function
 [LastFunction]: https://github.com/Microsoft/MIMWAL/wiki/Last-Function
-[ParametersContainFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersContain-Function
+[ParametersListFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersList-Function
 [ParametersTableFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersTable-Function
 [ParameterValueFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParameterValue-Function
 [ParameterValueAddedFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParameterValueAdded-Function

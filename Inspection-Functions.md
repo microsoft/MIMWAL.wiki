@@ -30,6 +30,6 @@ Function|Description|
 [LessThanFunction]: https://github.com/Microsoft/MIMWAL/wiki/LessThan-Function
 [NotFunction]: https://github.com/Microsoft/MIMWAL/wiki/Not-Function
 [OrFunction]: https://github.com/Microsoft/MIMWAL/wiki/Or-Function
-[ParametersListFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersList-Function
+[ParametersContainFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersContain-Function
 [RegexMatchFunction]: https://github.com/Microsoft/MIMWAL/wiki/RegexMatch-Function
 [ValueTypeFunction]: https://github.com/Microsoft/MIMWAL/wiki/ValueType-Function
