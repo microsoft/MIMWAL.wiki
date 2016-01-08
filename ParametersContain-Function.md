@@ -20,6 +20,6 @@ None.
 
 ### Examples
 
-`ParametersList([//Request/RequestParameter])`
+`ParametersContain([//Request/RequestParameter], “AccountName”)`
 
 

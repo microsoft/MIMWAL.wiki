@@ -20,6 +20,6 @@ If the first input parameter (date) is null, the function returns a null value.
 
 ### Examples
 
-`DateTimeSubtract([//Target/EmployeeEndDate],[//Target/EmployeeStartDate])`
+`DateTimeToFileTimeUTC(DateTimeAdd([//Target/EmployeeEndDate],1))`
 
 

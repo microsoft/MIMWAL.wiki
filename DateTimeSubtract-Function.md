@@ -20,6 +20,6 @@ If any input parameter (date) is null, an exception is thrown.
 
 ### Examples
 
-`DateTimeToFileTimeUTC(DateTimeAdd([//Target/EmployeeEndDate],1))`
+`DateTimeSubtract([//Target/EmployeeEndDate],[//Target/EmployeeStartDate])`
 
 
