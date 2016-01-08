@@ -1,21 +1,25 @@
-﻿### Syntax
-    ReplaceString(value:string, replace:string, with:string)
-### Return Type
-Value
-### Description
-Replaces all occurrences of a string to another string.
-### Usage Scenarios
-### Notes
+### Syntax
 
-* When trying to remove an existing string value, use an empty string ("") to and not Null(), which is not a String.
+`string ReplaceString(input:string, replace:string, with:string)`
+
+
+### Description
+
+Replaces all occurrences of a string to another string.
+
+
+### Remarks
+
+If the second input parameter (pattern string) or the third input parameter (with string) is null, an exception is thrown.
+
 
 ### Supported Version
+
+1.0.0.0 and later
+
+
 ### Examples
 
-#### Replacing whitespaces with periods
+`ReplaceString([//Target/LastName]," ",".")`
 
-    ReplaceString([//Target/LastName]," ",".")
 
-#### Removing spaces from string
-
-    ReplaceString([//Target/LastName]," ","")

@@ -6,11 +6,12 @@ WAL functions enable you to modify attribute values prior to flowing them to a t
 
 ### Conversion Functions
 
+
 Function|Description|
-----------|----------|
+--------|-----------|
 [ConvertFromBase64][ConvertFromBase64Function]|Converts a base64 string to a byte array.|
 [ConvertSIDToString][ConvertSIDToStringFunction]|Converts a byte array containing a security identifier to a string.|
-[ConvertStringToGUID / ConvertToGUID][ConvertStringToGUIDFunction]|Converts the string representation of a GUID to a binary representation of the GUID.|
+[ConvertStringToGUID][ConvertStringToGUIDFunction] / [ConvertToGUID][ConvertStringToGUIDFunction]|Converts the string representation of a GUID to a binary representation of the GUID.|
 [ConvertToBase64][ConvertToBase64Function]|Converts a byte array to a base64 encoded string.|
 [ConvertToBoolean][ConvertToBooleanFunction]|Converts a string or a number to a boolean value.|
 [ConvertToNumber][ConvertToNumberFunction]|Converts a string or a boolean value to a number.|
@@ -22,8 +23,9 @@ Function|Description|
 
 ### DateTime Functions
 
+
 Function|Description|
-----------|----------|
+--------|-----------|
 [After][AfterFunction]|Returns a Boolean value indicating whether the first date is later than the second.|
 [Before][BeforeFunction]|Returns a Boolean value indicating whether the first date is earlier than the second.|
 [DateTimeAdd][DateTimeAddFunction]|Adds (or Subtracts) a timespan to/from the supplied date/time.|
@@ -36,15 +38,17 @@ Function|Description|
 
 ### Directory Functions
 
+
 Function|Description|
-----------|----------|
+--------|-----------|
 [EscapeDNComponent][EscapeDNComponentFunction]|Escapes the DN component of a distinguished name specified in LDAP format.|
 
-			
+
 ### Inspection Functions
 
+
 Function|Description|
-----------|----------|
+--------|-----------|
 [After][AfterFunction]|Returns a Boolean value indicating whether the first date is later than the second.|
 [And][AndFunction]|Returns a Boolean value indicating whether or not both conditions are true.|
 [Before][BeforeFunction]|Returns a Boolean value indicating whether the first date is earlier than the second.|
@@ -62,8 +66,9 @@ Function|Description|
 
 ### Math Functions
 
+
 Function|Description|
-----------|----------|
+--------|-----------|
 [Add][AddFunction]|Adds two numbers.|
 [BitAnd][BitAndFunction]|Applies a bitmask on a flag to 0.|
 [BitNot][BitNotFunction]|Inverses each bit.|
@@ -72,15 +77,15 @@ Function|Description|
 [Subtract][SubtractFunction]|Subtracts the second integer value from the first.|
 
 
-### Multi-valued Functions
+### Multi-Valued Functions
+
 
 Function|Description|
-----------|----------|
+--------|-----------|
 [ConcatenateMultivaluedString][ConcatenateMultivaluedStringFunction]|Concatenates the values in a multi-valued string.|
-[ConvertToUniqueIdentifier][ConvertToUniqueIdentifierFunction]|Converts all supplied GUIDs to unique identifiers so they can be used in native FIM activities such as the Approval activity.|
 [Count][CountFunction]|Returns the number of entries in a list. If an object is passed (single string or resource ID, for example), the count will be 1. If a null value is supplied, the count will be 0.|
 [First][FirstFunction]|Returns the first value in a list.|
-[InsertValues][InsertValuesFunction]|Inserts the specified values in the target list. Typically used inconjuction with the Update Resources / Create Resource activity to specify that a value or list of values should be inserted into a multivalued target attribute.|
+Error 2015
 [Last][LastFunction]|Returns the last value in a list.|
 [ParametersList][ParametersListFunction]|Returns the list of attribute names in the request parameters of an arbitrary request.|
 [ParametersTable][ParametersTableFunction]|Returns a table of attribute name, modification type and modified values in the request parameters of an arbitrary request|
@@ -88,22 +93,24 @@ Function|Description|
 [ParameterValueAdded][ParameterValueAddedFunction]|Returns the added values of a multi-valued request parameter of an arbitrary request.|
 [ParameterValueRemoved][ParameterValueRemovedFunction]|Returns the removed values of a multi-valued request parameter of an arbitrary request.|
 [RemoveDuplicates][RemoveDuplicatesFunction]|Removes duplicate values from a list of items.|
-[RemoveValues][RemoveValuesFunction]|Inserts the specified values in the target list. Typically used inconjuction with the Update Resources / Create Resource activity to specify that a value or list of values should be removed from a multivalued target attribute.|
+Error 2015
 [SortList][SortListFunction]|Sorts the specified List.|
 [ValueByIndex][ValueByIndexFunction]|Returns the value which exists at the specified index.|
 
 
-### Program Flow Functions
+### Program-Flow Functions
+
 
 Function|Description|
-----------|----------|
+--------|-----------|
 [IIF][IIFFunction]|Returns the second or third parameter based on the evaluation of the condition specified as first parameter.|
 
 
 ### Text Functions
 
+
 Function|Description|
-----------|----------|
+--------|-----------|
 [Concatenate][ConcatenateFunction]|Concatenates two or more strings.|
 [CRLF][CRLFFunction]|Generates a Carriage Return/Line Feed.|
 [EvaluateExpression][EvaluateExpressionFunction]|Evaluates the specified expression. The caller activity must read the all lookups used in the expression separately.|
@@ -127,8 +134,9 @@ Function|Description|
 [TitleCase][TitleCaseFunction]|Converts the specified string to title case (except for words that are entirely in uppercase, which are considered to be acronyms).|
 [Trim][TrimFunction]|Removes leading and trailing white spaces or specified characters from a string.|
 [UpperCase][UpperCaseFunction]|Converts all characters in a string to the upper case based on current culture.|
-[Word][WordFunction]|Returns a word contained within a string, based on parameters describing the delimiters to use and the word number to return.|
+[Word][WordFunction]|Returns a word contained within a string, based on parameters describing the delimiter character to use and the word number to return.|
 [WrapXPathFilter][WrapXPathFilterFunction]|Wraps the supplied XPath filter in the necessary XML to prepare for use in a criteria-based group or set definition.|
+
 
 
 
@@ -179,8 +187,8 @@ Function|Description|
 [NotFunction]: https://github.com/Microsoft/MIMWAL/wiki/Not-Function
 [NullFunction]: https://github.com/Microsoft/MIMWAL/wiki/Null-Function
 [OrFunction]: https://github.com/Microsoft/MIMWAL/wiki/Or-Function
-[ParametersContainFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersContain-Function
 [ParametersListFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersList-Function
+[ParametersContainFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersContain-Function
 [ParametersTableFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParametersTable-Function
 [ParameterValueFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParameterValue-Function
 [ParameterValueAddedFunction]: https://github.com/Microsoft/MIMWAL/wiki/ParameterValueAdded-Function
@@ -206,4 +214,3 @@ Function|Description|
 [WordFunction]: https://github.com/Microsoft/MIMWAL/wiki/Word-Function
 [WrapXPathFilterFunction]: https://github.com/Microsoft/MIMWAL/wiki/WrapXPathFilter-Function
 [MIMWalFunctionsTable]: https://github.com/Microsoft/MIMWAL/wiki/Functions-Table
-

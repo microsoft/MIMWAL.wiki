@@ -1,11 +1,25 @@
 ### Syntax
-    ConcatenateMultivaluedString(values:List<string>, delimiter:string)
-### Return Type
-Value
+
+`string ConcatenateMultivaluedString(values:List<string>, delimiter:string)`
+
+
 ### Description
-Used to generate a string which represents multiple string values.
-### Usage Scenarios
-### Notes
+
+Concatenates the values in a multi-valued string.
+
+
+### Remarks
+
+The first input parameter can be a list of strings or a single string. If the second input parameter (delimiter) is null, an exception is thrown.
+
+
 ### Supported Version
+
+1.0.0.0 and later
+
+
 ### Examples
-    ConcatinateMultivaluedString([//Target/ExplicitMember/Email],";")
+
+`ConcatinateMultivaluedString([//Target/ExplicitMember/Email],";")`
+
+
