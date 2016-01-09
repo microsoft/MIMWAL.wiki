@@ -106,4 +106,4 @@ You can create several approval templates and add a suffix with a language name,
 
 Then, if you have a preferred language populated in approver's profile, you simply specify the template as:
 
-`/EmailTemplate[DisplayName='Default pending approval email template -[//WorkflowData/CalculatedApprover/PreferredLanguage]']`, assuming that `[//WorkflowData/CalculatedApprover]` contains a reference to approver and *PreferredLanguage* attribute contains either `en` or `ru` string values.
+`/EmailTemplate[DisplayName='Default pending approval email template - [//WorkflowData/CalculatedApprover/PreferredLanguage]']`, assuming that `[//WorkflowData/CalculatedApprover]` contains a reference to approver and *PreferredLanguage* attribute contains either `en` or `ru` string values.
