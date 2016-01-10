@@ -23,7 +23,7 @@ Unfortunately, if you just try to modify this attribute using any workflow activ
 
 To solve this you may use **Update Resource** activity with *apply auth policies flag* set to true.
 
-First, create a set `!new users without AD accounts` with criteria *Provision to AD  is not  True* (no users will be in this set until you or someone/something will set this attribute to true).
+First, create a set `!new users without AD accounts` with criteria *Provision to AD  is not  True* (no users will be in this set until you or someone/something will set this attribute to false or *unset/null/clear*).
 ![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img1.png)
 
 Second, create an action workflow `AD: submit request to approve an account`. Add **Update Resources** activity. Configure it as depicted below (mind *Apply Authorization policy* option checked):
