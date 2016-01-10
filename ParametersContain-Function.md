@@ -5,7 +5,7 @@
 
 ### Description
 
-When supplied the request parameters for a request (for example, [//Request/RequestParameter]) and an attribute name, returns a Boolean value indicating if the attribute was modified by the request.
+When supplied the request parameters for a request (for example, [//Request/RequestParameter]) and an attribute name, returns a Boolean value indicating if the attribute was created, modified or deleted by the request.
 
 
 ### Remarks
@@ -20,6 +20,6 @@ None.
 
 ### Examples
 
-`ParametersContain([//Request/RequestParameter], ìAccountNameî)`
+`ParametersContain([//Request/RequestParameter], ‚ÄúAccountName‚Äù)`
 
 
