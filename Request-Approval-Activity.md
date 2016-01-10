@@ -2,9 +2,13 @@
 
 The **Request Approval** activity extends the Approval activity shipped with MIM / FIM to enable powerful WAL capabilities such as rich lookup grammar, dynamic / runtime lookup of all activity properties and conditional execution. 
 
-> the most common cases for using this activity instead of the OOB one are these two:
+> the most common cases for using this activity instead of the OOB one are these three:
+
 > a) skip approval using 'Execution Condition' and have only 1 policy + 1 workflow instead of multiple ones
-> b) dynamically query template names and send approval notification using approvers's preferred language 
+
+> b) dynamically query template names and send approval notification using approvers's preferred language
+
+> c) dynamically set approval duration, e.g. 3 working days, calculating real duration due to holidays and weekends
 
 ### Activity UI
 ![Request Approval - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityRequestApproval01.png)
