@@ -189,4 +189,3 @@ The following Create Resource activity creates a dynamic group for all users whe
 
 [VerifyRequestActivity]: https://github.com/Microsoft/MIMWAL/wiki/Verify-Request-Activity
  
-Another example: [How to implement a request splitter for group membership changes – partial request approvals] (https://github.com/Microsoft/MIMWAL/wiki/Request-Splitter)
