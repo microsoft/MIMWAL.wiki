@@ -33,7 +33,7 @@ The workflow itself will be very simple: it will iterate through each element ad
 
 The **cleanup** step removes members added into that temporal `MembersToAdd` attribute / cleans it up.
 
-![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img37.png)
+![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img37.PNG)
 
 # How to test
 
