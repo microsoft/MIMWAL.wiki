@@ -25,13 +25,13 @@ Then you add an *action* workflow `!Groups: split request to add members` execut
 
 ![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img30.png)
 
-The workflow itself will be very simple: it will iterate through each element added into `MembersToAdd` and will submit request to add that element into real group members attribute `ExplicitMember`. The key point here is `Apply Authorization Policy` option enabled and request actor `Requestor'
+The workflow itself will be very simple: it will iterate through each element added into `MembersToAdd` and will submit request to add that element into real group members attribute `ExplicitMember`. The key point here is `Apply Authorization Policy` option enabled and request actor `Requestor`
 
 ![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img32.png)
 
 ![](https://github.com/Microsoft/MIMWAL/wiki/images/EMHOL309/img31.png)
 
-The `cleanup` step removes members added into that temporal `MembersToAdd` attribute / cleans it up.
+The **cleanup** step removes members added into that temporal `MembersToAdd` attribute / cleans it up.
 
 # How to test
 
