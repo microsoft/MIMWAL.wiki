@@ -2,6 +2,14 @@
 
 The **Request Approval** activity extends the Approval activity shipped with MIM / FIM to enable powerful WAL capabilities such as rich lookup grammar, dynamic / runtime lookup of all activity properties and conditional execution. 
 
+> the most common cases for using this activity instead of the OOB one are these three:
+
+> a) skip approval using 'Execution Condition' and have only 1 policy + 1 workflow instead of multiple ones
+
+> b) dynamically query template names and send approval notification using approvers's preferred language
+
+> c) dynamically set approval duration, e.g. 3 working days, calculating real duration due to holidays and weekends
+
 ### Activity UI
 ![Request Approval - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityRequestApproval01.png)
 
@@ -96,3 +104,10 @@ The following Request Approval activity sends the approval request to the member
     </tr>
 </table>
 
+#### notes
+
+You can create several approval templates and add a suffix with a language name, like `Default pending approval email template - en` and `Default pending approval email template - ru`
+
+Then, if you have a preferred language populated in approver's profile, you simply specify the template as:
+
+`/EmailTemplate[DisplayName='Default pending approval email template - [//WorkflowData/CalculatedApprover/PreferredLanguage]']`, assuming that `[//WorkflowData/CalculatedApprover]` contains a reference to approver and *PreferredLanguage* attribute contains either `en` or `ru` string values.

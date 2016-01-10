@@ -7,7 +7,7 @@ Customer wants notifications for dynamic group membership changes
 You cannot catch dynamic group membership changes as MPRs related to `ComputedMember` attribute never work (*by design*)
 
 # Solution
-> ALERT: THIS SOLUTION NOT TO BE USED FOR GROUPS WITH >10K USERS AS IT WILL SLOW DOWN YOUR SYNC CYCLE
+> ALERT: THIS SOLUTION IS NOT TO BE USED FOR GROUPS WITH >10K USERS AS IT WILL SLOW DOWN YOUR SYNC CYCLE
 
 Create a multi-valued reference attribute `AllMembersUnpacked` in FIM/MIM Service schema and bind it to group object.
 Setup import of group membership from FIM/MIM Service to Metaverse.
