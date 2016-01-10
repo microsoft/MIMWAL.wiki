@@ -18,6 +18,8 @@ The following prerequisites are required ***only*** on the build / developer mac
 * Copies of the following .NET Framework 3.5 SDK utilities:
 	* gacutil.exe
 	* sn.exe
+	
+> Note: Microsoft employees can download these files from [CodeBox](http://codebox/FIMWAL/Release/ProjectReleases.aspx?ReleaseId=45471). Anyone else can gather these from the respective products / locations.
 
 #### *MIM / FIM Server*
 
@@ -30,9 +32,7 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 		
 ### Build
 
-* Clone the source code: git clone https://github.com/Microsoft/MIMWAL.git
-	* ***OR*** 
-* Download the source code: https://github.com/Microsoft/MIMWAL/archive/master.zip and extract it on to C:\ (or any other) drive.
+* Download the source code for the latest release from [https://github.com/Microsoft/MIMWAL/releases](https://github.com/Microsoft/MIMWAL/releases) and extract it on to C:\ (or any other) drive.
 	> **Important**. Before extracting the downloaded zip file, UNBLOCK the zip file by right clicking on the file and in the properties dialogue clicking the ‘UNBLOCK’ button.
 	> 
 	> To avoid compilation issues due to long file paths, it's is recommended that you place the WAL source code directory in the drive root or a folder closer to it.
