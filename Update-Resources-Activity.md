@@ -146,9 +146,10 @@ Workflow data and object updates are aggregated, meaning that if you specify upd
 
 `null() ->  [//WorkflowData/MyString]`
 
-resulting value of `[//WorkflowData/MyString]` will be either `two` or `null` depending on a checkbox `Allow null` right to the target name.
+Resulting value of `[//WorkflowData/MyString]` will be either `two` or `null` depending on a checkbox `Allow null` right to the target name. `one` will never be save to `[//WorkflowData/MyString]`
 
 The same applies to object updates:
+
 `"one" -> [//Target/MyAttr]`
 
 `[//Target/MyAttr] -> $x`
