@@ -18,8 +18,6 @@ The following prerequisites are required ***only*** on the build / developer mac
 * Copies of the following .NET Framework 3.5 SDK utilities:
 	* gacutil.exe
 	* sn.exe
-	
-> Note: Microsoft employees can download these files from [CodeBox](http://codebox/FIMWAL/Release/ProjectReleases.aspx?ReleaseId=45471). Anyone else can gather these from the respective products / locations.
 
 #### *MIM / FIM Server*
 
