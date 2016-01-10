@@ -140,19 +140,19 @@ The following Update Resources activity submits an automated request to extend e
 
 Workflow data and object updates are aggregated, meaning that if you specify updates as:
 
-`"one" -> [//WorkflowData/MyString]
+`"one" -> [//WorkflowData/MyString]`
 
-"two" -> [//WorkflowData/MyString]
+`"two" -> [//WorkflowData/MyString]`
 
-null() ->  [//WorkflowData/MyString]`
+`null() ->  [//WorkflowData/MyString]`
 
 resulting value of `[//WorkflowData/MyString]` will be either `two` or `null` depending on a checkbox `Allow null` right to the target name.
 
 The same applies to object updates:
-`"one" -> [//Target/MyAttr]
+`"one" -> [//Target/MyAttr]`
 
-[//Target/MyAttr] -> $x
+`[//Target/MyAttr] -> $x`
 
-"two" -> [//Target/MyAttr]`
+`"two" -> [//Target/MyAttr]`
 
 There will be only one update made to the target: `two` will be written into `MyAttr`. As for the `$x` variable then it will either get null if `MyAttr` contained no value prior to this activity step or the old `MyAttr` value, but not `one` or `two` 
