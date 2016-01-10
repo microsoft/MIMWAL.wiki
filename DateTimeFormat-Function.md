@@ -22,4 +22,6 @@ If the second input parameter (format string) is null, an exception is thrown. I
 
 `DateTimeFormat(DateTimeNow(),"dd/MM/YYYY HH:mm:ss.ffff")`
 
+or if you want just a date in a normal format: `DateTimeFormat([//Target/EmployeeEndDate],"YYYY-MM-dd")` - you can store it in `//WorkflowData` and later use it inside a notification template.
+
 
