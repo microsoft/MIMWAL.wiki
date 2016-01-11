@@ -88,7 +88,7 @@ Use a [Verify Request][VerifyRequestActivity] activity prior to a Create Resourc
 
 During attribute population, ensure that all required attributes are specified or the request will fail with a PostProcessingError since the Create request will fail.
 
-While the activity supports iteration, it is best to refrain from creating more than one resources in a single activity as it disables publication of created resource Id ("Target for Created Resource ID") and conflicting resource Id ("Target for Conflicting Resource ID") typically needed in the logic of downstream activities in the workflow.
+While the activity supports iteration, it is best to refrain from creating more than one resource in a single activity as it disables publication of created resource Id ("Target for Created Resource ID") and conflicting resource Id ("Target for Conflicting Resource ID") typically needed in the logic of downstream activities in the workflow.
 
 ### Examples
 
