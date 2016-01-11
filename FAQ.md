@@ -1,4 +1,4 @@
-## This Wiki is under development
+## This Wiki is just a brain dump at this point in time
 
 ### What is WAL?
 A powerful solution accelerator… (ReadMe headlines) See ReadMe wiki for more details.
