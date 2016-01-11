@@ -1,6 +1,6 @@
 ### Overview
 
-The **Add Delay** activity is used to pause the workflow execution for the specified timeout duration. The runtime behaviour is similar to the DelayActivity workflow activity of the .NET Framework 3.5 Workflow Foundation. 
+The **Add Delay** activity is used to pause the workflow execution for the specified timeout duration. The runtime behaviour is similar to the [DelayActivity](https://msdn.microsoft.com/en-us/library/ms734721(v=vs.90).aspx) workflow activity of the .NET Framework 3.5 Workflow Foundation. The workflow will get unloaded from memory and then reloaded into memory only when the specified timeout duration elapses.
 
 ### Activity UI
 ![Add Delay - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityAddDelay01.png)
@@ -19,7 +19,7 @@ Required. A `Timespan` string (e.g. "00:30:00") or a WAL expression returning a 
 
 ### Implementation Guidance
 
-Use this activity to introduce a delay in your workflow instead of a [Run PowerShell Script][RunPowerShellScriptActivity] activity executing a PowerShell script containing a Start-Sleep command as the sleep command in the PowerShell script blocks the workflow thread for the entire duration of sleep.
+Use this activity to introduce a delay in your workflow instead of a [Run PowerShell Script][RunPowerShellScriptActivity] activity executing a PowerShell script containing a Start-Sleep command as the sleep command in the PowerShell script blocks the workflow thread for the entire duration of sleep using up a precious slot from the limited pool of available ~4 [maxSimultaneousAuthorizationAndActionWorkflows](https://msdn.microsoft.com/en-us/library/system.workflow.runtime.hosting.defaultworkflowschedulerservice.maxsimultaneousworkflows(v=vs.90).aspx) per CPU core. The use of Add Delay activity cases workflow to get unloaded from memory and then reloaded into memory when the specified timeout duration elapses. Once the delay time is expired, MIM / FIM will load your workflow only on the FIMService instance on which the workflow was previously running. Hence, if that instance is down or offline when the delay time is expired, the workflow will not resume until that server is online again.
 
 Use this activity to in conjunction with a transition into or out of a Temporal Set to perform processing at a precise time.
 
