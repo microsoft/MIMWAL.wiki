@@ -21,7 +21,7 @@ Optional. If this setting is selected, the activity can be configured to query r
 
 ###### Queries
 
-Required when "Query Resources" setting is selected. Specify one or more XPath queries which should be run by the activity. e.g.
+Required when "Query Resources" setting is selected. Specify one or more [XPath Search Filter][XPathSearchFilter] queries which should be run by the activity. e.g.
 
 | Key 			| XPath Filter					|
 | :-----------	| :----------------------------	|
@@ -33,7 +33,7 @@ Optional. The condition which must be satisfied for execution of this activity's
 
 ##### Iteration
 
-Optional. This is a lookup or function expression returning a collection of values to iterate over. use of iteration disables publication of created resource Id ("Target for Created Resource ID") and conflicting resource Id ("Target for Conflicting Resource ID").
+Optional. This is a lookup or function expression returning a collection of values to iterate over. use of iteration disables publication of created resource Id ("Target for Created Resource ID") and conflicting resource Id ("Target for Conflicting Resource ID"). See [Iteration][Iteration] wiki for more details.
 
 ##### Request Actor
 
@@ -68,7 +68,7 @@ Optional. If this setting is selected, the activity will search for an conflicti
 
 ##### Conflict Resource Search Filter
 
-Required when "Check for Conflict" setting is selected. Specify the XPath search filter that will return any conflicting resource. e.g. `/Group[DisplayName = 'All [//Target/OfficeLocation] Users']`.
+Required when "Check for Conflict" setting is selected. Specify the [XPath Search Filter][XPathSearchFilter] that will return any conflicting resource. e.g. `/Group[DisplayName = 'All [//Target/OfficeLocation] Users']`.
 
 ##### Target for Conflicting Resource ID
 
@@ -88,7 +88,7 @@ Use a [Verify Request][VerifyRequestActivity] activity prior to a Create Resourc
 
 During attribute population, ensure that all required attributes are specified or the request will fail with a PostProcessingError since the Create request will fail.
 
-While the activity supports iteration, it is best to refrain from creating more than one resources in a single activity.
+While the activity supports iteration, it is best to refrain from creating more than one resources in a single activity as it disables publication of created resource Id ("Target for Created Resource ID") and conflicting resource Id ("Target for Conflicting Resource ID") typically needed in the logic of downstream activities in the workflow.
 
 ### Examples
 
@@ -188,4 +188,6 @@ The following Create Resource activity creates a dynamic group for all users whe
 </table>
 
 [VerifyRequestActivity]: https://github.com/Microsoft/MIMWAL/wiki/Verify-Request-Activity
+[XPathSearchFilter]: https://github.com/Microsoft/MIMWAL/wiki/XPath-Search-Filter
+[Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Advanced-Features
  
