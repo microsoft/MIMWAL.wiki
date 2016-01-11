@@ -66,7 +66,7 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 > **Important**: Do not deploy a newer version of WAL directly in production before testing all your existing WAL workflows thoroughly in a DEV / TEST environment.
 
 * Copy the content of "src\SolutionOutput" folder to a local folder on the MIM / FIM Service and Portal servers.
-* Open an administrative command prompt and execute `Register.ps1` script on each of your MIM / FIM Service as well as MIM / FIM Portal server specifying the name of the IIS Website as the PortalSiteName parameter. e.g. `.\Register.ps1 -PortalSiteName "FIM Portal"`
+* Open an administrative command prompt and execute `Register.ps1` script on **each** of your MIM / FIM Service as well as **each** MIM / FIM Portal server specifying the name of the IIS Website as the PortalSiteName parameter. e.g. `.\Register.ps1 -PortalSiteName "FIM Portal"`
 
 ![Deploy - RegisterWAL](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-RegisterWAL01.png)
 
@@ -85,7 +85,7 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 > 
 > WAL supports ETW tracing. When you collect the ETW traces for Microsoft.ResourceManagement.Service, it will collect it for WAL as well. ETW tracing at verbose trace level is enabled by default for Microsoft.ResourceManagement.Service and hence for WAL. For the ongoing production operations, it is recommended that you turn off ETW tracing and turn it on only when there is a need to troubleshoot MIM / FIM issues. To capture ETW trace, please follow the steps documented in the Microsoft.ResourceManagement.Service.exe.config. After enabling ETW tracing at verbose trace level (if you had turned it off), you may choose to use `CaptureTrace.cmd` to capture the trace.
 
-* Update the WAL assembly version in the workflow XOMLs by running the `UpdateWorkflowXoml.ps1` script once from any server with MIM / FIM Service role.
+* Update the WAL assembly version in the workflow XOMLs by running the `UpdateWorkflowXoml.ps1` script once from any server with MIM / FIM Service role after you have completed running register.ps1 on each MIM / FIM Service instance.
 
 > **Important**:
 > Do not uninstall older versions of WAL binaries from the GAC at this point in time as it will abort any existing in-flight workflows that use WAL activities. Once all the requests that were in-flight before this deployment are processed, you can then choose to safely unregister the older version from the GAC.
