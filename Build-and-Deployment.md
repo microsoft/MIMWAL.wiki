@@ -89,5 +89,5 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 * Now, update the WAL assembly version in the workflow XOMLs by running the `UpdateWorkflowXoml.ps1` script once from any server with MIM / FIM Service role.
 
 > **Important**:
-> Run `UpdateWorkflowXoml.ps1` only after running the `Register.ps1` on all your servers.
+> Run `UpdateWorkflowXoml.ps1` only after successfully running the `Register.ps1` on all your servers.
 > Do not uninstall older versions of WAL binaries from the GAC at this point in time as it will abort any existing in-flight workflows that use WAL activities. Once all the requests that were in-flight before this deployment are processed, you can then choose to safely unregister the older version from the GAC.

@@ -1,12 +1,7 @@
-FAQ
-
-* MIM + SP2013 + WS2012R2 - proper .Net version selection in MIM Service config
-* Migration from FIMWAL 1.0
-* Variables and WorkflowData usage and scope
-* How to pass data between AuthZ and Action stages
+## This Wiki is just a brain dump at this point in time
 
 ### What is WAL?
-A powerful solution accelerator… (ReadMe headlines) See ReadMe wiki for more details.
+A powerful solution acceleratorâ€¦ (ReadMe headlines) See ReadMe wiki for more details.
  
 ### Why should I use WAL?
 WAL allows you to build complex FIM / MIM workflows quickly and consistently with little or no development work. A standardise way of building workflows not only speeds up development but also substantially decreases support / maintenance cost.
