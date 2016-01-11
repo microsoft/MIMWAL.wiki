@@ -29,7 +29,6 @@
 	* [Trace Logging][TraceLogging]
 * [Real World Scenarios][Scenarios]
 * [World Wide Web Examples][ExternalWALExamples]
-* [Contributing to Project][Contributing]
 * [FAQ][FAQ]
 
 [Home]: https://github.com/Microsoft/MIMWAL/wiki
@@ -63,4 +62,3 @@
 [TextFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Text-Functions
 [ExternalWALExamples]: https://github.com/Microsoft/MIMWAL/wiki/WAL-On-Web
 [TraceLogging]: https://github.com/Microsoft/MIMWAL/wiki/Trace-Logging
-[Contributing]: https://github.com/Microsoft/MIMWAL/wiki/Contributing
