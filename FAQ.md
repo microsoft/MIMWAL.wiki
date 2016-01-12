@@ -10,24 +10,26 @@
 
 
 #### Usage
-* [Where is technical documentation for MIMWAL?](#where-is-technical-documentation-for-MIMWAL)
+* [Where is technical documentation for MIMWAL?](#where-is-technical-documentation-for-mimwal)
 
 #### Deployment
 
-* [What version of MIM can I use MIMWAL with?](#What-version-of-mim-can-I-use-mimwal-with)
-* [What version of FIM can I use MIMWAL with?](#What-version-of-fim-can-I-use-mimwal-with)
+* [What version of MIM can I use MIMWAL with?](#what-version-of-mim-can-I-use-mimwal-with)
+* [What version of FIM can I use MIMWAL with?](#what-version-of-fim-can-I-use-mimwal-with)
 * [How do I migrate from FIMWAL1?](#how-do-I-migrate-from-fimwal1)
 * [How do I migrate from FIMWAL2?](#how-do-I-migrate-from-fimwal2)
-* [Can I run FIMWAL1 and MIMWAL activities side by side on the same instance?](#Can-I-run-FIMWAL1-and-MIMWAL-activities-side-by-side-on-the-same-instance)
-* [Can I run FIMWAL2 and MIMWAL activities side by side on the same instance?](#Can-I-run-FIMWAL2-and-MIMWAL-activities-side-by-side-on-the-same-instance)
+* [Can I run FIMWAL1 and MIMWAL activities side by side on the same instance?](#can-i-run-fimwal1-and-mimwal-activities-side-by-side-on-the-same-instance)
+* [Can I run FIMWAL2 and MIMWAL activities side by side on the same instance?](#Can-I-run-fimwal2-and-mimwal-activities-side-by-side-on-the-same-instance)
 
 #### Development
 
 * [What version of the .NET Framework is MIMWAL built with?](#what-version-of-the-net-framework-is-mimwal-built-with)
+* [How do I extend MIMWAL?](#how-do-i-extend-mimwal)
 
 #### Project
 * [How do I report MIMWAL bugs or feature requests?](#how-do-i-report-mimwal-bugs-or-feature-requests)
-* [How do I extend MIMWAL?](#how-do-i-extend-mimwal)
+* [How do I discuss and ask questions to the community for MIMWAL?](#how-do-i-discuss-and-ask-questions-to-the-community-for-mimwal)
+* [How can I contribute code or wiki entries to MIMWAL?](#how-can-i-contribute-code-or-wiki-entries-to-mimwal)
 
 ***
 
@@ -53,7 +55,7 @@ MIMWAL is published under the MIT License. See the MIMWAL project's [License.txt
 Developer support is primarily via [MIMWAL Project TechNet forum community](http://aka.ms/mimwal/forum) 
 
 ##### When was MIMWAL first developed?
-The concept for the WAL began in 2011, and was developed and deployed in both a FIMWAL1 and FIMWAL2 version before the project was moved to GitHub in 2016.
+The concept and early development for the WAL began in 2010, and was developed and deployed in both a FIMWAL1 (2011) and FIMWAL2 (2013) version before the project was moved to GitHub in 2016, and renamed to MIMWAL.
 
 
 ***
@@ -87,8 +89,7 @@ Yes, but you should plan to replace existing workflows with MIMWAL versions to u
 ##### Can I run FIMWAL2 and MIMWAL activities side by side deployed on the same instance?
 No, since when you deploy the MIMWAL, your existing workflow definitions which contain FIMWAL2 activities will be updated to use the MIMWAL verions.
 
-##### How do I extend MIMWAL?
-In order to extend the functionality of MIMWAL, please review the guidance on the [Custom Activity Development](https://github.com/Microsoft/MIMWAL/wiki/Custom-Activity-Development) Wiki entry
+
 
 
 ***
@@ -99,11 +100,18 @@ In order to extend the functionality of MIMWAL, please review the guidance on th
 ##### What version of the .NET Framework is MIMWAL built with?
 .NET FrameWork 3.5
 
+##### How do I extend MIMWAL?
+In order to extend the functionality of MIMWAL, please review the guidance on the [Custom Activity Development](https://github.com/Microsoft/MIMWAL/wiki/Custom-Activity-Development) Wiki entry.
 
 ***
 
 #### Project
  
 ##### How do I report MIMWAL bugs or feature requests?
-Use the Issues tab on the GH project to create a new issue.
+You can also submit an issue. Use the [Issues](https://github.com/Microsoft/MIMWAL/issues) tab to create a new issue.
 
+##### How do I discuss and ask questions to the community for MIMWAL?
+For questions and conversations focused on MIMWAL, please visit the MIMWAL Project TechNet Forum: [http://aka.ms/MIMWAL/Forum](http://aka.ms/MIMWAL/Forum).
+
+##### How can I contribute code or wiki entries to MIMWAL?
+For details on how you can contribute, please check [CONTRIBUTING.md](https://github.com/Microsoft/MIMWAL/blob/master/CONTRIBUTING.md)
