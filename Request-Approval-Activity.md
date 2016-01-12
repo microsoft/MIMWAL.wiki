@@ -2,13 +2,13 @@
 
 The **Request Approval** activity extends the Approval activity shipped with MIM / FIM to enable powerful WAL capabilities such as rich lookup grammar, dynamic / runtime lookup of all activity properties and conditional execution. 
 
-> the most common cases for using this activity instead of the OOB one are these three:
+> These capabilities makes it possible to implement the following relatively common use cases very easily:
+>
+> * Skip approval using 'Activity Execution Condition' and a single policy and single workflow instead of what would otherwise need multiple policies and workflows.
+> * Dynamically query template names and send approval notification using approvers's preferred language.
+> * Dynamically set approval duration / approval threshold, e.g. 3 **working** days, calculating real duration due to holidays and weekends
+> * Dynamically set escalated approvers depending on the Job Title / HR Level of the first level approver.
 
-> a) skip approval using 'Execution Condition' and have only 1 policy + 1 workflow instead of multiple ones
-
-> b) dynamically query template names and send approval notification using approvers's preferred language
-
-> c) dynamically set approval duration, e.g. 3 working days, calculating real duration due to holidays and weekends
 
 ### Activity UI
 ![Request Approval - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityRequestApproval01.png)
@@ -104,10 +104,39 @@ The following Request Approval activity sends the approval request to the member
     </tr>
 </table>
 
-#### notes
+The following Request Approval activity sends the approval request to the requestor's manager in their preferred language if it's populated else in English:
 
-You can create several approval templates and add a suffix with a language name, like `Default pending approval email template - en` and `Default pending approval email template - ru`
-
-Then, if you have a preferred language populated in approver's profile, you simply specify the template as:
-
-`/EmailTemplate[DisplayName='Default pending approval email template - [//WorkflowData/CalculatedApprover/PreferredLanguage]']`, assuming that `[//WorkflowData/CalculatedApprover]` contains a reference to approver and *PreferredLanguage* attribute contains either `en` or `ru` string values.
+<table>
+    <tr>
+        <td><b>Activity Display Name</b></td>
+        <td>Request Approval from RSA Admins</td>
+    </tr>
+    <tr>
+        <td><b>Approvers</b></td>
+        <td>[//Requestor/Manager]</td>
+    </tr>
+    <tr>
+        <td><b>Approval Threshold</b></td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td><b>Duration</b></td>
+        <td>7</td>
+    </tr>
+    <tr>
+        <td><b>Pending Approval Email Template</b></td>
+        <td>/"EmailTemplate[DisplayName='RSA SecureID Account Approval and Provisioning Email Template - " + IIF(IsPresent([//Requestor/Manager/PreferredLanguage], [//Requestor/Manager/PreferredLanguage], "en")) + "']"</td>
+    </tr>
+    <tr>
+        <td><b>Completed Approval Email Template</b></td>
+        <td>/"EmailTemplate[DisplayName='RSA SecureID Account Completed Approval Email Template - " + IIF(IsPresent([//Requestor/Manager/PreferredLanguage], [//Requestor/Manager/PreferredLanguage], "en")) + "']"</td>
+    </tr>
+    <tr>
+        <td><b>Rejected Request Email Template</b></td>
+        <td>/"EmailTemplate[DisplayName='RSA SecureID Account Rejected Request Email Template - " + IIF(IsPresent([//Requestor/PreferredLanguage], [//Requestor/PreferredLanguage], "en")) + "']"</td>
+    </tr>
+    <tr>
+        <td><b>Timed out Request Email Template</b></td>
+        <td>/"EmailTemplate[DisplayName='RSA SecureID Account Timed out Request Email Template - " + IIF(IsPresent([//Requestor/PreferredLanguage], [//Requestor/PreferredLanguage], "en")) + "']"</td>
+    </tr>
+</table>
