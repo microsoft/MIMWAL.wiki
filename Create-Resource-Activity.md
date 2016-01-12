@@ -187,6 +187,8 @@ The following Create Resource activity creates a dynamic group for all users whe
     </tr>
 </table>
 
+> FIM / MIM (default) UI only allows users to be assigned as the owners of a group. With workflow it is possible to assign groups as the owners of a group.
+
 [VerifyRequestActivity]: https://github.com/Microsoft/MIMWAL/wiki/Verify-Request-Activity
 [XPathSearchFilter]: https://github.com/Microsoft/MIMWAL/wiki/XPath-Search-Filter
 [Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Advanced-Features

@@ -20,7 +20,7 @@ Required. The attribute name or workflow data dictionary key to which the genera
 
 #### Conflict Filter
 
-Required. The XPath filter which identifies conflicts for the generated value. The `[//Value]` lookup is used in the filter to represent the value being evaluated for uniqueness. e.g. `/Person[AccountName = '[//Value]']`.
+Required. The [XPath Search Filter][XPathSearchFilter] which identifies conflicts for the generated value. The `[//Value]` lookup is used in the filter to represent the value being evaluated for uniqueness and is a simple token replacement in the specified filter before filter resolution occurs. e.g. `/Person[AccountName = '[//Value]']`.
 
 In addition to the equality check, the use of starts-with() in the XPath filter is also supported. This will cause the `[//UniquenessKey]` (explained later in the section) to jump to the next available value than a simple incremental to the seed value. e.g. `/Person[starts-with(AccountName,'[//Value]')]`. So in this case, if the base `[//Value]` to be tested is "johndoe" and account names from "johndoe2" to "johndoe49", "johndoe51",.... have already been taken in FIMService database, use of starts-with() will cause `[//UniquenessKey]` to be positioned at 50 and value "johndoe50" to be tested directly for uniqueness.
 
@@ -33,10 +33,10 @@ Optional. The activity can be configured to query one or more LDAP directories t
 Required when "Query LDAP for Conflicts" is selected. Specifies one or more LDAP queries which should be run by the activity to identify conflicts. The `[//Value]` lookup should be used in each LDAP filter to represent the value being evaluated for uniqueness. All queries are executed under the context of the FIMService account.
 
 ###### Directory Entry Path
-The path at which to bind to the LDAP directory. e.g. `GC://DC=contoso,DC=com`
+The path at which to bind to the LDAP directory. This can be a unquoted string, a lookup or a function expression. e.g. `GC://DC=contoso,DC=com` or `[//WorkflowData/LDAP]` or `"LDAP://" + [//Target/ADOU]`
 
 ###### LDAP Filter
-The search filter string in LDAP format. e.g. `(&(objectClass=user)(objectCategory=person)(sAMAccountName=[//Value]))`
+The search filter string in LDAP format. This can be a unquoted string, a lookup or a function expression. The `[//Value]` lookup is used in the filter to represent the value being evaluated for uniqueness and is a simple token replacement in the specified filter before filter resolution occurs e.g. `(&(objectClass=user)(objectCategory=person)(sAMAccountName=[//Value]))` or `(&(objectClass=user)(objectCategory=person)(sAMAccountName=[//Value])(!(employeeID=[//Target/EmployeeID])))`
 
 #### Uniqueness Key Seed
 
@@ -53,7 +53,7 @@ Workflows in MIM, in general, are not meant to be run on batch / bulk updates. T
 
 ### Examples
 
-The following Generate Unique Value activity generates an account name that is unique in the FIMSerive database as well as Active Directory. The account name is generated using user's first name and last name, optionally middle name and suffixed with a number, if required, to make it unique.
+The following Generate Unique Value activity generates an account name that is unique in the FIMService database as well as Active Directory. The account name is generated using user's first name and last name, optionally middle name and suffixed with a number, if required, to make it unique.
 
 <table>
     <tr>
@@ -97,7 +97,8 @@ The following Generate Unique Value activity generates an account name that is u
     </tr>
 </table> 
  
-#### notes
-1. **Directory Entry Path** supports lookups, e.g. [//WorkflowData/LDAP] to dynamically query different forests
 
-2. To exclude a user itself from query results and use the same WF for new users/updated users replace **Conflict Filter** with `/Person[AccountName = '[//Value]' and not(ObjectID='[//Target/ObjectID]')]`, also replace **LDAP Filter** with `(&(objectClass=user)(objectCategory=person)(sAMAccountName=[//Value])(!(employeeID=[//Target/EmployeeID])))` - in a case you have employeeID populated in AD.
+> To exclude a user itself from query results and be able to use the same workflow for new users as well as updated users replace **Conflict Filter** with `/Person[AccountName = '[//Value]' and not(ObjectID='[//Target/ObjectID]')]`, also replace **LDAP Filter** with `(&(objectClass=user)(objectCategory=person)(sAMAccountName=[//Value])(!(employeeID=[//Target/EmployeeID])))` - assuming employeeID gets populated in AD.
+
+[XPathSearchFilter]: https://github.com/Microsoft/MIMWAL/wiki/XPath-Search-Filter
+
