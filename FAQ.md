@@ -1,7 +1,16 @@
 ## This Wiki is just a brain dump at this point in time
 
-### What is WAL?
+### General
+* [What is the Wal?](#whatisthewal)
+
+### Deployment
+
+### General
+
+#### <a name="WhatIsTheWal"/>What is WAL?
 A powerful solution accelerator… (ReadMe headlines) See ReadMe wiki for more details.
+
+### Deployment
  
 ### Why should I use WAL?
 WAL allows you to build complex FIM / MIM workflows quickly and consistently with little or no development work. A standardise way of building workflows not only speeds up development but also substantially decreases support / maintenance cost.
