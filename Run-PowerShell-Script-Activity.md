@@ -18,7 +18,7 @@ Optional. The condition which must be satisfied for execution of this activity's
 
 ##### PowerShell Script User
 
-Optional.The username of the user account to use while constructing a PowerShell Credential object to pass the script. The credential object is passed as a  $Credential session variable to the script. The username must be in the Domain\UserName format if "Impersonate PowerShell User" setting is selected.
+Optional.The username of the user account to use while constructing a PowerShell Credential object to pass the script. The credential object is passed as a  $Credential session variable to the script. The username must be in the Domain\UserName format if "Impersonate PowerShell User" setting is selected. 
 
 ##### PowerShell Script User Password
 
@@ -27,7 +27,11 @@ Required when "PowerShell Script User" is specified. The password of the user ac
 
 ##### Impersonate PowerShell User
 
-Optional. If this setting is selected, the PowerShell script is executed in the context of the specified RunAs user account. This option should be avoided, if the command-lets used in the script support a Credential parameter.
+Optional. If this setting is selected, the PowerShell script is executed in the context of the specified RunAs user account. This option should be avoided, if the command-lets used in the script support a Credential parameter. 
+
+> By default the script runs under the context of FIMService service account. This option should be used as a last resort, but if impersonation cannot be avoided, to configure the user's permissions follow the section [Additional Configuration for Impersonation](http://go.microsoft.com/fwlink/?LinkID=393057) of "PowerShell Connector for FIM 2010 R2" Technical Reference.
+> 
+> This feature should not be mistaken as the ability to impersonate requestor in during Workflow execution. It is simply not possible to impersonate requestor during workflow execution to access external systems. Only the specified `PowerShell Script User` could be impersonated.
 
 ###### Load user profile
 
@@ -96,9 +100,15 @@ Required when "Single Value" option is selected for Script Return Type. When thi
 
 The RunPowerShellScript activity is a "catch_all" activity in WAL as anything can be scripted and executed when other native WAL activities fall short. But remember, with great power comes great responsibility :). Due to the obvious performance implications and the possibility of failures due to session throttling implemented by the remote systems such as Exchange, Lync/Skype as well as memory leaks that may be present in the PowerShell scripts and get accumulated over each run of the workflow, use of this activity should be avoided in production environments and particularly so in large scale, high-transaction implementations. Instead you should look at exploiting other native WAL activities or take a Management Agent based approach as much as possible. If you think you can avoid the use of RunPowerShellScript activity if a feature were added to WAL, please post the feedback on the WAL project forum.
 
-The RunPowerShellScript activity has no way of knowing which errors in your script are terminating errors and which ones can simply be ignored. To be safe than sorry, the activity will treat any errors as fatal errors and abort the workflow. Hence when developing your script take a "pessimistic" approach to the script development and test for the success of a command before issuing the command in your script.
+Workflow Thread pool is a precious system resource. The default configuration for [maxSimultaneousAuthorizationAndActionWorkflows](https://msdn.microsoft.com/en-us/library/system.workflow.runtime.hosting.defaultworkflowschedulerservice.maxsimultaneousworkflows(v=vs.90).aspx) is ~4 (yes, four!) workflow threads per CPU core. So optimise your scripts to the fullest possible extent so that they complete as quickly as possible. Load only those command that you need from a remote module. Never introduce any `Sleep` in your script even for a minute. Use [Add Delay][AddDelayActivity] activity if there is such a need. Every second will count in production environment!
 
-All MIM/FIM workflows run in a .NET Framework 3.5 runtime. This is a product limitation. This .NET runtime environment cannot execute scripts and command-lets that need PowerShell 3.0 or above runtime. If there is a need to execute a script containing PowerShell 3.0+ command-lets, they can be made to run in a separate process to avoid the product limitation. e.g. using PowerShell Remoting or launching a new "powershell.exe" session using `Start-Process` command-let. Examples of these two techniques are given below:
+The RunPowerShellScript activity has no way of knowing which errors in your script are terminating errors and which ones can simply be ignored. To be safe than sorry, the activity will treat any errors as fatal errors and abort the workflow. Hence when developing your script take a "pessimistic" approach to the script development and test for the success of a command before issuing the command in your script.  While you could use try/catch or trap statements in your code for error handling, the many command-lets from the PowerShell modules that you may be importing are going to use simply ignore the `-ErrorAction SilentlyContinue` parameter. So don't count on it to handle errors for you.
+
+The RunPowerShellScript activity passes the activity execution context as session variables AECWorkflowInstanceId, AECRequestId, AECActorId, AECTargetId and AECWorkflowDefinitionId). It also set ProgressPreference, DebugPreference and VerbosePreference as per trace levels in the app.config file of FIMService. It is recommended that you instrument your scripts using this information in conjuction with standard `Write-*` cmdlets such as a `Write-Debug` cmdlet so that the workflow can be traced end-to-end. This is demonstrated in the sample script `RunPSLoggingSample.ps1` that gets copied to the "SolutionOutput" folder.
+
+> Without the use of AEC* variables, the event will still get logged with standard `Write-*` statements at appropriate trace levels, but they'll not have the request / workflow details and may be hard to correlate in a production environment.
+
+All MIM/FIM workflows run in a .NET Framework 3.5 runtime. This is a product limitation. This .NET runtime environment cannot execute scripts and command-lets that need PowerShell 3.0 or above runtime. If there is a need to execute a script containing PowerShell 3.0+ command-lets (e.g. ActiveDirectory module on Windows Server 2012), they can be made to run in a separate process to avoid the product limitation. e.g. using PowerShell Remoting or launching a new "powershell.exe" session using `Start-Process` command-let. Examples of these two techniques are given below:
 
 ```PowerShell
 <#
@@ -186,7 +196,7 @@ param
 
 function InvokeImmediateTermination
 {
-    # Any errors during execution of the script or the script block are bubbled up automatically
+    # Any errors during execution of the script or the script block are bubbled up automatically.
     # Comment out -ComputerName parameter when running interactively
 	Invoke-Command -ScriptBlock {
             param($AccountName)
@@ -204,9 +214,38 @@ InvokeImmediateTermination
 
 ```
 
-The RunPowerShellScript activity passes the activity execution context as session variables AECWorkflowInstanceId, AECRequestId, AECActorId, AECTargetId and AECWorkflowDefinitionId). It also set ProgressPreference, DebugPreference and VerbosePreference as per trace levels in the app.config file of FIMService. It is recommended that you instrument your scripts using this information so that the workflow can be traced end-to-end. This is demonstrated in the sample script `RunPSLoggingSample.ps1` that gets copied to the "SolutionOutput" folder.
-
 ### Examples
 
+The following Run PowerShell Script activity invokes InvokeImmediateTermination script described earlier that used PowerShell 3.0 command-lets from ActiveDirectory module installed on the server:
+
+<table>
+    <tr>
+        <td><b>Activity Display Name</b></td>
+        <td>Execute Immediate Termination</td>
+    </tr>
+    <tr>
+        <td><b>Script Location</b></td>
+        <td>Include in Workflow Definition</td>
+    </tr>
+    <tr>
+        <td><b>Script</b></td>
+        <td>{Copy & Paste of one of the previous examples of InvokeImmediateTermination script}</td>
+    </tr>
+    <tr>
+        <td><b>Input Type</b></td>
+        <td>Named Parameters</td>
+    </tr>
+    <tr>
+        <td><b>Parameter</b></td>
+        <td><b>Value Expression</b></td>
+    </tr>
+    <tr>
+        <td>AccountName</td>
+        <td>[//Target/AccountName]</td>
+    </tr>
+</table>
+
 [dwLogonType]: https://msdn.microsoft.com/en-us/library/windows/desktop/aa378184(v=vs.85).aspx
+[AddDelayActivity]: https://github.com/Microsoft/MIMWAL/wiki/Add-Delay-Activity
+
 
