@@ -1,13 +1,13 @@
 ## This Wiki is just a brain dump at this point in time
 
 ### General
-* [What is the Wal?](#whatisthewal)
+* [What is the WAL?](#whatisthewal)
 
 ### Deployment
 
 ### General
 
-#### <a name="WhatIsTheWal"/>What is WAL?
+#### <a name="WhatIsTheWal"></a>What is WAL?
 A powerful solution accelerator… (ReadMe headlines) See ReadMe wiki for more details.
 
 ### Deployment
