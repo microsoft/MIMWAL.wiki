@@ -88,7 +88,7 @@ Optional. Specifies how the script output should be processed. The available opt
 * Single Value
 * Table of Values
 
-The activity can capture a return value from the PowerShell script and publish it to a lookup. Alternatively, the PowerShell script may return a `Hashtable` of key-value pairs which can be published to the workflow data dictionary `WorkflowData` using corresponding key names.
+The activity can capture a single value or a list of values of same type returned from the PowerShell script and publish it to a lookup. This is specified when "Single Value" is selected for "Script Return Type". Alternatively, the PowerShell script may return a `Hashtable` of key-value pairs which can be published to the workflow data dictionary `WorkflowData` using corresponding key names. This is specified when "Table of Values" is selected for "Script Return Type". 
 
 It should be noted that, in contrast to a "return statement" in a C# function, the return value from a PowerShell script / function is not necessarily what is returned by a return statement. Hence, output from any command or function that is not the intended return value from the script should be ignored (`void`ed) or thrown away (`Out-Null`ed) so that it does not get piped to the output stream that is what is "returned" by the script.
 
@@ -98,7 +98,7 @@ Required when "Single Value" option is selected for Script Return Type. When thi
 
 ### Implementation Guidance
 
-The RunPowerShellScript activity is a "catch_all" activity in WAL as anything can be scripted and executed when other native WAL activities fall short. But remember, with great power comes great responsibility :). Due to the obvious performance implications and the possibility of failures due to session throttling implemented by the remote systems such as Exchange, Lync/Skype as well as memory leaks that may be present in the PowerShell scripts and get accumulated over each run of the workflow, use of this activity should be avoided in production environments and particularly so in large scale, high-transaction implementations. Instead you should look at exploiting other native WAL activities or take a Management Agent based approach as much as possible. If you think you can avoid the use of RunPowerShellScript activity if a feature were added to WAL, please post the feedback on the WAL project forum.
+The RunPowerShellScript activity is a "catch_all" activity in WAL as anything can be scripted and executed when other native WAL activities fall short. But remember, with great power comes great responsibility :). Due to the obvious performance implications and the possibility of failures due to session throttling implemented by the remote systems such as Exchange, Lync/Skype as well as memory leaks that may be present in the PowerShell scripts and get accumulated over each run of the workflow, use of this activity should be avoided in production environments and particularly so in large scale, high-transaction implementations. Instead you should look at exploiting other native WAL activities or take a Management Agent based approach as much as possible. If you think you can avoid the use of RunPowerShellScript activity if a feature were added to WAL, please post the feedback on the WAL project forum. In particular, do report any use case that needs use of **FIMAutomation** command-lets because native WAL activities cannot fulfil the need. 
 
 Workflow Thread pool is a precious system resource. The default configuration for [maxSimultaneousAuthorizationAndActionWorkflows](https://msdn.microsoft.com/en-us/library/system.workflow.runtime.hosting.defaultworkflowschedulerservice.maxsimultaneousworkflows(v=vs.90).aspx) is ~4 (yes, four!) workflow threads per CPU core. So optimise your scripts to the fullest possible extent so that they complete as quickly as possible. Load only those command that you need from a remote module. Never introduce any `Sleep` in your script even for a minute. Use [Add Delay][AddDelayActivity] activity if there is such a need. Every second will count in production environment!
 
@@ -212,7 +212,7 @@ function InvokeImmediateTermination
 
 InvokeImmediateTermination
 
-```
+```  
 
 ### Examples
 
@@ -229,7 +229,7 @@ The following Run PowerShell Script activity invokes InvokeImmediateTermination 
     </tr>
     <tr>
         <td><b>Script</b></td>
-        <td>{Copy & Paste of one of the previous examples of InvokeImmediateTermination script}</td>
+        <td>{Copy & Paste of one of the previous examples of InvokeImmediateTermination script after adding Extended Loging functions from RunPSLoggingSample.ps1 script}</td>
     </tr>
     <tr>
         <td><b>Input Type</b></td>
@@ -244,6 +244,168 @@ The following Run PowerShell Script activity invokes InvokeImmediateTermination 
         <td>[//Target/AccountName]</td>
     </tr>
 </table>
+
+The following PowerShell script and corresponding Run PowerShell Script activities demonstrate how to return the output from the script to the activity:
+
+```PowerShell
+<#
+The purpose of this script is to demontrate how to return a value
+from the script to the PSH activity
+ 
+$DemoIndex =  1 return a Single Value (Activity Script Return Type = Single Value)
+$DemoIndex =  2 return a Array (Activity Script Return Type = Single Value)
+$DemoIndex =  3 return a Hashtable Activity Script Return Type = Table of Values)
+#>
+
+param
+(
+	[parameter(mandatory = $true)] $FirstName
+	,[parameter(mandatory = $true)] $LastName
+	,[parameter(mandatory = $true)] $DemoIndex
+)
+
+
+if ($DemoIndex -eq 1)
+{
+    return $FirstName + " - " + $LastName
+}
+
+if ($DemoIndex -eq 2)
+{
+    return @($FirstName, $LastName)
+}
+
+if ($DemoIndex -eq 3)
+{
+    return @{ "FirstName" = $FirstName; "LastName" = $LastName }
+}
+
+```
+
+<table>
+    <tr>
+        <td><b>Activity Display Name</b></td>
+        <td>Demo #1</td>
+    </tr>
+    <tr>
+        <td><b>Script Location</b></td>
+        <td>Include in Workflow Definition</td>
+    </tr>
+    <tr>
+        <td><b>Script</b></td>
+        <td>Copy & Paste of previous demo script}</td>
+    </tr>
+    <tr>
+        <td><b>Input Type</b></td>
+        <td>Named Parameters</td>
+    </tr>
+    <tr>
+        <td><b>Parameter</b></td>
+        <td><b>Value Expression</b></td>
+    </tr>
+    <tr>
+        <td>FirstName</td>
+        <td>[//Target/FirstName]</td>
+    </tr>
+    <tr>
+        <td>LastName</td>
+        <td>[//Target/LastName]</td>
+    </tr>
+    <tr>
+        <td>DemoIndex</td>
+        <td>1</td>
+    </tr>
+    <tr>
+        <td><b>Script Return Type</b></td>
+        <td><b>Single Value</b></td>
+    </tr>
+    <tr>
+        <td>Return Value Lookup</td>
+        <td>[//WorkflowData/Demo1]</td>
+    </tr>
+</table>
+
+<table>
+    <tr>
+        <td><b>Activity Display Name</b></td>
+        <td>Demo #2</td>
+    </tr>
+    <tr>
+        <td><b>Script Location</b></td>
+        <td>Include in Workflow Definition</td>
+    </tr>
+    <tr>
+        <td><b>Script</b></td>
+        <td>Copy & Paste of previous demo script}</td>
+    </tr>
+    <tr>
+        <td><b>Input Type</b></td>
+        <td>Named Parameters</td>
+    </tr>
+    <tr>
+        <td><b>Parameter</b></td>
+        <td><b>Value Expression</b></td>
+    </tr>
+    <tr>
+        <td>FirstName</td>
+        <td>[//Target/FirstName]</td>
+    </tr>
+    <tr>
+        <td>LastName</td>
+        <td>[//Target/LastName]</td>
+    </tr>
+    <tr>
+        <td>DemoIndex</td>
+        <td>2</td>
+    </tr>
+    <tr>
+        <td><b>Script Return Type</b></td>
+        <td><b>Single Value</b></td>
+    </tr>
+    <tr>
+        <td>Return Value Lookup</td>
+        <td>[//WorkflowData/Demo2]</td>
+    </tr>
+</table> 
+
+<table>
+    <tr>
+        <td><b>Activity Display Name</b></td>
+        <td>Demo #3</td>
+    </tr>
+    <tr>
+        <td><b>Script Location</b></td>
+        <td>Include in Workflow Definition</td>
+    </tr>
+    <tr>
+        <td><b>Script</b></td>
+        <td>Copy & Paste of previous demo script}</td>
+    </tr>
+    <tr>
+        <td><b>Input Type</b></td>
+        <td>Named Parameters</td>
+    </tr>
+    <tr>
+        <td><b>Parameter</b></td>
+        <td><b>Value Expression</b></td>
+    </tr>
+    <tr>
+        <td>FirstName</td>
+        <td>[//Target/FirstName]</td>
+    </tr>
+    <tr>
+        <td>LastName</td>
+        <td>[//Target/LastName]</td>
+    </tr>
+    <tr>
+        <td>DemoIndex</td>
+        <td>3</td>
+    </tr>
+    <tr>
+        <td><b>Script Return Type</b></td>
+        <td><b>Table of Values</b></td>
+    </tr>
+</table> 
 
 [dwLogonType]: https://msdn.microsoft.com/en-us/library/windows/desktop/aa378184(v=vs.85).aspx
 [AddDelayActivity]: https://github.com/Microsoft/MIMWAL/wiki/Add-Delay-Activity
