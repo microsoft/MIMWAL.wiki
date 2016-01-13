@@ -1,6 +1,6 @@
 ### Overview
 
-The **Run PowerShell Script** activity allows you to run a PowerShell 2.0 script and optionally return the script output to the executing workflow for consumption in the subsequent activities.
+The **Run PowerShell Script** activity allows you to run a PowerShell 2.0 script and optionally return the script output to the executing workflow for consumption in the same or subsequent activities.
 
 ### Activity UI
 
