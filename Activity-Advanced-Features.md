@@ -1,3 +1,5 @@
+## This Wiki is under development and at place holder stage.
+
 Some of the activities included in the WAL, contain advanced features to enable complex usage scenarios.  A summary of those advanced features can be found below.
 
 ## Common Advanced Features
