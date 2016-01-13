@@ -13,7 +13,7 @@ Optional. Name of the activity to be displayed on the MIM / FIM workflow designe
 
 ##### Activity Execution Condition
 
-Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create an approval request). This can be any WAL function expression resolving to a boolean value. e.g. `IsPresent([//Target/Creator/Email])`.
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create an email notification). This can be any WAL function expression resolving to a boolean value. e.g. `IsPresent([//Target/Creator/Email])`.
 
 ##### 'CC' recipients
 
@@ -38,7 +38,7 @@ Optional. This is a list of users and/or groups who appear on the "To" recipient
 
 ### Implementation Guidance
 
-The activity internally uses the Notification activity shipped with MIM / FIM to send the  email notification, so its core task of sending email notification is bound by the specifications, property validation and any other limitations of the OOB Approval activity.
+The activity internally uses the Notification activity shipped with MIM / FIM to send the  email notification, so its core task of sending email notification is bound by the specifications, property validation and any other limitations of the OOB Notification activity.
 
 ### Examples
 
