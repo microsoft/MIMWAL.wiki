@@ -1,5 +1,7 @@
 ### Overview
-The **Update Resources** activity is the "bread and butter" activity of WAL. It is used to update MIM / FIM resources as well as populate `WorkflowData` dictionary. This activity completely eliminates the need for the out-of-box Function Evaluator activity.
+The **Update Resources** activity is the "bread and butter" activity of WAL. It is used to update MIM / FIM resources as well as populate `WorkflowData` dictionary. This activity completely eliminates the need for the out-of-box Function Evaluator activity. The activity can update a collection of resources in a single expression.
+
+The activity intelligently aggregates multiple updates into a single request per resource. It also issued update request for a resource / attribute only when resource / attribute is actually modified. If the target of any update is a collection of resources, all will get updated.
 
 ### Activity UI
 ![Update Resources - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityUpdateResources01.png)
@@ -25,7 +27,7 @@ Required when "Query Resources" setting is selected. Specify one or more XPath q
 
 
 The Queries can be referenced in source value expressions or targets using lookups with the [//Queries/Key/...] grammar. e.g. `[//Queries/Terminations/Manager]` for consumption in a source value expression or `[//Queries/Terminations/Description]` for consumption in a target lookup for mass update. 
-> **Note**: The queries are executed in the order they are defined. Data from the first query could also be used in the filter criteria for the second query providing for the ability to further refine the result set.
+> **Note**: The queries are executed in the order they are defined. Data from the first query could also be used in the filter criteria for the second query providing for the ability to further refine the result set. If the first query returns multiple or no results instead of a single result, you need to ensure that the second query constructed is still a valid FIM XPath Filter grammar. A valid query can be constructed using WAL function expression syntax as explained in the [XPath Search Filter][XPathSearchFilter] Wiki.
 
 ##### Activity Execution Condition
 
@@ -64,11 +66,68 @@ Required. Specify the updates to be performed by the activity. Lookups are used 
 
 ### Implementation Guidance
 
+The Update Resources activity intelligently groups requests into the fewest possible number of new update requests. For instance, instructing Update Resources activity to update four attributes on the same target object will create a single update request in contrast to four separate Function Evaluator activities each setting one value generating four separate requests.  This intelligent request optimization saves processing and execution time by grouping multiple updates against the same object within a single request.  If there are multiple attributes on multiple objects being updated as part of a single Update Resources activity, the WAL will create a single request per resource as expected. Due to this optimization, the updates to a target attribute is not immediately available in subsequent update definitions. For example, consider the following update definitions:
+
+<table> 
+    <tr>
+        <td colspan="3"><b>Updates</b></td>
+    </tr>
+    <tr>
+        <td><b>Value Expression</b></td>
+        <td><b>Target</b></td>
+        <td><b>Allow Null</b></td>
+    </tr>
+    <tr>
+        <td>"jsmith"</td>
+        <td>[//Target/AccountName]</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>[//Target/AccountName]</td>
+        <td>[//Target/MailNickname]</td>
+        <td></td>
+    </tr>
+</table>
+
+Also consider that before the activity executes the AccountName and MailNickname were both "johnsmith". In this case, since all the updates happen are effected at the end as a single update request per resource, the MailNickname attribute of the target will not be updated with the new AccountName of "jsmith", but with the old value of AccountName attribute. Now here another optimization feature of Update Resource activities comes into play. Since the old value of MailNickname is the same as new value proposed, this update definition will not be part of the issued request.
+
+An elegant solution to solve this issue is using [Variables][Variables], as depicted in the revised update definitions below:
+
+<table> 
+    <tr>
+        <td colspan="3"><b>Updates</b></td>
+    </tr>
+    <tr>
+        <td><b>Value Expression</b></td>
+        <td><b>Target</b></td>
+        <td><b>Allow Null</b></td>
+    </tr>
+    <tr>
+        <td>"jsmith"</td>
+        <td>$NewAccountName</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>$NewAccountName</td>
+        <td>[//Target/AccountName]</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td>$NewAccountName</td>
+        <td>[//Target/MailNickname]</td>
+        <td></td>
+    </tr>
+</table>
+
+To delete an existing target value, "Allow Null" check box must be checked.
+
+When the Target of an update definition is a collection of objects, e.g. a `[//Target/xDirectReports]` lookup, all objects will be updated with the result of the source value expression specified in that definition. 
+
 Do not use this activity simply to do the job that could be done with coding classic management agent rules extensions. Running workflows to do attribute transformations is orders of magnitude slower than executing rules extensions code.
 
-If you think you could avoid developing your own custom activity if a feature were added to WAL, please post the feedback on the WAL project forum.
+If you think you could avoid developing your own custom activity if a feature were added to WAL, please submit your feature suggestion using [New Issue][Issue] button.
 
-When developing your own additional custom activity when you must, simplify the development by focusing on the business task at hand and let the Update Resources activity do all the FIM plumbing such as the grammar resolutions and resource lookups, prepare the input data for your activity and make any MIM / FIM resource updates for you. Use `WorkflowData` dictionary as a mechanism to get data into and out of your activity.
+When developing your own additional custom activity when you must, simplify the development by focusing on the business task at hand and let the Update Resources activity do all the FIM plumbing such as the grammar resolutions and resource lookups, prepare the input data for your activity and make any MIM / FIM resource updates for you. Use `WorkflowData` dictionary as a mechanism to get data into and out of your activity. See [Custom Activity Development][CustomActivityDevelopment] Wiki for more information.
 
 ### Examples
 
@@ -130,30 +189,13 @@ The following Update Resources activity submits an automated request to extend e
         <td><b>Allow Null</b></td>
     </tr>
     <tr>
-        <td>DateTimeAdd(DateTimeNow(), "180:00:00:00.0")</td>
+        <td>DateTimeAdd(DateTimeNow(), "180.00:00:00.0")</td>
         <td>[//Target/EmployeeEndDate]</td>
         <td></td>
     </tr>
 </table>
 
-#### notes
-
-Workflow data and object updates are aggregated, meaning that if you specify updates as:
-
-`"one" -> [//WorkflowData/MyString]`
-
-`"two" -> [//WorkflowData/MyString]`
-
-`null() ->  [//WorkflowData/MyString]`
-
-Resulting value of `[//WorkflowData/MyString]` will be either `two` or `null` depending on a checkbox `Allow null` right to the target name. `one` will never be save to `[//WorkflowData/MyString]`
-
-The same applies to object updates:
-
-`"one" -> [//Target/MyAttr]`
-
-`[//Target/MyAttr] -> $x`
-
-`"two" -> [//Target/MyAttr]`
-
-There will be only one update made to the target: `two` will be written into `MyAttr`. As for the `$x` variable then it will either get null if `MyAttr` contained no value prior to this activity step or the old `MyAttr` value, but not `one` or `two` 
+[Issue]: https://github.com/Microsoft/MIMWAL/issues
+[XPathSearchFilter]: https://github.com/Microsoft/MIMWAL/wiki/XPath-Search-Filter
+[CustomActivityDevelopment]: https://github.com/Microsoft/MIMWAL/wiki/Custom-Activity-Development
+[Variables]: https://github.com/Microsoft/MIMWAL/wiki/Variables
