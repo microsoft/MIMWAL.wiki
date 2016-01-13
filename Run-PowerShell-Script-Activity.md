@@ -106,7 +106,7 @@ The RunPowerShellScript activity has no way of knowing which errors in your scri
 
 The RunPowerShellScript activity passes the activity execution context as session variables AECWorkflowInstanceId, AECRequestId, AECActorId, AECTargetId and AECWorkflowDefinitionId). It also set ProgressPreference, DebugPreference and VerbosePreference as per trace levels in the app.config file of FIMService. It is recommended that you instrument your scripts using this information in conjuction with standard `Write-*` cmdlets such as a `Write-Debug` cmdlet so that the workflow can be traced end-to-end. This is demonstrated in the sample script `RunPSLoggingSample.ps1` that gets copied to the "SolutionOutput" folder.
 
-> Without the use of AEC* variables, the event will still get logged with standard `Write-*` statements at appropriate trace levels, but they'll not have the request / workflow details and may be hard to correlate in a production environment.
+> Without the use of AEC* variables, the events will still get logged with standard `Write-*` statements at appropriate trace levels, but they'll not have the request / workflow details and hence will be hard to correlate in a busy production environment.
 
 All MIM/FIM workflows run in a .NET Framework 3.5 runtime. This is a product limitation. This .NET runtime environment cannot execute scripts and command-lets that need PowerShell 3.0 or above runtime. If there is a need to execute a script containing PowerShell 3.0+ command-lets (e.g. ActiveDirectory module on Windows Server 2012), they can be made to run in a separate process to avoid the product limitation. e.g. using PowerShell Remoting or launching a new "powershell.exe" session using `Start-Process` command-let. Examples of these two techniques are given below:
 
@@ -252,9 +252,9 @@ The following PowerShell script and corresponding Run PowerShell Script activiti
 The purpose of this script is to demontrate how to return a value
 from the script to the PSH activity
  
-$DemoIndex =  1 return a Single Value (Activity Script Return Type = Single Value)
-$DemoIndex =  2 return a Array (Activity Script Return Type = Single Value)
-$DemoIndex =  3 return a Hashtable Activity Script Return Type = Table of Values)
+$DemoIndex =  1? return a Single Value (Activity Script Return Type = Single Value)
+$DemoIndex =  2? return a Array (Activity Script Return Type = Single Value)
+$DemoIndex =  3? return a Hashtable (Activity Script Return Type = Table of Values)
 #>
 
 param
@@ -279,6 +279,10 @@ if ($DemoIndex -eq 3)
 {
     return @{ "FirstName" = $FirstName; "LastName" = $LastName }
 }
+
+# Still here?
+
+throw "Demo '$DemoIndex' is not implemented."
 
 ```
 
