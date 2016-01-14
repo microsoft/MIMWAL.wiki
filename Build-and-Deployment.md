@@ -19,6 +19,8 @@ The following prerequisites are required ***only*** on the build / developer mac
 	* gacutil.exe
 	* sn.exe
 
+**Note:** These are not included in the MIMWAL project source code or release downloads, and should be gathered before building the solution in Visual Studio.
+
 #### *MIM / FIM Server*
 
 The following are the prerequisites for the deployment of the compiled WAL assemblies:
