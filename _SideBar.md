@@ -26,7 +26,7 @@
 * [XPath Search Filter][XPathSearchFilter]
 * [Custom Activity Development][CustomActivityDevelopment]
 * [Troubleshooting][Troubleshooting]
-	* [Trace Logging][TraceLogging]
+	* [Common Configuration Errors][CommonConfigurationErrors]
 * [Real World Scenarios][Scenarios]
 * [World Wide Web Examples][ExternalWALExamples]
 * [FAQ][FAQ]
@@ -61,4 +61,4 @@
 [ProgramFlowFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Program-Flow-Functions
 [TextFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Text-Functions
 [ExternalWALExamples]: https://github.com/Microsoft/MIMWAL/wiki/WAL-On-Web
-[TraceLogging]: https://github.com/Microsoft/MIMWAL/wiki/Trace-Logging
+[CommonConfigurationErrors]: https://github.com/Microsoft/MIMWAL/wiki/Common-Configuration-Errors
