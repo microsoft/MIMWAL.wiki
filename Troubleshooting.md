@@ -25,7 +25,7 @@ The second screenshot shows what request was submitted.
 
 ![Troubleshooting - RequestContent](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-RequestHistory02.png)
 
-And finally, the last screenshot shows which policies were applied and which workflow was triggered.
+And finally, the last screenshot shows which policies were applied and from that link you can know which workflow was triggered.
 
 ![Troubleshooting - RequestPolicy](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-RequestHistory03.png)
 
@@ -37,9 +37,9 @@ The errors that you see in the Request Status Details also get logged in the eve
 
 ### Enabling MIMWAL Tracing
 
-This troubleshooting step will be needed when the request is not failing but it is also not doing what it is supposed to do and request history did not provide any meaningful clues.
+This troubleshooting step will be needed when the request is not failing but it is also not doing what it is supposed to do and the request history in the MIM Portal did not provide any meaningful clues.
 
-Since MIMWAL supports ETW, you have two choices. Enable diagnostic tracing at verbose level to log in the event log or to capture an ETW trace. The former choice - logging to event log - is employed typically during development while the later choice - ETW Tracing - typically during UAT / production environments.
+Since MIMWAL supports ETW, you have two choices. Enable diagnostic tracing at verbose level to log events in the event log or to capture an ETW trace. The former choice - logging to event log - is typically employed during development while the later choice - ETW Tracing - typically in the UAT / production environments.
 
 #### Logging into the Event Log
 
@@ -61,7 +61,7 @@ ETW tracing capabilities of MIMWAL piggy-backs on the ETW tracing subsystem of F
 
 To capture ETW trace:
 
-* Make sure that the switchValue for the ETW diagnostic source is set to "Verbose" as depicted in the previous screenshot. If you needed to modify the existing value to "Verbose", restart FIMService
+* Make sure that the "switchValue" for the ETW diagnostic source is set to "Verbose" as depicted in the previous screenshot. If you needed to modify the existing value to make it "Verbose", restart FIMService.
 * Copy `CaptureTrace.cmd` from the MIMWAL `SolutionOutput` on the server in a folder where you want the logs to saved e.g. `C:\Temp` and run it with administrative privileges. Leave the console window up and running.
 * Switch to the MIM Portal, repeat the task and submit the request that you want to troubleshoot.
 * Search the submitted request in Request History section of the MIM Portal and make sure that the request processing is complete.
@@ -76,25 +76,25 @@ Both the previous methods of tracing that is logging into the event log or captu
 
 The below screenshot shows an example where I'm debugging a Run PowerShell Script AuthZ activity that has the Activity Execution Condition defined as `Contains(LowerCase([//Target/FirstName]), "fireme")`.  I want to know if the condition evaluated to `true` or `false` and why. I open the event log and click **Find** button to search for "Contains" word. As you can see from the screenshot below, in this instance the function returned `true`.
 
-![Troubleshooting - EvenTracingExample01](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EvenTracingExample01.png)
+![Troubleshooting - EventTracingExample01](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EventTracingExample01.png)
 
 And clicking **Find Next** jumps to the following event:
 
-![Troubleshooting - EvenTracingExample02](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EvenTracingExample02.png)
+![Troubleshooting - EventTracingExample02](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EventTracingExample02.png)
 
 > Notice that the event log entries also include critical request information such as RequestId, TargetId, WorkflowInstanceId, etc. which is makes it possible to correlated events in a busy environment.
 
 Now to check why the condition is returning `true`, I can check what the result of `LowerCase` function is, so I search for "LowerCase" word and after a couple of clicks, I see that it's returning "fireme". No wonder then `Contains` is returning true!
 
-![Troubleshooting - EvenTracingExample03](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EvenTracingExample03.png)
+![Troubleshooting - EventTracingExample03](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EventTracingExample03.png)
 
 I want to check what all parameters are passed to my script. The script used in the activity is the exact same `InvokeImmediateTermination` script from the Wiki for [Run PowerShell Script][RunPowerShellScriptActivity] activity that uses `powershell.exe` to launch a separate process to run PowerShell 3.0 command-lets. I search for parameter "-AccountName" and I see following:
 
-![Troubleshooting - EvenTracingExample04](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EvenTracingExample04.png)
+![Troubleshooting - EventTracingExample04](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EventTracingExample04.png)
 
 I'm now curious to check the debug messages from my script. I search for "ActiveDirectory" and get following:
 
-![Troubleshooting - EvenTracingExample05](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EvenTracingExample05.png)
+![Troubleshooting - EventTracingExample05](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EventTracingExample05.png)
 
 > Notice that `Set-ADUser` is getting invoked for "tuser1" as expected. Also notice that contrary to all other event, the debug messages from the script did not log request details such as RequestId, TargetId, WorkflowInstanceId, etc that other events logged. This is because the script used simple `Write-Debug $command` statement and not the recommended extended logging function from the `RunPSLoggingSample.ps1` script.
   
