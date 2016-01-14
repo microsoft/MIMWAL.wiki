@@ -26,7 +26,7 @@
 * [XPath Search Filter][XPathSearchFilter]
 * [Custom Activity Development][CustomActivityDevelopment]
 * [Troubleshooting][Troubleshooting]
-	* [Common Configuration Errors][CommonConfigurationErrors]
+	* [Common Config Errors][CommonConfigurationErrors]
 * [Real World Scenarios][Scenarios]
 * [World Wide Web Examples][ExternalWALExamples]
 * [FAQ][FAQ]
