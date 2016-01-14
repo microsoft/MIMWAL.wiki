@@ -1,3 +1,5 @@
+## This Wiki is under development and at place holder stage. The topic is fairly detailed in the Wiki for each MIMWAL activity.
+
 ## Overview
 
 The Iteration feature allows the activity to iterate over a collection of values, and take action on or utilizing those values in statements by lookup.
