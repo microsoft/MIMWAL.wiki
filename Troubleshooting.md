@@ -62,7 +62,7 @@ ETW tracing capabilities of MIMWAL piggy-backs on the ETW tracing subsystem of F
 To capture ETW trace:
 
 * Make sure that the "switchValue" for the ETW diagnostic source is set to "Verbose" as depicted in the previous screenshot. If you needed to modify the existing value to make it "Verbose", restart FIMService.
-* Copy `CaptureTrace.cmd` from the MIMWAL `SolutionOutput` on the server in a folder where you want the logs to saved e.g. `C:\Temp` and run it with administrative privileges. Leave the console window up and running.
+* Copy `CaptureTrace.cmd` from the MIMWAL `SolutionOutput` on the server in a folder where you want the logs to get saved e.g. `C:\Temp` and run it with administrative privileges. Leave the console window up and running.
 * Switch to the MIM Portal, repeat the task and submit the request that you want to troubleshoot.
 * Search the submitted request in Request History section of the MIM Portal and make sure that the request processing is complete.
 * Switch back to the console window and press any key to stop the trace.
@@ -72,7 +72,9 @@ The formatted results of the traced are saved in the same folder and event log f
 
 ### Using MIMWAL Tracing
 
-Both the previous methods of tracing that is logging into the event log or capturing ETW trace, give you a event log that you can open and analyse. The Verbose mode of logging is really verbose and will produce tons of event entries. That is where the **Find** button comes handy. To find what value was returned by a particular lookup or function expression or search filter in a WAL activity, just search for that expression or string to narrow down the list of events.
+Both the previous methods of tracing that is logging into the event log or capturing ETW trace, give you an event log that you can open and analyse. The Verbose mode of logging is really really chatty and will produce tons of event entries. But no worries, there's a **Find** button for that!. To find what value was returned by a particular lookup or function expression or search filter in a WAL activity, just search for that expression or string to narrow down the list of events.
+
+This is best explained with an exercise.
 
 The below screenshot shows an example where I'm debugging a Run PowerShell Script AuthZ activity that has the Activity Execution Condition defined as `Contains(LowerCase([//Target/FirstName]), "fireme")`.  I want to know if the condition evaluated to `true` or `false` and why. I open the event log and click **Find** button to search for "Contains" word. As you can see from the screenshot below, in this instance the function returned `true`.
 
@@ -97,7 +99,8 @@ I'm now curious to check the debug messages from my script. I search for "Active
 ![Troubleshooting - EventTracingExample05](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EventTracingExample05.png)
 
 > Notice that `Set-ADUser` is getting invoked for "tuser1" as expected. Also notice that contrary to all other event, the debug messages from the script did not log request details such as RequestId, TargetId, WorkflowInstanceId, etc that other events logged. This is because the script used simple `Write-Debug $command` statement and not the recommended extended logging function from the `RunPSLoggingSample.ps1` script.
-  
+
+This concludes our exercise. As you can see, within a few minutes, you can get complete picture of the runtime behaviour of your workflows.
 
 [FIMTroubleShootingGuide]: https://technet.microsoft.com/en-us/library/ff608271.aspx
 [RunPowerShellScriptActivity]: https://github.com/Microsoft/MIMWAL/wiki/Run-PowerShell-Script-Activity
