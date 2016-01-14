@@ -1,4 +1,4 @@
-## This Wiki is under development and at place holder stage. The topic is fairly detailed in the Wiki for each MIMWAL activity.
+## This Wiki is under development and at place holder stage. The topic is fairly detailed in the Wiki for each applicable MIMWAL activity.
 
 ## Overview
 
