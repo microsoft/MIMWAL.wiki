@@ -55,7 +55,7 @@ The following Send Email Notification activity sends a notification to the submi
     </tr>
     <tr>
         <td><b>Email Template</b></td>
-        <td>/EmailTemplate[DisplayName='Failed Request Notification Email Template']</td>
+        <td>/EmailTemplate[DisplayName='!Failed Request Notification Email Template']</td>
     </tr>
     <tr>
         <td><b>'To' recipients</b></td>
