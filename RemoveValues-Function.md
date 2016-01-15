@@ -5,7 +5,7 @@
 
 ### Description
 
-Inserts the specified values in the target list. Typically used inconjuction with the Update Resources / Create Resource activity to specify that a value or list of values should be removed from a multivalued target attribute.
+Inserts the specified values in the an internal `RemovedValuesCollection` collection. Typically used inconjuction with the Update Resources activity to specify that a value or list of values should be removed from a multivalued target attribute.
 
 
 ### Remarks
