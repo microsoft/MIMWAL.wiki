@@ -76,7 +76,7 @@ Both the previous methods of tracing that is logging into the event log or captu
 
 This is best explained with an exercise.
 
-The below screenshot shows an example where I'm debugging a Run PowerShell Script AuthZ activity that has the Activity Execution Condition defined as `Contains(LowerCase([//Target/FirstName]), "fireme")`.  I want to know if the condition evaluated to `true` or `false` and why. I open the event log and click **Find** button to search for "Contains" word. As you can see from the screenshot below, in this instance the function returned `true`.
+The below screenshot shows an example where I'm debugging a Run PowerShell Script AuthZ activity that has the Activity Execution Condition defined as `Contains(LowerCase([//Target/FirstName]), "fireme")`.  I want to know if the execution condition evaluated to `true` or `false` and why. I open the event log and click **Find** button to search for "Contains" word. As you can see from the screenshot below, in this instance the execution condition returned `true`.
 
 ![Troubleshooting - EventTracingExample01](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EventTracingExample01.png)
 
