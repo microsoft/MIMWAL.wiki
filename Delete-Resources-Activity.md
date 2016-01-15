@@ -59,7 +59,7 @@ Required when "Search by Account Name" option is selected for Request Actor. Spe
 
 ##### Apply Authorization Policy
 
-Optional. When this setting is selected, the child update requests will be subjected to any authorization MPRs configured.
+Optional. When this setting is selected, the child delete requests will be subjected to any authorization MPRs configured.
 
 ### Implementation Guidance
 
@@ -116,4 +116,4 @@ The following Delete Resources activity deletes all the groups owned by the user
     </tr>
 </table>
  
-> This will be AuthZ workflow activity when the deletion request is end-user driven or the first action workflow activity in the user deletion workflow if deletion is due to set transition. In either cases, the child groups are deleted first and then the parent owner.
+> This will be AuthZ workflow activity when the deletion request is end-user driven or the first action workflow activity in the user deletion workflow if deletion is due to set transition. In either cases, the owned groups are deleted first and then the parent owner.
