@@ -80,7 +80,7 @@ The following Delete Resources activity deletes the expired group (current reque
     </tr>
 </table> 
 
-The following Delete Resources activity deletes all the accounts owned by the user (when the user is deleted):
+The following Delete Resources activity deletes all the accounts owned by the user (when the user is deleted).
 
 <table>
     <tr>
@@ -93,9 +93,11 @@ The following Delete Resources activity deletes all the accounts owned by the us
     </tr>
     <tr>
         <td><b>Target Lookup</b></td>
-        <td>[//Target/OwnedAccounts]</td>
+        <td>[//Target/xOwnedAccounts]</td>
     </tr>
-</table> 
+</table>
+
+> This will be AuthZ workflow activity when the deletion request is end-user driven or the first action workflow activity in the user deletion workflow if deletion is due to set transition. In either cases, the child accounts are deleted first and then the parent account.
 
 The following Delete Resources activity deletes all the groups owned by the user (when the user is deleted):
 
@@ -110,7 +112,8 @@ The following Delete Resources activity deletes all the groups owned by the user
     </tr>
     <tr>
         <td><b>Target Search Filter</b></td>
-        <td>/Group[BackLink = '[//Target/ObjectID]']</td>
+        <td>/Group[Owner = '[//Target/ObjectID]']</td>
     </tr>
-</table> 
+</table>
  
+> This will be AuthZ workflow activity when the deletion request is end-user driven or the first action workflow activity in the user deletion workflow if deletion is due to set transition. In either cases, the child groups are deleted first and then the parent owner.
