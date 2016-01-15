@@ -90,7 +90,9 @@ Now to check why the condition is returning `true`, I can check what the result 
 
 ![Troubleshooting - EventTracingExample03](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EventTracingExample03.png)
 
-I want to check what all parameters are passed to my script. The script used in the activity is the exact same `InvokeImmediateTermination` script from the Wiki for [Run PowerShell Script][RunPowerShellScriptActivity] activity that uses `powershell.exe` to launch a separate process to run PowerShell 3.0 command-lets. I search for parameter "-AccountName" and I see following:
+> **...Or** I may equally wonder why it is returning "fireme" when I submitted the request to update the FirstName to be "**don't** fireme". This will need a couple of seconds of thinking, but not more than that. I should quickly realise that this is an AuthZ workflow and hence `[//Target]` lookup will always return existing / old values. This is my problem and I should be using the `[//Delta]` or `[//Effective]` lookup instead. So I go back and fix my Activity Execution Condition appropriately. For now, let's continue.
+
+I want to check what all parameters that are passed to my script. The script used in the activity is the exact same `InvokeImmediateTermination` script from the Wiki for [Run PowerShell Script][RunPowerShellScriptActivity] activity that uses `powershell.exe` to launch a separate process to run PowerShell 3.0 Cmdlets. I search for parameter "-AccountName" and I see following:
 
 ![Troubleshooting - EventTracingExample04](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EventTracingExample04.png)
 
@@ -98,9 +100,9 @@ I'm now curious to check the debug messages from my script. I search for "Active
 
 ![Troubleshooting - EventTracingExample05](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EventTracingExample05.png)
 
-> Notice that `Set-ADUser` is getting invoked for "tuser1" as expected. Also notice that contrary to all other event, the debug messages from the script did not log request details such as RequestId, TargetId, WorkflowInstanceId, etc that other events logged. This is because the script used simple `Write-Debug $command` statement and not the recommended extended logging function from the `RunPSLoggingSample.ps1` script.
+> Notice that `Set-ADUser` is getting invoked for "tuser1" as expected. Also notice that contrary to all other event, the debug messages from the script did not log request details such as RequestId, TargetId, WorkflowInstanceId, etc that other events logged. This is because the script used a simple `Write-Debug $command` statement and not the recommended extended logging function from the `RunPSLoggingSample.ps1` script.
 
-This concludes our exercise. As you can see, within a few minutes, you can get complete picture of the runtime behaviour of your workflows.
+This concludes our exercise. As you can see, within a couple of minutes, you can get complete picture of the runtime behaviour of your workflows and successfully debug your workflows irrespective of the complexity of logic you put in them.
 
 [FIMTroubleShootingGuide]: https://technet.microsoft.com/en-us/library/ff608271.aspx
 [RunPowerShellScriptActivity]: https://github.com/Microsoft/MIMWAL/wiki/Run-PowerShell-Script-Activity
