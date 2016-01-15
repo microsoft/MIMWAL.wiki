@@ -112,7 +112,7 @@ The following Delete Resources activity deletes all the groups owned by the user
     </tr>
     <tr>
         <td><b>Target Search Filter</b></td>
-        <td>/Group[Owner = '[//Target/ObjectID]']</td>
+        <td>/Group[DisplayedOwner = '[//Target/ObjectID]']</td>
     </tr>
 </table>
  
