@@ -87,7 +87,7 @@ Due to extensive enhancements, new capabilities and serious backward compatibili
 ##### Can I run FIMWAL "2" and MIMWAL activities side by side deployed on the same instance?
 No, deploying MIMWAL is an in-place upgrade of FIMWAL "2" and your existing binaries and workflow definitions will be updated to use the MIMWAL versions. See the [Build and Deployment](https://github.com/Microsoft/MIMWAL/wiki/build-and-deployment) Wiki for deployment guidance.
 
-##### Can I run FIMWAL "1" and MIMWAL activities side by side deployed in the same instance?
+##### Can I run FIMWAL "1" and MIMWAL activities side by side deployed on the same instance?
 Yes, absolutely! But you should plan to replace existing workflows with MIMWAL versions to  take advantage of new capabilities and other benefits of MIMWAL.
 
 ***
