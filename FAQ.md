@@ -14,10 +14,11 @@
 
 * [What version of MIM can I use MIMWAL with?](#what-version-of-mim-can-I-use-mimwal-with)
 * [What version of FIM can I use MIMWAL with?](#what-version-of-fim-can-I-use-mimwal-with)
-* [How do I migrate from FIMWAL1?](#how-do-I-migrate-from-fimwal1)
+* [Where is the MSI Installer for MIMWAL?](#where-is-the-msi-installer-for-mimwal)
 * [How do I migrate from FIMWAL2?](#how-do-I-migrate-from-fimwal2)
-* [Can I run FIMWAL1 and MIMWAL activities side by side on the same instance?](#can-i-run-fimwal1-and-mimwal-activities-side-by-side-on-the-same-instance)
+* [How do I migrate from FIMWAL1?](#how-do-I-migrate-from-fimwal1)
 * [Can I run FIMWAL2 and MIMWAL activities side by side on the same instance?](#Can-I-run-fimwal2-and-mimwal-activities-side-by-side-on-the-same-instance)
+* [Can I run FIMWAL1 and MIMWAL activities side by side on the same instance?](#can-i-run-fimwal1-and-mimwal-activities-side-by-side-on-the-same-instance)
 
 #### Development
 
@@ -74,21 +75,20 @@ MIMWAL can be used with Microsoft Identity Manager (MIM) 2016 - 4.3.1935 and abo
 ##### What version of FIM can I use MIMWAL with?
 MIMWAL can be used with Forefront Identity Manager (FIM) 2010 R2 - 4.1.3496 and above.
 
-##### Where is the MSI Installer / binaries for MIMWAL?
+##### Where is the MSI Installer for MIMWAL?
 The project is deployed as Source Code on GitHub. You will need to download the source code and follow the [Build and Deployment](https://github.com/Microsoft/MIMWAL/wiki/build-and-deployment) Wiki to compile the solution and sign the binaries with your own strong name (.SNK) signing Key.
 
-##### How do you migrate from FIMWAL "2"?
+##### How do I migrate from FIMWAL2?
 MIMWAL supports in-place upgrade from FIMWAL "2". It retains the same assembly names and build and deployment procedures. The main visual changes post deployment are AIC's are prefixed with "WAL: " instead of "FIMWAL: " and the Event Log is called now renames as "WAL". (Note: The deployment of MIMWAL will delete the "FIMWAL" event log and create a new "WAL" event log.) See Deployment Wiki for more details.
 
-##### How do I migrate from FIMWAL "1"?
+##### How do I migrate from FIMWAL1?
 Due to extensive enhancements, new capabilities and serious backward compatibility considerations, it was decided a side-by-side deployment with FIMWAL "2" was preferable approach to in-place upgrade of FIMWAL "1" to FIMWAL "2". If you are still on FIMWAL "1", manual migration of a FIMWAL "1" implementation is strongly advised to take advantage of new functional as well as diagnostic capabilities of MIMWAL to optimise your Workflows / MPRs and improve operational insight.
 
-##### Can I run FIMWAL "1" and MIMWAL activities side-by-side deployed in the same implementation?
-Yes, absolutely! But you should plan to replace existing workflows with MIMWAL versions to  take advantage of new capabilities and other benefits of MIMWAL.
- 
-##### Can I run FIMWAL "2" and MIMWAL activities side-by-side deployed on the same instance?
+##### Can I run FIMWAL2 and MIMWAL activities side by side deployed on the same instance?
 No, deploying MIMWAL is an in-place upgrade of FIMWAL "2" and your existing binaries and workflow definitions will be updated to use the MIMWAL versions. See the [Build and Deployment](https://github.com/Microsoft/MIMWAL/wiki/build-and-deployment) Wiki for deployment guidance.
 
+##### Can I run FIMWAL1 and MIMWAL activities side by side deployed in the same instance?
+Yes, absolutely! But you should plan to replace existing workflows with MIMWAL versions to  take advantage of new capabilities and other benefits of MIMWAL.
 
 ***
 
