@@ -17,8 +17,8 @@
 * [Where is the MSI Installer for MIMWAL?](#where-is-the-msi-installer-for-mimwal)
 * [How do I migrate from FIMWAL "2"?](#how-do-i-migrate-from-fimwal-2)
 * [How do I migrate from FIMWAL "1"?](#how-do-i-migrate-from-fimwal-1)
-* [Can I run FIMWAL "2" and MIMWAL activities side by side on the same instance?](#can-i-run-fimwal-2-and-mimwal-activities-side-by-side-on-the-same-instance)
-* [Can I run FIMWAL "1" and MIMWAL activities side by side on the same instance?](#can-i-run-fimwal-1-and-mimwal-activities-side-by-side-on-the-same-instance)
+* [Can I run FIMWAL "2" and MIMWAL activities side by side on the same instance?](#can-i-run-fimwal-2-and-mimwal-activities-side-by-side-deployed-on-the-same-instance)
+* [Can I run FIMWAL "1" and MIMWAL activities side by side on the same instance?](#can-i-run-fimwal-1-and-mimwal-activities-side-by-side-deployed-on-the-same-instance)
 
 #### Development
 
