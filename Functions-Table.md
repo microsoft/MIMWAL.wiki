@@ -74,7 +74,7 @@ Function `Syntax`|Description|
 [UpperCase][UpperCaseFunction]`string UpperCase(input:string)`|Converts all characters in a string to the upper case based on current culture.|
 [ValueByIndex][ValueByIndexFunction]`object ValueByIndex(values:[list or object], index:int)`|Returns the value which exists at the specified index.|
 [ValueType][ValueTypeFunction]`string ValueType(value:object)`|Returns the type of the supplied input object|
-[Word][WordFunction]`string Word(input:string, index:int, delimiter:char)`|Returns a word contained within a string, based on parameters describing the delimiter character to use and the word number to return.|
+[Word][WordFunction]`string Word(input:string, index:int, delimiter:char)`|Returns a word contained within a string, based on parameters describing the delimiter character to use and the word index to return.|
 [WrapXPathFilter][WrapXPathFilterFunction]`string WrapXPathFilter(filter:string)`|Wraps the supplied XPath filter in the necessary XML to prepare for use in a criteria-based group or set definition.|
 
 
