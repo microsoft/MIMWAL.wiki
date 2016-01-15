@@ -12,12 +12,12 @@
 
 #### Deployment
 
-* [What version of MIM can I use MIMWAL with?](#what-version-of-mim-can-I-use-mimwal-with)
-* [What version of FIM can I use MIMWAL with?](#what-version-of-fim-can-I-use-mimwal-with)
+* [What version of MIM can I use MIMWAL with?](#what-version-of-mim-can-i-use-mimwal-with)
+* [What version of FIM can I use MIMWAL with?](#what-version-of-fim-can-i-use-mimwal-with)
 * [Where is the MSI Installer for MIMWAL?](#where-is-the-msi-installer-for-mimwal)
-* [How do I migrate from FIMWAL2?](#how-do-I-migrate-from-fimwal2)
-* [How do I migrate from FIMWAL1?](#how-do-I-migrate-from-fimwal1)
-* [Can I run FIMWAL2 and MIMWAL activities side by side on the same instance?](#Can-I-run-fimwal2-and-mimwal-activities-side-by-side-on-the-same-instance)
+* [How do I migrate from FIMWAL2?](#how-do-i-migrate-from-fimwal2)
+* [How do I migrate from FIMWAL1?](#how-do-i-migrate-from-fimwal1)
+* [Can I run FIMWAL2 and MIMWAL activities side by side on the same instance?](#can-i-run-fimwal2-and-mimwal-activities-side-by-side-on-the-same-instance)
 * [Can I run FIMWAL1 and MIMWAL activities side by side on the same instance?](#can-i-run-fimwal1-and-mimwal-activities-side-by-side-on-the-same-instance)
 
 #### Development
@@ -47,7 +47,7 @@ The MIMWAL allows you to build complex FIM / MIM workflows quickly and consisten
 ##### How stable is MIMWAL?
 The MIMWAL is essentially open sourcing of FIMWAL project that has been used in the hundreds of MCS engagements worldwide since 2011. The initial release of FIMWAL got extensive update as FIMWAL "2" in Jun 2014 and the baseline check-in for MIMWAL is essentially the FIMWAL "2" version 2.15.1026.0.
  
-##### How is the MIMWAL licensed?
+##### How is MIMWAL licensed?
 The MIMWAL is published under the MIT License. See the MIMWAL project's [License.txt](https://github.com/Microsoft/MIMWAL/blob/master/LICENSE.txt) for more information.
  
 ##### How is MIMWAL supported?
