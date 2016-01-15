@@ -5,7 +5,7 @@
 
 ### Description
 
-Inserts the specified values in the target list. Typically used inconjuction with the Update Resources / Create Resource activity to specify that a value or list of values should be inserted into a multivalued target attribute.
+Inserts the specified values in an internal `InsertValuesCollection` list. Typically used inconjuction with the Update Resources / Create Resource activity to specify that a value or list of values should be inserted into a multivalued target attribute.
 
 
 ### Remarks
