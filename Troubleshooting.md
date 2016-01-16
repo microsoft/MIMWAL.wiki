@@ -31,7 +31,7 @@ And finally, the last screenshot shows which policies were applied and from that
 
 ### Review Event Log
 
-The errors that you see in the Request Status Details also get logged in the event log. While most errors will get logged in the "WAL" event log, those that are thrown by native MIM activities may get logged only in the "Forefront Identity Manager" event log. Both these event logs are located under "Application and Services Log" as shown in the screenshot below.
+The errors that you see in the Request Status Details also get logged in the event log. While most errors will get logged in the "WAL" event log, those that are thrown by native MIM activities or due to unhandled exceptions in the MIMWAL code may get logged only in the "Forefront Identity Manager" event log. Both these event logs are located under "Application and Services Log" as shown in the screenshot below.
 
 ![Troubleshooting - ApplicationEventLog](https://github.com/Microsoft/MIMWAL/wiki/images/TroubleShooting-EventLog01.png)
 
@@ -39,7 +39,7 @@ The errors that you see in the Request Status Details also get logged in the eve
 
 This troubleshooting step will be needed when the request is not failing but it is also not doing what it is supposed to do and the request history in the MIM Portal did not provide any meaningful clues.
 
-Since MIMWAL supports ETW, you have two choices. Enable diagnostic tracing at verbose level to log events in the event log or to capture an ETW trace. The former choice - logging to event log - is typically employed during development while the later choice - ETW Tracing - typically in the UAT / production environments.
+Since MIMWAL supports ETW, you have two choices. Enable diagnostic tracing at verbose level to log events in the event log or to capture an ETW trace. The former choice - logging to event log - is typically employed during development while the later choice - ETW Tracing - typically in the UAT / production environments. You may also want to capture ETW Trace for sending it to someone on the development team to troubleshoot errors due to any unhandled exceptions.
 
 #### Logging into the Event Log
 
@@ -68,7 +68,9 @@ To capture ETW trace:
 * Switch back to the console window and press any key to stop the trace.
 * Press any key again to exit the window.
 
-The formatted results of the traced are saved in the same folder and event log file name  named **FIMTrace** is the file that will be of most interest for troubleshooting. 
+The formatted results of the traced are saved in the same folder and event log file name  named **FIMTrace** is the file that will be of most interest for troubleshooting.
+
+> **Note**: The event log file produced by ETW Tracing does not display any messages on the **General** tab of the event. To see the messages, you need to click on the **Details** tab and switch to **XML View**.
 
 ### Using MIMWAL Tracing
 
