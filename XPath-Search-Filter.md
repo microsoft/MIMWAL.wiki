@@ -13,3 +13,5 @@ The search filter starts with a "/" followed by a string of characters that **is
 The search filter starts with a "/" followed by a string of characters that **is** a valid WAL function expression. The function expression is resolved and replaced with its actual value at the run time to form the actual search filter. e.g. for a search filter defined as `/"Group[DisplayName = '" + [//Target/OfficeLocation] + " Administrators']"`, if the value of the target's office location is London, the query issued to FIM Service will be `/Group[DisplayName = 'London Administrators']`.
 
 While the previous example uses the string concatenation function of WAL, you can use any other functions when defining your search filter. e.g. `/"Group[DisplayName = '" + IIF(IsPresent([//Target/OfficeLocation]), [//Target/OfficeLocation], "UK")  + " Administrators']"`.
+
+If the expression resolves to "/", it gets treated as a **null** search filter returning zero resources. e.g. `/IIF(IsPresent([//WorkflowData/LocationCode]),"xLocation[xLocationCode = '"+ [//WorkflowData/LocationCode] +"']", Null())`.
