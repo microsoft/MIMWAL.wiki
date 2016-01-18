@@ -19,7 +19,7 @@ The following prerequisites are required ***only*** on the build / developer mac
 	* gacutil.exe
 	* sn.exe
 
-**Note:** These are not included in the MIMWAL project source code or release downloads, and should be gathered before building the solution in Visual Studio.
+**Note:** These are **not included** in the MIMWAL project source code or release downloads, and should be gathered before building the solution in Visual Studio.
 
 #### *MIM / FIM Server*
 
@@ -79,7 +79,7 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 	* In the GAC of the server with MIM / FIM Portal role  MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.dll and MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.UI.dll are registered. 
 	* The WAL Assembly Bindings redirects in the app.config and / or web.config are created / updated with the latest version of the WAL assemblies.
 	* A diagnostics source for WAL is present in the app.config and / or web.config.
-	* An ActivityInformationConfiguration (AIC) object for each WAL activities is created / updated. All WAL AIC's are labelled with the "WAL: " prefix.
+	* An ActivityInformationConfiguration (AIC) object for each WAL activity is created / updated. All WAL AIC's are labelled with the "WAL: " prefix.
 	* An event log and a event source for WAL is registered. There will be a test event logged in the "WAL" event log.
 
 > **Note**:
