@@ -1,7 +1,7 @@
 ### Overview
-The **Update Resources** activity is the "bread and butter" activity of WAL. It is used to update MIM / FIM resources as well as populate `WorkflowData` dictionary. This activity completely eliminates the need for the out-of-box Function Evaluator activity. The activity can update a collection of resources in a single expression.
+The **Update Resources** activity is the "bread and butter" activity of WAL. It is used to **update** MIM / FIM resources as well as **read** MIM / FIM resources to populate `WorkflowData` dictionary. This activity completely eliminates the need for the out-of-box Function Evaluator activity. The activity can update a collection of resources in a single expression.
 
-The activity intelligently aggregates multiple updates into a single request per resource. It also issued update request for a resource / attribute only when resource / attribute is actually modified. If the target of any update is a collection of resources, all will get updated.
+The activity intelligently aggregates multiple updates into a single request per resource. It also issues update request(s) for a resource / attribute only when the resource / attribute is actually modified. If the target of any update is a collection of resources, all will get updated.
 
 ### Activity UI
 ![Update Resources - Activity UI](https://github.com/Microsoft/MIMWAL/wiki/images/ActivityUpdateResources01.png)
@@ -54,7 +54,7 @@ Required when "Resolve From Expression" option is selected for Request Actor. Sp
 
 ###### Actor Account Name 
 
-Required when "Search by Account Name" option is selected for Request Actor. Specify a account name of the desired actor. The domain name can optionally be specified using the Domain\AccountName syntax.
+Required when "Search by Account Name" option is selected for Request Actor. Specify an account name of the desired actor. The domain name can optionally be specified using the Domain\AccountName syntax.
 
 ##### Apply Authorization Policy
 
@@ -66,7 +66,7 @@ Required. Specify the updates to be performed by the activity. Lookups are used 
 
 ### Implementation Guidance
 
-The Update Resources activity intelligently groups requests into the fewest possible number of new update requests. For instance, instructing Update Resources activity to update four attributes on the same target object will create a single update request in contrast to four separate Function Evaluator activities each setting one value generating four separate requests.  This intelligent request optimization saves processing and execution time by grouping multiple updates against the same object within a single request.  If there are multiple attributes on multiple objects being updated as part of a single Update Resources activity, the WAL will create a single request per resource as expected. Due to this optimization, the updates to a target attribute is not immediately available in subsequent update definitions. For example, consider the following update definitions:
+The Update Resources activity intelligently groups requests into the fewest possible number of new update requests. For instance, instructing Update Resources activity to update four attributes on the same target object will create a single update request in contrast to the four separate requests the four Function Evaluator activities would generate.  This intelligent request optimization saves processing and execution time by grouping multiple updates against the same object within a single request.  If there are multiple attributes on multiple objects being updated as part of a single Update Resources activity, the WAL will create a single request per resource as expected. Due to this optimization, the updates to a target attribute are not immediately available in subsequent update definitions. For example, consider the following update definitions:
 
 <table> 
     <tr>
@@ -89,7 +89,7 @@ The Update Resources activity intelligently groups requests into the fewest poss
     </tr>
 </table>
 
-Also consider that before the activity executes the AccountName and MailNickname were both "johnsmith". In this case, since all the updates happen are effected at the end as a single update request per resource, the MailNickname attribute of the target will not be updated with the new AccountName of "jsmith", but with the old value of AccountName attribute. Now here another optimization feature of Update Resource activities comes into play. Since the old value of MailNickname is the same as new value proposed, this update definition will not be part of the issued request.
+Also consider that before the activity executes the AccountName and MailNickname were both "johnsmith". In this case, since all the updates happen are effected at the end as a single update request per resource, the MailNickname attribute of the target will not be updated with the new AccountName of "jsmith", but with the old value of the AccountName attribute. Now here another optimization feature of the Update Resources activity comes into play. Since the old value of MailNickname is the same as new value proposed, this update definition will not be part of the issued request.
 
 An elegant solution to solve this issue is using [Variables][Variables], as depicted in the revised update definitions below:
 
