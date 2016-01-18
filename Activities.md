@@ -7,7 +7,7 @@ Activities
 * [Request Approval][RequestApprovalActivity] - Request Approval during authorization phase
 * [Run PowerShell Script][RunPowerShellScriptActivity] - Run PowerShell script code
 * [Send Email Notification][SendEmailNotificationActivity] - Send Email Notifications
-* [Update Resources][UpdateResourcesActivity] - Update existing MIM Resources or set WorkflowData values
+* [Update Resources][UpdateResourcesActivity] - Update existing MIM resources or read existing MIM resources to populate `WorkflowData` dictionary
 * [Verify Request][VerifyRequestActivity] - Verify request during authorization phase
 
 
