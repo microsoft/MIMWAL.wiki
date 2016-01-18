@@ -22,7 +22,7 @@ Required. The attribute name or workflow data dictionary key to which the genera
 
 Required. The [XPath Search Filter][XPathSearchFilter] which identifies conflicts for the generated value. The `[//Value]` lookup is used in the filter to represent the value being evaluated for uniqueness and is a simple token replacement in the specified filter before filter resolution occurs. e.g. `/Person[AccountName = '[//Value]']`.
 
-In addition to the equality check, the use of starts-with() in the XPath filter is also supported. This will cause the `[//UniquenessKey]` (explained later in the section) to jump to the next available value than a simple incremental to the seed value. e.g. `/Person[starts-with(AccountName,'[//Value]')]`. So in this case, if the base `[//Value]` to be tested is "johndoe" and account names from "johndoe2" to "johndoe49", "johndoe51",.... have already been taken in FIMService database, use of starts-with() will cause `[//UniquenessKey]` to be positioned at 50 and value "johndoe50" to be tested directly for uniqueness.
+In addition to the equality check, the use of starts-with() in the XPath filter is also supported. This will cause the `[//UniquenessKey]` (explained later in the section) to jump to the next available incremented value. e.g. `/Person[starts-with(AccountName,'[//Value]')]`. In this case, if the base `[//Value]` to be tested is "johndoe" and the account names from "johndoe2" to "johndoe49", "johndoe51" to "johndoe75", "johndoe77",.... have already been taken in the FIMService database, the `[//UniquenessKey]` will be positioned at 50 causing "johndoe50" to be tested directly for uniqueness. If "johndoe50" is not unique because user with that name is present in LDAP (see below), "johndoe76" will be tested next for uniqueness and so on.
 
 #### Query LDAP for Conflicts
 
@@ -33,10 +33,10 @@ Optional. The activity can be configured to query one or more LDAP directories t
 Required when "Query LDAP for Conflicts" is selected. Specifies one or more LDAP queries which should be run by the activity to identify conflicts. The `[//Value]` lookup should be used in each LDAP filter to represent the value being evaluated for uniqueness. All queries are executed under the context of the FIMService account.
 
 ###### Directory Entry Path
-The path at which to bind to the LDAP directory. This can be a unquoted string, a lookup or a function expression. e.g. `GC://DC=contoso,DC=com` or `[//WorkflowData/LDAP]` or `"LDAP://" + [//Target/ADOU]`
+The path at which to bind to the LDAP directory. This can be an unquoted string, a lookup or a function expression. e.g. `GC://DC=contoso,DC=com` or `[//WorkflowData/LDAP]` or `"LDAP://" + [//Target/ADOU]`
 
 ###### LDAP Filter
-The search filter string in LDAP format. This can be a unquoted string, a lookup or a function expression. The `[//Value]` lookup is used in the filter to represent the value being evaluated for uniqueness and is a simple token replacement in the specified filter before filter resolution occurs e.g. `(&(objectClass=user)(objectCategory=person)(sAMAccountName=[//Value]))` or `(&(objectClass=user)(objectCategory=person)(sAMAccountName=[//Value])(!(employeeID=[//Target/EmployeeID])))`
+The search filter string in LDAP format. This can be an unquoted string, a lookup or a function expression. The `[//Value]` lookup is used in the filter to represent the value being evaluated for uniqueness and is a simple token replacement in the specified filter before filter resolution occurs e.g. `(&(objectClass=user)(objectCategory=person)(sAMAccountName=[//Value]))` or `(&(objectClass=user)(objectCategory=person)(sAMAccountName=[//Value])(!(employeeID=[//Target/EmployeeID])))`
 
 #### Uniqueness Key Seed
 
