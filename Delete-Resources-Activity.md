@@ -18,7 +18,7 @@ Required. Specifies how the activity will identify the target(s) for deletion. T
 * Resolve Target(s)
 * Search for Target(s)
 
-The default is "Use Workflow Target" which represents that target of the current request (i.e. `[//Target]`).
+The default is "Use Workflow Target" which represents the target of the current request (i.e. `[//Target]`).
 
 ##### Target Lookup
 
@@ -67,7 +67,7 @@ Thoroughly test your activity before deploying into production especially if it'
 
 ### Examples
 
-The following Delete Resources activity deletes the expired group (current request target) (when it transitions into an "Expired Groups" set):
+The following Delete Resources activity deletes the expired group when the group transitions into an "Expired Groups" set:
 
 <table>
     <tr>
