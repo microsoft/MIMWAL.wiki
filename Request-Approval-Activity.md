@@ -2,10 +2,10 @@
 
 The **Request Approval** activity extends the Approval activity shipped with MIM / FIM to enable powerful WAL capabilities such as rich lookup grammar, dynamic / runtime lookup of all activity properties and conditional execution. 
 
-> These capabilities makes it possible to implement the following relatively common use cases very easily:
+> These capabilities make it possible to implement the following relatively common use cases very easily:
 >
 > * Skip approval using 'Activity Execution Condition' and a single policy and single workflow instead of what would otherwise need multiple policies and workflows.
-> * Dynamically query template names and send approval notification using approvers's preferred language.
+> * Dynamically query template names and send approval notification using approver's preferred language.
 > * Dynamically set approval duration / approval threshold, e.g. 3 **working** days, calculating real duration due to holidays and weekends
 > * Dynamically require escalated approvers depending on the Job Title / HR Level of the first level approver.
 
