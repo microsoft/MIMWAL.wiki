@@ -33,7 +33,7 @@ Optional. The condition which must be satisfied for execution of this activity's
 
 ##### Iteration
 
-Optional. This is a lookup or function expression returning a collection of values to iterate over. use of iteration disables publication of created resource Id ("Target for Created Resource ID") and conflicting resource Id ("Target for Conflicting Resource ID"). See [Iteration][Iteration] wiki for more details.
+Optional. This is a lookup or function expression returning a collection of values to iterate over. Use of iteration disables publication of created resource Id ("Target for Created Resource ID") and conflicting resource Id ("Target for Conflicting Resource ID") to the specified target lookups. See [Iteration][Iteration] wiki for more details.
 
 ##### Request Actor
 
@@ -52,7 +52,7 @@ Required when "Resolve From Expression" option is selected for Request Actor. Sp
 
 ###### Actor Account Name 
 
-Required when "Search by Account Name" option is selected for Request Actor. Specify a account name of the desired actor. The domain name can optionally be specified using the Domain\AccountName syntax.
+Required when "Search by Account Name" option is selected for Request Actor. Specify an account name of the desired actor. The domain name can optionally be specified using the Domain\AccountName syntax.
 
 ##### Apply Authorization Policy
 
@@ -60,11 +60,11 @@ Optional. When this setting is selected, the child update requests will be subje
 
 ##### Target for Created Resource ID
 
-Optional. This is a lookup for an attribute or `WorkflowData` dictionary key to publish the `ObjectID` of the new resource created. This makes it a snap to store a reference to the newly created object in order to maintain a forward-link or back-link to the new object.
+Optional. This is a lookup for an attribute or `WorkflowData` dictionary key to publish the `ObjectID` of the newly created resource. This makes it a snap to store a reference to the newly created object in order to maintain a forward-link or back-link to the new object.
 
 ##### Check for Conflict
 
-Optional. If this setting is selected, the activity will search for an conflicting resource before creating the new resource. 
+Optional. If this setting is selected, the activity will search for a conflicting resource before creating the new resource. 
 
 ##### Conflict Resource Search Filter
 
