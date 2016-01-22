@@ -29,7 +29,7 @@ In addition to supporting and extending the capabilities of Lookup Parameters th
 
 The `Approvers` lookup is used to retrieve a list of all approvers for the current request, in order of the date/time at which they approved it.
 
-#### Notes
+#### Remarks
 
 This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar.
 
@@ -46,7 +46,7 @@ This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar
 #### Description
 The `ComparedRequest` lookup is used in the [Verify Request][VerifyRequest] activity when doing request conflict identification.  It is used when specifying a match condition and refers to the request currently being evaluated.  The lookup behaves exactly like the WAL `Request` lookup, with additional support for the `[//ComparedRequest/Delta]` grammar which gives access to the request parameters of the compared request.
 
-#### Notes
+#### Remarks
 
 This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar.
 
@@ -65,7 +65,7 @@ This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar
 
 The WAL offers full support for the delta parameter and leverages it to provide access to request parameter data.  Any attribute populated/modified by a request can be accessed via the delta lookup.  Additionally, modifications to any multivalued attribute can be accessed using the [//Delta/Attribute/Added] and [//Delta/Attribute/Removed] grammar. The deep resolution against the multi-valued references is also supported.
 
-#### Notes
+#### Remarks
 
 The WAL extends the `Delta` lookup by supporting any available attribute on a resource, not just `ExplicitMember/Added` and `ExplicitMember/Removed`. Note that if an attribute is deleted / cleared during a request, it will **not** appear in the `Delta` lookup. Hence using `Delta` lookup it will not be possible to differentiate deleted attribute in a request and existing attribute with no value in the target. If there is a need to know if the attribute is deleted, perform a `ParametersContain([//Request/RequestParameter], "<AttributeName>")` check.
 
@@ -88,11 +88,11 @@ The WAL extends the `Delta` lookup by supporting any available attribute on a re
 
 When running an activity in an authorization workflow, the `Effective` lookup will return the value of a **single-valued** attribute as if the request is committed. If the attribute was changed as part of the request, this will match its `Delta` equivalent.  If not, it will match its `Target` equivalent. When running in an action workflow, `Effective` will always match `Target`.
 
-#### Notes
+#### Remarks
 
 This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar. For clarity of purpose, use a `Delta` or `Target` lookup syntax unless you really mean you need the `Effective` value.
 
-Use of `Effective` is currently **not** supported for **multi-valued** attributes in AuthZ workflows. In this case, use appropriate `Delta` and `Target` lookups instead.
+Use of `Effective` lookup is currently **not** supported for **multi-valued** attributes in AuthZ workflows. In this case, use appropriate `Delta` and `Target` lookups instead.
 
 #### Examples
 
@@ -109,7 +109,7 @@ Use of `Effective` is currently **not** supported for **multi-valued** attribute
 
 For activities with built-in query capabilities, the `Queries` lookup parameter is used to access the results of specified queries. Queries are run once and then accessible within the context of the same activity.
 
-#### Notes
+#### Remarks
 
 This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar.
 
@@ -129,7 +129,7 @@ For a query named `Leavers` with XPath search filter defined as `/Person[Employe
 
 The `Request` lookup is used to access the attributes of the current request.
 
-#### Notes
+#### Remarks
 
 The WAL extends the `Request` lookup by supporting any attribute on the current request, not just the `CreatedDate`. The deep resolution against the multi-valued references is also supported. To access the attributes populated / modified on the Target of the request, use `[//Request/RequestParameter]` in conjunction with `Parameter*` functions.
 
@@ -149,7 +149,7 @@ The WAL extends the `Request` lookup by supporting any attribute on the current 
 
 The `Requestor` lookup is used to access the attributes of the submitter of the request.
 
-#### Notes
+#### Remarks
 
 Resolution behaviour of `Requestor` lookup the is similar to MIM's native behaviour, with added support for deep resolution against multivalued reference values.
 
@@ -167,7 +167,7 @@ Resolution behaviour of `Requestor` lookup the is similar to MIM's native behavi
 
 Resolution behaviour for `RequestParameter` is identical to MIM's native behaviour. Only `AllChangesAuthorizationTable` and `AllChangesActionTable` are valid lookups.
 
-#### Notes
+#### Remarks
 
 The use of `RequestParameter` lookup is **discouraged / deprecated** in WAL activities in favour of `[//Request/RequestParameter]` lookup.
 
@@ -184,7 +184,7 @@ The use of `RequestParameter` lookup is **discouraged / deprecated** in WAL acti
 
 The `Target` lookup is used to access the attributes of the resource that is currently being created, modified or deleted.
 
-#### Notes
+#### Remarks
 
 The WAL extends the `Target` lookup by supporting create requests, not just update or delete requests. The deep resolution against the multi-valued references is also supported.
 
@@ -204,7 +204,7 @@ The WAL extends the `Target` lookup by supporting create requests, not just upda
 
 The `Value` lookup is used in conjunction with the [Iteration][Iteration] feature of the WAL activities to access the current instance value of the collection over which the activity is iterating. It is also used in the [Generate Unique Value][GenerateUniqueValue] activity to access the current generate value candidate for uniqueness testing.  
 
-#### Notes
+#### Remarks
 
 This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar. The [Generate Unique Value][GenerateUniqueValue] activity does not support deep resolution of `[//Value]` lookup.
 
@@ -223,7 +223,7 @@ The `WorkflowData` dictionary is a temporary storage location for information th
 
 The `WorkflowData` lookup is used to read and write to the `WorkflowData` dictionary.
 
-#### Notes
+#### Remarks
 
 The `WorkflowData` lookup resolution behaviour is similar to MIM's native behaviour, with added support for deep resolution against multivalued and single-valued reference values.
 
