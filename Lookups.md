@@ -86,11 +86,13 @@ The WAL extends the `Delta` lookup by supporting any available attribute on a re
 
 #### Description
 
-When running an activity in an authorization workflow, the `Effective` lookup will return the value of an attribute as if the request is committed. If the attribute was changed as part of the request, this will match its `Delta` equivalent.  If not, it will match its `Target` equivalent.  When running in an action workflow, `Effective` will always match `Target`.
+When running an activity in an authorization workflow, the `Effective` lookup will return the value of a **single-valued** attribute as if the request is committed. If the attribute was changed as part of the request, this will match its `Delta` equivalent.  If not, it will match its `Target` equivalent. When running in an action workflow, `Effective` will always match `Target`.
 
 #### Notes
 
-This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar. For clarity of purpose, use a `Delta` or `Target` lookup syntax unless you really mean you need the `Effective` value. 
+This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar. For clarity of purpose, use a `Delta` or `Target` lookup syntax unless you really mean you need the `Effective` value.
+
+Use of `Effective` is currently **not** supported for **multi-valued** attributes in AuthZ workflows. In this case, use appropriate `Delta` and `Target` lookups instead.
 
 #### Examples
 
