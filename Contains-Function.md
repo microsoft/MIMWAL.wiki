@@ -10,7 +10,9 @@ Returns a Boolean value indicating whether the value exists in the list of value
 
 ### Remarks
 
-If any input parameter is null, an exception is thrown. The first input parameter can be a list of objects or a single object.
+If any input parameter is null, the function returns false. The first input parameter can be a list of objects or a single object.
+
+If the first input parameter is a single object, then the function tests for equality (and for strings without case-sensitivity).
 
 
 ### Supported Version
