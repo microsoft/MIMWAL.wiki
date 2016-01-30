@@ -20,6 +20,8 @@ If the second input parameter (pattern string) is null, an exception is thrown.
 
 ### Examples
 
-``
+`RegexMatch([//Target/DisplayName], "^Admin.*")`
+
+`RegexMatch([//Target/DisplayName], ".*Admin$")`
 
 
