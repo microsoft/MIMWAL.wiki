@@ -5,7 +5,7 @@
 The following prerequisites are required ***only*** on the build / developer machine: 
 
 * Visual Studio 2012 or later. Visual Studio 2015 Community is available for free [here](https://go.microsoft.com/fwlink/p/?LinkId=534599).
-* .NET Framework 3.5 (if not installed as part of Visual Studio).
+* [.NET Framework 3.5 SP1](http://go.microsoft.com/fwlink/?LinkId=129538) (if not installed as part of Visual Studio).
 * Copies of the following binaries referenced in the project:
 	* FIM build v[4.1.3496.0](https://support.microsoft.com/en-us/kb/2906832) (recommended)
 		* Microsoft.IdentityManagement.WebUI.Controls.dll
@@ -15,7 +15,7 @@ The following prerequisites are required ***only*** on the build / developer mac
 			* **Note:** It's purely a (strong) recommendation and not a hard and fast requirement that you use get these files from FIM build v4.1.3496.0.		
 	* System.Management.Automation.dll v1.0.0.0.
 		* This file is located at C:\Windows\assembly\GAC_MSIL\System.Management.Automation\1.0.0.0__31bf3856ad364e35)
-* Copies of the following .NET Framework 3.5 SDK utilities:
+* Copies of the following [.NET Framework 3.5 SP1 SDK](https://www.microsoft.com/en-us/download/details.aspx?id=18950) utilities:
 	* gacutil.exe
 	* sn.exe
 
