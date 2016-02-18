@@ -54,7 +54,7 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 	
 ![Deploy - Build - SigningKeyGeneration](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-Build-SigningKeyGeneration01.png)
 
-* Open the WAL.sln solution from the "src" folder and compile it in the "**Release**" mode (and NOT "Debug" mode) using "BUILD | Rebuild Solution" menu. All the files needed to complete the deployment of WAL get copied to the “src\SolutionOutput” folder as part of Post Build Event.
+* Open the WAL.sln solution from the "src" folder and compile it in the "**Release**" mode (and NOT "Debug" mode) using "BUILD | **Rebuild** Solution" menu. All the files needed to complete the deployment of WAL get copied to the “src\SolutionOutput” folder as part of Post Build Event.
 
 ![Deploy - Build - SolutionCompilation](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-Build-SolutionCompilation01.png)
 
