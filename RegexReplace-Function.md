@@ -20,6 +20,6 @@ If the second input parameter (pattern string) or the third input parameter (wit
 
 ### Examples
 
-``
+    RegexReplace([//WorkflowData/FirstName],[^a-zA-Z0-9-]","")
 
 
