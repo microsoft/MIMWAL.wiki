@@ -19,7 +19,8 @@ If the second input parameter (pattern string) or the third input parameter (wit
 
 
 ### Examples
+Remove all non alphanumeric chars except A-z, 0-9 and minus.
+    RegexReplace([//WorkflowData/FirstName],"[^a-zA-Z0-9-]","")
 
-    RegexReplace([//WorkflowData/FirstName],[^a-zA-Z0-9-]","")
 
 
