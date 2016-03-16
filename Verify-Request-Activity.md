@@ -36,7 +36,7 @@ Optional when "Verify the Request as Unique" setting is selected. Specify the XP
 
 ##### Match Condition Identifying a Conflicting Request
 
-Required when "Verify the Request as Unique" setting is selected. Specify the boolean condition that identifies an evaluated request as a conflict. e.g. 'And(Eq([//Delta/AccountName], [//ComparedRequest/Delta/AccountName]), Eq([//Delta/Domain], [//ComparedRequest/Delta/Domain]))'
+Required when "Verify the Request as Unique" setting is selected. Specify the boolean condition that identifies an evaluated request as a conflict. e.g. `And(Eq([//Delta/AccountName], [//ComparedRequest/Delta/AccountName]), Eq([//Delta/Domain], [//ComparedRequest/Delta/Domain]))`
 
 ##### Conflicting Request Denial Message
 
