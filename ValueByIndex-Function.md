@@ -20,6 +20,6 @@ If the second input parameter (index) is null, an exception is thrown. If the fi
 
 ### Examples
 
-`ValueByInde(SplitString([//Target/ADDN],"="),1)`
+`ValueByIndex(SplitString([//Target/ADDN],"="),1)`
 
 
