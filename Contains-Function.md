@@ -14,6 +14,8 @@ If any input parameter is null, the function returns false. The first input para
 
 If the first input parameter is a single object, then the function tests for equality (and for strings without case-sensitivity).
 
+If you are intending to determine if a string value contains a substring value, you should use the [RegexMatch](https://github.com/Microsoft/MIMWAL/wiki/RegexMatch-Function) function instead.
+
 
 ### Supported Version
 
