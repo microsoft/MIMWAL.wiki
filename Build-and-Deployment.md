@@ -12,14 +12,14 @@ The following prerequisites are required ***only*** on the build / developer mac
 		* Microsoft.IdentityManagement.WFExtensionInterfaces.dll
 		* Microsoft.ResourceManagement.dll
 		* Microsoft.ResourceManagement.WorkflowContract.dll
-			* **Note:** It's purely a (**strong**) recommendation and not a hard and fast requirement that you use get these files from FIM build v4.1.3496.0. You will be able to compile the source code on any later FIM build, but doing so is strongly discouraged.		
+			* **Note:** It's purely a (**strong**) recommendation and not a hard and fast requirement that you use get these files from FIM build v4.1.3496.0. You will be able to compile the source code with these files from any later FIM or MIM build, but doing so is strongly discouraged.		
 	* System.Management.Automation.dll v1.0.0.0.
 		* This file is located at C:\Windows\assembly\GAC_MSIL\System.Management.Automation\1.0.0.0__31bf3856ad364e35)
 * Copies of the following [.NET Framework 3.5 SP1 SDK](https://www.microsoft.com/en-us/download/details.aspx?id=18950) utilities:
 	* gacutil.exe
 	* sn.exe
 
-**Note:** These are **not included** in the MIMWAL project source code or release downloads, and should be gathered before building the solution in Visual Studio.
+**Note:** These files are **not included** in the MIMWAL project source code or release downloads and should be gathered before building the solution in Visual Studio.
 
 #### *MIM / FIM Server*
 
@@ -28,8 +28,8 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 * Microsoft Identity Manager (MIM) 2016 at build version 4.3.1935 and above.
 	* ***OR***
 * Forefront Identity Manager (FIM) 2010 R2 at build version 4.1.3496 and above.
-* Solution Output files ("Src\SolutionOutput") from the build machine accessible during the deployment. 
-		
+* Solution Output files ("Src\SolutionOutput" folder after compilation of the source code) from the build machine accessible during the deployment. 
+
 ### Build
 
 * Download the source code for the latest release from [https://github.com/Microsoft/MIMWAL/releases](https://github.com/Microsoft/MIMWAL/releases) and extract it on to C:\ (or any other) drive.
