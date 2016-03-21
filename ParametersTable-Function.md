@@ -10,7 +10,7 @@ Returns a table of attribute name, modification type and modified values in the 
 
 ### Remarks
 
-The function returns an html table markup for request parameter name, parameter operation and parameter value, but without the <table> </table> tags.
+The function returns an html table markup for request parameter name, parameter operation and parameter value, but without the `<table></table>` tags.
 
 
 ### Supported Version
