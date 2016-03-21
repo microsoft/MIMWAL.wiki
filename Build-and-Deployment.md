@@ -19,7 +19,7 @@ The following prerequisites are required ***only*** on the build / developer mac
 	* gacutil.exe
 	* sn.exe
 
-**Note:** These files are **not included** in the MIMWAL project source code or release downloads and should be gathered before building the solution in Visual Studio.
+**Note:** These files are **not included** in the MIMWAL project source code or release downloads and should be gathered before building the solution in Visual Studio. For time saving tips on how to gather these files and any other common compilations issues, please take a look the [MIMWAL Project TechNet forum](https://social.technet.microsoft.com/Forums/en-US/f8ff9efa-85bd-43eb-91b5-22307fe1f3f2/signcmd-aborting-script-execution-?forum=Mimwal) thread.
 
 #### *MIM / FIM Server*
 
@@ -28,14 +28,14 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 * Microsoft Identity Manager (MIM) 2016 at build version 4.3.1935 and above.
 	* ***OR***
 * Forefront Identity Manager (FIM) 2010 R2 at build version 4.1.3496 and above.
-* Solution Output files ("Src\SolutionOutput" folder after compilation of the source code) from the build machine accessible during the deployment. 
+* Solution Output files ("src\SolutionOutput" folder after compilation of the source code) from the build machine accessible during the deployment. 
 
 ### Build
 
 * Download the source code for the latest release from [https://github.com/Microsoft/MIMWAL/releases](https://github.com/Microsoft/MIMWAL/releases) and extract it on to C:\ (or any other) drive.
 	> **Important**. Before extracting the downloaded zip file, UNBLOCK the zip file by right clicking on the file and in the properties dialogue clicking the ‘UNBLOCK’ button.
 	> 
-	> To avoid compilation issues due to long file paths, it's is recommended that you place the WAL source code directory in the drive root or a folder closer to it.
+	> To avoid compilation issues due to long file paths, it is recommended that you place the WAL source code directory in the drive root or a folder closer to it.
 	
 * Ensure that the referenced assemblies and .NET utilities are copied / placed in the source code folder structure:
 	* src\Scripts
