@@ -409,7 +409,9 @@ throw "Demo '$DemoIndex' is not implemented."
     </tr>
     <tr>
         <td><b>Script Return Type</b></td>
-        <td><b>Table of Values</b></td>
+        <td><b>Table of Values</b><br>
+[//WorkflowData/FirstName]<br>
+[//WorkflowData/LastName]</td>
     </tr>
 </table> 
 
