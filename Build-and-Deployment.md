@@ -19,7 +19,7 @@ The following prerequisites are required ***only*** on the build / developer mac
 	* gacutil.exe
 	* sn.exe
 
-**Note:** These files are **not included** in the MIMWAL project source code or release downloads and should be gathered before building the solution in Visual Studio. For time saving tips on how to gather these files and any other common compilations issues, please take a look the [MIMWAL Project TechNet forum](https://social.technet.microsoft.com/Forums/en-US/f8ff9efa-85bd-43eb-91b5-22307fe1f3f2/signcmd-aborting-script-execution-?forum=Mimwal) thread.
+**Note:** These files are **not included** in the MIMWAL project source code or release downloads and should be gathered before building the solution in Visual Studio. For time saving tips on how to gather these files and any other common compilations issues, please take a look the [MIMWAL Project TechNet forum](https://social.technet.microsoft.com/Forums/en-US/35860b8c-0c36-4cd2-832e-9b16e72ecc9e/dll-extraction?forum=Mimwal) thread.
 
 #### *MIM / FIM Server*
 
