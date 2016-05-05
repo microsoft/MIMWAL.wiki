@@ -1,6 +1,7 @@
 # MIM WAL Docs
 * [Home][Home]
 * [Build and Deployment][Deployment]
+* [Related Projects][RelatedProjects]
 * [Activities][Activities]
 	* [Add Delay][AddDelayActivity]
 	* [Create Resource][CreateResourceActivity]
@@ -62,3 +63,4 @@
 [TextFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Text-Functions
 [ExternalWALExamples]: https://github.com/Microsoft/MIMWAL/wiki/WAL-On-Web
 [CommonConfigurationErrors]: https://github.com/Microsoft/MIMWAL/wiki/Common-Configuration-Errors
+[RelatedProjects]: https://github.com/Microsoft/MIMWAL/wiki/Related-Projects
