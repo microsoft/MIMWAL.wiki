@@ -1,6 +1,6 @@
 ### Syntax
 
-`string FormatMultivaluedList(format:string, values:List<string>)`
+`List<string> FormatMultivaluedList(format:string, values:List<string>)`
 
 
 ### Description
