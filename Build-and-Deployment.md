@@ -21,6 +21,8 @@ The following prerequisites are required ***only*** on the build / developer mac
 
 **Note:** These files are **not included** in the MIMWAL project source code or release downloads and should be gathered before building the solution in Visual Studio. For time saving tips on how to gather these files and any other common compilations issues, please take a look the [MIMWAL Project TechNet forum](https://social.technet.microsoft.com/Forums/en-US/35860b8c-0c36-4cd2-832e-9b16e72ecc9e/dll-extraction?forum=Mimwal) thread.
 
+**WARNING:** If you do not follow the above recommendations and gather the listed versions of the DLLs and EXEs, you will need expert knowledge of .NET for a successful deployment of MIMWAL.
+
 #### *MIM / FIM Server*
 
 The following are the prerequisites for the deployment of the compiled WAL assemblies:
