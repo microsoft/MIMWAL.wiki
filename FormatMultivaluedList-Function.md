@@ -20,6 +20,6 @@ If any input parameter is null, an exception is thrown. If more than one value l
 
 ### Examples
 
-`/FormatMultivaluedString("/Person[Email='{0}']", [//WorkflowData/Emails])`
+`/FormatMultivaluedList("/Person[Email='{0}']", [//WorkflowData/Emails])`
 
 
