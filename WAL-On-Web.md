@@ -8,7 +8,7 @@ If you develop a workflow that you think is cool and will be useful to others, p
 
 ##### [Using the MIMWAL to create Policy objects](http://www.wapshere.com/missmiis/using-the-mimwal-to-create-policy-objects)
 
-Carol's example of MIMWAL use to create a combination of a set, a workflow and a policy and connect them to each other
+Carol's example of MIMWAL use to create a combination of a set, a workflow and a policy and connect them to each other.
 
 -----------------------
 
