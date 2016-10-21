@@ -6,9 +6,9 @@ If you develop a workflow that you think is cool and will be useful to others, p
 
 -----------------------
 
-##### [Listing Headline and Link](https://github.com/Microsoft/MIMWAL/wiki)
+##### [Using the MIMWAL to create Policy objects](http://www.wapshere.com/missmiis/using-the-mimwal-to-create-policy-objects)
 
-Here goes a brief description of the example. Limit this to one or two lines.
+An example of MIMWAL use to create a combination of a set, a workflow and a policy and connect then to each other
 
 -----------------------
 
