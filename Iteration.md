@@ -4,7 +4,7 @@ The **Iteration** feature is similar to a ForEach loop construct allowing the ac
 
 ![Iteration](https://github.com/Microsoft/MIMWAL/wiki/images/AF-Iteration01.png)
 
-The instance value can be referenced in the group of value expressions defined for the activity using the [[//Value/...]][ValueLookup] lookups.
+The instance value can be referenced in the group of value expressions defined for the activity using the `[//Value/...]` lookups.
 
 To break out of the iteration loop when continuing the iteration till end is not required or not desirable, set the special variable `$__BREAK_ITERATION__` to `true` (or 1).
 

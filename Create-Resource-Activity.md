@@ -29,7 +29,7 @@ Required when "Query Resources" setting is selected. Specify one or more [XPath 
 
 ##### Activity Execution Condition
 
-Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create specified resource(s)). This can be any WAL function expression resolving to a boolean value. e.g. `Eq(Count([//Queries/GroupOwner]),0)`. See [Apply Authorization Policy][ApplyAuthorizationPolicy] wiki for more information.
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create specified resource(s)). This can be any WAL function expression resolving to a boolean value. e.g. `Eq(Count([//Queries/GroupOwner]),0)`. See [Activity Execution Condition][AEC] wiki for more information.
 
 ##### Iteration
 
@@ -41,7 +41,7 @@ Required. The user under whose context all the child requests (create requests) 
 
 ##### Apply Authorization Policy
 
-Optional. When this setting is selected, the child update requests will be subjected to any authorization MPRs configured. See [Activity Execution Condition][AEC] wiki for more information.
+Optional. When this setting is selected, the child update requests will be subjected to any authorization MPRs configured. See [Apply Authorization Policy][ApplyAuthorizationPolicy] wiki for more information.
 
 ##### Target for Created Resource ID
 

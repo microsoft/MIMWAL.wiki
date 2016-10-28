@@ -27,7 +27,7 @@ When Request Actor is selected as **Search by Account Name**, the **Actor Accoun
 
 ## Implementation Guidance
 
-The **Request Actor** configuration is typically used in conjunction with [Apply Authorization Policy][ApplyAuthorizationPolicy] setting to implement an appropriate authorisation workflow that would otherwise be not possible if the requests are due to system generated events e.g. set transitions or updates due to sync engine.
+The **Request Actor** configuration is typically used in conjunction with [Apply Authorization Policy][ApplyAuthorizationPolicy] setting to implement an appropriate authorisation workflow that would otherwise be not possible to implement if the requests are due to system generated events e.g. set transitions or updates due to sync engine.
 
 ## Examples
 

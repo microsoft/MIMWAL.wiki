@@ -1,6 +1,6 @@
 ## Overview
 
-The Query Resources configuration of a WAL activity allows you to construct a query using FIM XPath Filter dialect and read any attributes of any Resource Objects in FIM / MIM.
+The Query Resources configuration of a WAL activity allows you to construct a query using [XPath Search Filter][XPathSearchFilter] dialect and read any attributes of any Resource Objects in FIM / MIM.
 
 ![Query Resources](https://github.com/Microsoft/MIMWAL/wiki/images/AF-QueryResources01.png)
 
@@ -42,22 +42,22 @@ The following Update Resources activity adds the members to a group on the creat
 <table>
     <tr>
         <td><b>Activity Display Name</b></td>
-        <td colspan="2">Add Users from uploaded csv to the Group's membership</td>
+        <td colspan="3">Add Users from uploaded csv to the Group's membership</td>
     </tr>
     <tr>
-        <td colspan="2"><b>Queries</b></td>
+        <td colspan="3"><b>Queries</b></td>
     </tr>
     <tr>
         <td><b>Key</b></td>
-        <td><b>XPath Filter</b></td>
+        <td colspan="2"><b>XPath Filter</b></td>
     </tr>
     <tr>
         <td>Group</td>
-        <td>/Group[ObjectID = '[//Target/xGroup/ObjectID]']</td>
+        <td colspan="2">/Group[ObjectID = '[//Target/xGroup/ObjectID]']</td>
     </tr>
     <tr>
         <td>MembersToAdd</td>
-        <td>/FormatMultivaluedList("/Person[Email = '{0}']", SplitString([//Target/xEmail]))</td>
+        <td colspan="2">/FormatMultivaluedList("/Person[Email = '{0}']", SplitString([//Target/xEmail]))</td>
     </tr>
     <tr>
         <td><b>Value Expression</b></td>
