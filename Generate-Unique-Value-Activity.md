@@ -12,7 +12,7 @@ Optional. Name of the activity to be displayed on the MIM / FIM workflow designe
 
 #### Activity Execution Condition
 
-Optional. The condition which must be satisfied for execution of this activity's core task (i.e. generate a unique value). This can be any WAL function expression resolving to a boolean value.
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. generate a unique value). This can be any WAL function expression resolving to a boolean value. See [Activity Execution Condition][AEC] wiki for more information.
 
 #### Target for Generated Value
 
@@ -101,4 +101,4 @@ The following Generate Unique Value activity generates an account name that is u
 > To exclude a user itself from query results and be able to use the same workflow for new users as well as updated users replace **Conflict Filter** with `/Person[AccountName = '[//Value]' and not(ObjectID='[//Target/ObjectID]')]`, also replace **LDAP Filter** with `(&(objectClass=user)(objectCategory=person)(sAMAccountName=[//Value])(!(employeeID=[//Target/EmployeeID])))` - assuming employeeID gets populated in AD.
 
 [XPathSearchFilter]: https://github.com/Microsoft/MIMWAL/wiki/XPath-Search-Filter
-
+[AEC]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Execution-Condition

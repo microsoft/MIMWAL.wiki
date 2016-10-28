@@ -18,7 +18,7 @@ Optional. Name of the activity to be displayed on the MIM / FIM workflow designe
 
 #### Activity Execution Condition
 
-Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create an approval request). This can be any WAL function expression resolving to a boolean value. e.g. `Not(Eq([//Requestor],[//Target/Manager]))`
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create an approval request). This can be any WAL function expression resolving to a boolean value. e.g. `Not(Eq([//Requestor],[//Target/Manager]))`. See [Activity Execution Condition][AEC] wiki for more information.
 
 #### Approvers
 
@@ -143,4 +143,4 @@ The following Request Approval activity sends the approval request to the reques
 > Note: The above example requires that templates for all possible preferred languages are mandatorily configured, so this example is more of academic nature. To handle defaults in a much more robust way, a production implementation is likely to use a [Update Resources][UpdateResourcesActivity] activity to populate email templates in `WorkflowData` dictionary that this activity will consume.
 
 [UpdateResourcesActivity]: https://github.com/Microsoft/MIMWAL/wiki/Update-Resources-Activity
-
+[AEC]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Execution-Condition

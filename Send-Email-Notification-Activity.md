@@ -13,7 +13,7 @@ Optional. Name of the activity to be displayed on the MIM / FIM workflow designe
 
 ##### Activity Execution Condition
 
-Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create an email notification). This can be any WAL function expression resolving to a boolean value. e.g. `IsPresent([//Target/Creator/Email])`.
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create an email notification). This can be any WAL function expression resolving to a boolean value. e.g. `IsPresent([//Target/Creator/Email])`. See [Activity Execution Condition][AEC] wiki for more information.
 
 ##### 'CC' recipients
 
@@ -68,3 +68,4 @@ The following Send Email Notification activity sends a notification to the submi
 </table>
 
 [UpdateResources]: https://github.com/Microsoft/MIMWAL/wiki/Update-Resources-Activity
+[AEC]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Execution-Condition

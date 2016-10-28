@@ -14,7 +14,7 @@ Optional. Name of the activity to be displayed on the MIM / FIM workflow designe
 
 ##### Activity Execution Condition
 
-Optional. The condition which must be satisfied for execution of this activity's core task (i.e. run the PowerShell script). This can be any WAL function expression resolving to a boolean value.
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. run the PowerShell script). This can be any WAL function expression resolving to a boolean value. See [Activity Execution Condition][AEC] wiki for more information.
 
 ##### PowerShell Script User
 
@@ -418,5 +418,5 @@ throw "Demo '$DemoIndex' is not implemented."
 [dwLogonType]: https://msdn.microsoft.com/en-us/library/windows/desktop/aa378184(v=vs.85).aspx
 [AddDelayActivity]: https://github.com/Microsoft/MIMWAL/wiki/Add-Delay-Activity
 [Issue]: https://github.com/Microsoft/MIMWAL/issues
-
+[AEC]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Execution-Condition
 

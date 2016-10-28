@@ -12,7 +12,7 @@ Optional. Name of the activity to be displayed on the MIM / FIM workflow designe
 
 ##### Activity Execution Condition
 
-Optional. The condition which must be satisfied for execution of this activity's core task (i.e. validate the current request). This can be any WAL function expression resolving to a boolean value.
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. validate the current request). This can be any WAL function expression resolving to a boolean value. See [Activity Execution Condition][AEC] wiki for more information.
 
 #### Verify the Resource as Unique
 
@@ -76,3 +76,4 @@ The following Verify Request activity ensures that when a user's account status 
 
 
 [CreateResource]: https://github.com/Microsoft/MIMWAL/wiki/Create-Resource-Activity
+[AEC]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Execution-Condition

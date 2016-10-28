@@ -13,7 +13,7 @@ Optional. Name of the activity to be displayed on the MIM / FIM workflow designe
 
 #### Activity Execution Condition
 
-Optional. The condition which must be satisfied for execution of this activity's core task (i.e. pause workflow execution). This can be any WAL function expression resolving to a boolean value.
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. pause workflow execution). This can be any WAL function expression resolving to a boolean value. See [Activity Execution Condition][AEC] wiki for more information.
 
 #### Timeout Duration
 
@@ -47,3 +47,4 @@ The following Add Delay activity pauses the workflow execution until the tempora
 </table> 
 
 [RunPowerShellScriptActivity]: https://github.com/Microsoft/MIMWAL/wiki/Run-PowerShell-Script-Activity
+[AEC]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Execution-Condition
