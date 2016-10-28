@@ -17,7 +17,7 @@ Required. The type of the resource to be created.
 
 ##### Query Resources
 
-Optional. If this setting is selected, the activity can be configured to query resources which can be used in the attribute population as source value expressions as well as in the activity execution condition and iteration.
+Optional. If this setting is selected, the activity can be configured to query resources which can be used in the attribute population as source value expressions as well as in the activity execution condition and iteration. See [Query Resources][QueryResources] wiki for more information.
 
 ###### Queries
 
@@ -29,7 +29,7 @@ Required when "Query Resources" setting is selected. Specify one or more [XPath 
 
 ##### Activity Execution Condition
 
-Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create specified resource(s)). This can be any WAL function expression resolving to a boolean value. e.g. `Eq(Count([//Queries/GroupOwner]),0)`
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. create specified resource(s)). This can be any WAL function expression resolving to a boolean value. e.g. `Eq(Count([//Queries/GroupOwner]),0)`. See [Apply Authorization Policy][ApplyAuthorizationPolicy] wiki for more information.
 
 ##### Iteration
 
@@ -37,26 +37,11 @@ Optional. This is a lookup or function expression returning a collection of valu
 
 ##### Request Actor
 
-Required. The user under whose context all the child requests (updates) are submitted. The possible values are:
-
-* Service Account
-* Requestor
-* Resolve From Expression
-* Search by Account Name
-
-Service Account (FIMService) is the default actor.
-
-###### Actor Expression
-
-Required when "Resolve From Expression" option is selected for Request Actor. Specify a lookup or function expression which will resolve to the desired actor.
-
-###### Actor Account Name 
-
-Required when "Search by Account Name" option is selected for Request Actor. Specify an account name of the desired actor. The domain name can optionally be specified using the Domain\AccountName syntax.
+Required. The user under whose context all the child requests (create requests) are submitted. Service Account (FIMService) is the default actor. See [Request Actor][RequestActor] wiki for more information.
 
 ##### Apply Authorization Policy
 
-Optional. When this setting is selected, the child update requests will be subjected to any authorization MPRs configured.
+Optional. When this setting is selected, the child update requests will be subjected to any authorization MPRs configured. See [Activity Execution Condition][AEC] wiki for more information.
 
 ##### Target for Created Resource ID
 
@@ -191,5 +176,8 @@ The following Create Resource activity creates a dynamic group for all users whe
 
 [VerifyRequestActivity]: https://github.com/Microsoft/MIMWAL/wiki/Verify-Request-Activity
 [XPathSearchFilter]: https://github.com/Microsoft/MIMWAL/wiki/XPath-Search-Filter
-[Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Advanced-Features
- 
+[QueryResources]: https://github.com/Microsoft/MIMWAL/wiki/Query-Resources
+[Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Iteration
+[AEC]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Execution-Condition
+[RequestActor]: https://github.com/Microsoft/MIMWAL/wiki/Request-Actor
+[ApplyAuthorizationPolicy]: https://github.com/Microsoft/MIMWAL/wiki/Apply-Authorization-Policy

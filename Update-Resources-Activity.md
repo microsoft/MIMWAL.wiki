@@ -14,7 +14,7 @@ Optional. Name of the activity to be displayed on the MIM / FIM workflow designe
 
 ##### Query Resources
 
-Optional. If this setting is selected, the activity can be configured to query resources which can be used in the update definitions as source value expressions or targets as well as in the activity execution condition and iteration.
+Optional. If this setting is selected, the activity can be configured to query resources which can be used in the update definitions as source value expressions or targets as well as in the activity execution condition and iteration. See [Query Resources][QueryResources] wiki for more information.
 
 ###### Queries
 
@@ -23,42 +23,23 @@ Required when "Query Resources" setting is selected. Specify one or more XPath q
 | Key 			| XPath Filter					|
 | :-----------	| :----------------------------	|
 | Terminations 	| /Person[EmployeeStatus = 'T']	|
-| OnLeaves 		| /Person[EmployeeStatus = 'L']	|
-
-
-The Queries can be referenced in source value expressions or targets using lookups with the [//Queries/Key/...] grammar. e.g. `[//Queries/Terminations/Manager]` for consumption in a source value expression or `[//Queries/Terminations/Description]` for consumption in a target lookup for mass update. 
-> **Note**: The queries are executed in the order they are defined. Data from the first query could also be used in the filter criteria for the second query providing for the ability to further refine the result set. If the first query returns multiple or no results instead of a single result, you need to ensure that the second query constructed is still a valid FIM XPath Filter grammar. A valid query can be constructed using WAL function expression syntax as explained in the [XPath Search Filter][XPathSearchFilter] Wiki.
 
 ##### Activity Execution Condition
 
-Optional. The condition which must be satisfied for execution of this activity's core task (i.e. make updates to the specified targets). This can be any WAL function expression resolving to a boolean value.
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. make updates to the specified targets). This can be any WAL function expression resolving to a boolean value. See [Activity Execution Condition][AEC] wiki for more information.
+
 
 ##### Iteration
 
-Optional. This is a lookup or function expression returning a collection of values to iterate over. e.g. `[//Delta/MembersToAdd/Added]`. The instance value can be referenced in update definitions using lookup with the `[//Value/..]` grammar. e.g. `[//Value/Manager]`.
+Optional. This is a lookup or function expression returning a collection of values to iterate over. e.g. `[//Delta/MembersToAdd/Added]`. The instance value can be referenced in update definitions using lookup with the `[//Value/..]` grammar. e.g. `[//Value/Manager]`. See [Iteration][Iteration] wiki for more information.
 
 ##### Request Actor
 
-Required. The user under whose context all the child requests (updates) are submitted. The possible values are:
-
-* Service Account
-* Requestor
-* Resolve From Expression
-* Search by Account Name
-
-Service Account (FIMService) is the default actor.
-
-###### Actor Expression
-
-Required when "Resolve From Expression" option is selected for Request Actor. Specify a lookup or function expression which will resolve to the desired actor.
-
-###### Actor Account Name 
-
-Required when "Search by Account Name" option is selected for Request Actor. Specify an account name of the desired actor. The domain name can optionally be specified using the Domain\AccountName syntax.
+Required. The user under whose context all the child requests (updates) are submitted. Service Account (FIMService) is the default actor. See [Request Actor][RequestActor] wiki for more information.
 
 ##### Apply Authorization Policy
 
-Optional. When this setting is selected, the child update requests will be subjected to any authorization MPRs configured.
+Optional. When this setting is selected, the child update requests will be subjected to any authorization MPRs configured. See [Apply Authorization Policy][ApplyAuthorizationPolicy] wiki for more information.
 
 #### Updates
 
@@ -199,3 +180,8 @@ The following Update Resources activity submits an automated request to extend e
 [XPathSearchFilter]: https://github.com/Microsoft/MIMWAL/wiki/XPath-Search-Filter
 [CustomActivityDevelopment]: https://github.com/Microsoft/MIMWAL/wiki/Custom-Activity-Development
 [Variables]: https://github.com/Microsoft/MIMWAL/wiki/Variables
+[QueryResources]: https://github.com/Microsoft/MIMWAL/wiki/Query-Resources
+[Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Iteration
+[AEC]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Execution-Condition
+[RequestActor]: https://github.com/Microsoft/MIMWAL/wiki/Request-Actor
+[ApplyAuthorizationPolicy]: https://github.com/Microsoft/MIMWAL/wiki/Apply-Authorization-Policy

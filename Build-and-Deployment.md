@@ -12,12 +12,13 @@ The following prerequisites are required ***only*** on the build / developer mac
 		* Microsoft.IdentityManagement.WFExtensionInterfaces.dll
 		* Microsoft.ResourceManagement.dll
 		* Microsoft.ResourceManagement.WorkflowContract.dll
-			* **Note:** It's purely a (**strong**) recommendation and not a hard and fast requirement that you use get these files from FIM build v4.1.3496.0. You will be able to compile the source code with these files from any later FIM or MIM build, but doing so is strongly discouraged. If you attempt to build the source code on a version lower that FIM build v4.1.3496.0, you'll get compilation errors such as "'Microsoft.ResourceManagement.Workflow.Activities.CreateResourceActivity' does not contain a definition for 'AuthorizationWaitTimeInSeconds'..."	
+			* **Note:** It's purely a (**strong**) recommendation and not a hard and fast requirement that you get these files from FIM build v4.1.3496.0. You will be able to compile the source code with these files from any later FIM or MIM build, but doing so is strongly discouraged. If you attempt to build the source code on a version lower that FIM build v4.1.3496.0, you'll get compilation errors such as "'Microsoft.ResourceManagement.Workflow.Activities.CreateResourceActivity' does not contain a definition for 'AuthorizationWaitTimeInSeconds'..."	
 	* System.Management.Automation.dll v1.0.0.0.
 		* This file is located at C:\Windows\assembly\GAC_MSIL\System.Management.Automation\1.0.0.0__31bf3856ad364e35)
 * Copies of the following [.NET Framework 3.5 SP1 SDK](https://www.microsoft.com/en-us/download/details.aspx?id=18950) utilities:
 	* gacutil.exe
 	* sn.exe
+		* **Note:** These utilities from .NET Framework 4.0 or later have additional dependencies and hence ensure that your get these files only from [.NET Framework 3.5 SP1 SDK](https://www.microsoft.com/en-us/download/details.aspx?id=18950).
 
 **Note:** These files are **not included** in the MIMWAL project source code or release downloads and should be gathered before building the solution in Visual Studio. For time saving tips on how to gather these files and any other common compilations issues, please take a look the [MIMWAL Project TechNet forum](https://social.technet.microsoft.com/Forums/en-US/35860b8c-0c36-4cd2-832e-9b16e72ecc9e/dll-extraction?forum=Mimwal) thread.
 
@@ -25,7 +26,7 @@ The following prerequisites are required ***only*** on the build / developer mac
 
 #### *MIM / FIM Server*
 
-The following are the prerequisites for the deployment of the compiled WAL assemblies:
+The following are the prerequisites for the deployment of the compiled WAL assemblies on a MIM / FIM Server:
 
 * Microsoft Identity Manager (MIM) 2016 at build version 4.3.1935 and above.
 	* ***OR***
@@ -35,9 +36,9 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 ### Build
 
 * Download the source code for the latest release from [https://github.com/Microsoft/MIMWAL/releases](https://github.com/Microsoft/MIMWAL/releases) and extract it on to C:\ (or any other) drive.
-	> **Important**. Before extracting the downloaded zip file, UNBLOCK the zip file by right clicking on the file and in the properties dialogue clicking the ‘UNBLOCK’ button.
+	> **Important**. Before extracting the downloaded zip file, UNBLOCK the zip file by right-clicking on the file and in the properties dialogue clicking the ‘UNBLOCK’ button.
 	> 
-	> To avoid compilation issues due to long file paths, it is recommended that you place the WAL source code directory in the drive root or a folder closer to it.
+	> To avoid compilation issues due to long file paths, it is recommended that you place the WAL source code directory in the drive root or a folder closer to the drive root.
 	
 * Ensure that the referenced assemblies and .NET utilities are copied / placed in the source code folder structure:
 	* src\Scripts
@@ -52,9 +53,11 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 		* Microsoft.ResourceManagement.WorkflowContract.dll
 
 * Replace the **WAL.snk** file **with your own** strong name key. It is recommended that you keep the filename same as WAL.snk so as to avoid making any changes to the solution / project settings. To generate your own strong name key, you can use the sn.exe –k command from the "src\Scripts" folder with output file path specified as ..\WAL.snk: ``sn.exe -k ..\WAL.snk``.
-	> **Note**. If you have already deployed a previous version of WAL in production, it is strongly recommended that you do not generate a new strong name key file, but instead reuse the existing one.
+	> **WARNING**. If you have already deployed a previous version of WAL in production, it is strongly recommended that you do not generate a new strong name key file, but instead reuse the existing one.
 	
 ![Deploy - Build - SigningKeyGeneration](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-Build-SigningKeyGeneration01.png)
+
+* Using Windows Explorer, navigate to the "src" folder and copy the newly generated WAL.snk to a safe location for future use.
 
 * Open the WAL.sln solution from the "src" folder and compile it in the "**Release**" mode (and NOT "Debug" mode) using "BUILD | **Rebuild** Solution" menu. All the files needed to complete the deployment of WAL get copied to the “src\SolutionOutput” folder as part of Post Build Event.
 
@@ -70,19 +73,19 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 > **Important**: Do not deploy a newer version of WAL directly in production before testing all your existing WAL workflows thoroughly in a DEV / TEST environment.
 
 * Copy the content of "src\SolutionOutput" folder to a local folder on the MIM / FIM Service and Portal servers.
-* Open an administrative command prompt and execute `Register.ps1` script on **each** of your MIM / FIM Service as well as **each** MIM / FIM Portal server specifying the name of the IIS Website as the PortalSiteName parameter. e.g. `.\Register.ps1 -PortalSiteName "FIM Portal"`
+* Open an administrative command prompt and execute `Register.ps1` script on **each** of your MIM / FIM Service server as well as **each** MIM / FIM Portal server specifying the name of the IIS Website as the PortalSiteName parameter. e.g. `.\Register.ps1 -PortalSiteName "FIM Portal"`
 
 ![Deploy - RegisterWAL](https://github.com/Microsoft/MIMWAL/wiki/images/Deploy-RegisterWAL01.png)
 
 > **Note**: If the server does not have MIM / FIM Portal deployed, the value of PortalSiteName is irrelevant and you can safely ignore any warning for the script about not being able to update web.config.
 
-* Review the console messages from the `Register.ps1` script. If there are no errors, manually confirm that following tasks were performed successfully:
+* Review the console messages from the `Register.ps1` script. If there are no errors, manually confirm that the following tasks were performed successfully:
 	* In the GAC of the server with MIM / FIM Service role MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.dll is registered. 
 	* In the GAC of the server with MIM / FIM Portal role  MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.dll and MicrosoftServices.IdentityManagement.WorkflowActivityLibrary.UI.dll are registered. 
 	* The WAL Assembly Bindings redirects in the app.config and / or web.config are created / updated with the latest version of the WAL assemblies.
 	* A diagnostics source for WAL is present in the app.config and / or web.config.
 	* An ActivityInformationConfiguration (AIC) object for each WAL activity is created / updated. All WAL AIC's are labelled with the "WAL: " prefix.
-	* An event log and a event source for WAL is registered. There will be a test event logged in the "WAL" event log.
+	* An event log and a event source for WAL is registered. There will be a test event logged in the "WAL" event log (located in the Event Viewer under "Applications and services Log").
 
 > **Note**:
 > If you get any access denied errors from FIM Service of a FIM 2010 R2 implementation in the script code that tries to create AIC's for MIMWAL activities, you may have forgotten to correct the typo "IsAuthoriztionActivity" to "IsAuthorizationActivity" in the selected resource attributes list of the built-in MPR called "Administration: Administrators control configuration related resources".

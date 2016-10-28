@@ -32,34 +32,19 @@ Required when "Search for Target(s)" option is selected for Target for Deletion.
 
 ##### Activity Execution Condition
 
-Optional. The condition which must be satisfied for execution of this activity's core task (i.e. delete specified resource(s)). This can be any WAL function expression resolving to a boolean value.
+Optional. The condition which must be satisfied for execution of this activity's core task (i.e. delete specified resource(s)). This can be any WAL function expression resolving to a boolean value. See [Activity Execution Condition][AEC] wiki for more information.
 
 ##### Iteration
 
-Optional. This is a lookup or function expression returning a collection of values to iterate over. See [Iteration](https://github.com/Microsoft/MIMWAL/wiki/Activity-Advanced-Features) wiki for more details.
+Optional. This is a lookup or function expression returning a collection of values to iterate over. See [Iteration][Iteration] wiki for more information.
 
 ##### Request Actor
 
-Required. The user under whose context all the child requests (updates) are submitted. The possible values are:
-
-* Service Account
-* Requestor
-* Resolve From Expression
-* Search by Account Name
-
-Service Account (FIMService) is the default actor.
-
-###### Actor Expression
-
-Required when "Resolve From Expression" option is selected for Request Actor. Specify a lookup or function expression which will resolve to the desired actor.
-
-###### Actor Account Name 
-
-Required when "Search by Account Name" option is selected for Request Actor. Specify a account name of the desired actor. The domain name can optionally be specified using the Domain\AccountName syntax.
+Required. The user under whose context all the child requests (delete requests) are submitted. Service Account (FIMService) is the default actor. See [Request Actor][RequestActor] wiki for more information.
 
 ##### Apply Authorization Policy
 
-Optional. When this setting is selected, the child delete requests will be subjected to any authorization MPRs configured.
+Optional. When this setting is selected, the child delete requests will be subjected to any authorization MPRs configured. See [Apply Authorization Policy][ApplyAuthorizationPolicy] wiki for more information.
 
 ### Implementation Guidance
 
@@ -117,3 +102,8 @@ The following Delete Resources activity deletes all the groups owned by the user
 </table>
  
 > This will be AuthZ workflow activity when the deletion request is end-user driven or the first action workflow activity in the user deletion workflow if deletion is due to set transition. In either cases, the owned groups are deleted first and then the parent owner.
+
+[Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Iteration
+[AEC]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Execution-Condition
+[RequestActor]: https://github.com/Microsoft/MIMWAL/wiki/Request-Actor
+[ApplyAuthorizationPolicy]: https://github.com/Microsoft/MIMWAL/wiki/Apply-Authorization-Policy

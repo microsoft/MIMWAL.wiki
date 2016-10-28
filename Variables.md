@@ -24,6 +24,6 @@ Variables is a WAL construct providing a temporary storage location for informat
 
 [UpdateResources]: https://github.com/Microsoft/MIMWAL/wiki/Update-Resources-Activity
 [CreateResource]: https://github.com/Microsoft/MIMWAL/wiki/Create-Resource-Activity
-[Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Advanced-Features-Iteration
+[Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Iteration
 [Scenario-ComplexApproval]: https://github.com/Microsoft/MIMWAL/wiki/Scenario---ComplexApproval
 

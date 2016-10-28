@@ -254,9 +254,9 @@ The following PowerShell script and corresponding Run PowerShell Script activiti
 The purpose of this script is to demontrate how to return a value
 from the script to the PSH activity
  
-$DemoIndex =  1? return a Single Value (Activity Script Return Type = Single Value)
-$DemoIndex =  2? return a Array (Activity Script Return Type = Single Value)
-$DemoIndex =  3? return a Hashtable (Activity Script Return Type = Table of Values)
+$DemoIndex = 1? return a Single Value (Activity Script Return Type = Single Value)
+$DemoIndex = 2? return an Array (Activity Script Return Type = Single Value)
+$DemoIndex = 3? return a Hashtable (Activity Script Return Type = Table of Values)
 #>
 
 param
@@ -299,7 +299,7 @@ throw "Demo '$DemoIndex' is not implemented."
     </tr>
     <tr>
         <td><b>Script</b></td>
-        <td>Copy & Paste of previous demo script}</td>
+        <td>{Copy & Paste of previous demo script}</td>
     </tr>
     <tr>
         <td><b>Input Type</b></td>
@@ -342,7 +342,7 @@ throw "Demo '$DemoIndex' is not implemented."
     </tr>
     <tr>
         <td><b>Script</b></td>
-        <td>Copy & Paste of previous demo script}</td>
+        <td>{Copy & Paste of previous demo script}</td>
     </tr>
     <tr>
         <td><b>Input Type</b></td>
@@ -385,7 +385,7 @@ throw "Demo '$DemoIndex' is not implemented."
     </tr>
     <tr>
         <td><b>Script</b></td>
-        <td>Copy & Paste of previous demo script}</td>
+        <td>{Copy & Paste of previous demo script}</td>
     </tr>
     <tr>
         <td><b>Input Type</b></td>

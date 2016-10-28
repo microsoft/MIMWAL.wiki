@@ -1,6 +1,6 @@
 ### Syntax
 
-`string ConvertToString(value:integer) / string ConvertToString(value:boolean)`
+`string ConvertToString(value:integer) / string ConvertToString(value:boolean) / string ConvertToString(value:guid)`
 
 
 ### Description
@@ -21,5 +21,7 @@ If the input value is null, an exception is thrown.
 ### Examples
 
 `ConvertToString([//Queries/country/_lastUsedID])`
+
+`ConvertToString([//Target/ObjectID])`
 
 

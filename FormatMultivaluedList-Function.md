@@ -1,6 +1,6 @@
 ### Syntax
 
-`List<string> FormatMultivaluedList(format:string, value1:List<string>[, value2:List<string>,.... )`
+`List<string> FormatMultivaluedList(format:string, value1:list or object[, value2:list or object,....])`
 
 
 ### Description
@@ -10,7 +10,7 @@ Formats the multivalued list as per the specified format string.
 
 ### Remarks
 
-If any input parameter is null, an exception is thrown. If more than one value lists are supplied, all must be of the same length.
+If any input parameter is null, an exception is thrown. If more than one value lists are supplied as parameters, they will be treated as if they are of the length equal to that of the largest list with `null` as additional items. If one of the parameters supplied is a single / non-list object, e.g. a string, that parameter will be treated as if it is a list of length equal to that of the largest list filled with each item being the same object.
 
 
 ### Supported Version
@@ -21,5 +21,7 @@ If any input parameter is null, an exception is thrown. If more than one value l
 ### Examples
 
 `/FormatMultivaluedList("/Person[Email='{0}']", [//WorkflowData/Emails])`
+
+`/FormatMultivaluedList("/Person[Manager='{0}' and ObjectID=/Group[ObjectID='{1}']/ExplicitMember]", [//Delta/Owner/Added/ObjectID], [//Target/ObjectID])`
 
 

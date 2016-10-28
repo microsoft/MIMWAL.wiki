@@ -13,6 +13,11 @@
 	* [Update Resources][UpdateResourcesActivity]
 	* [Verify Request][VerifyRequestActivity]
 * [Activity Advanced Features][ActivityAdvancedFeatures]
+	* [Activity Execution Condition][AEC]
+	* [Query Resources][QueryResources]
+	* [Iteration][Iteration]
+	* [Request Actor][RequestActor]
+	* [Apply Authorization Policy][ApplyAuthorizationPolicy]
 * [Functions][Functions]
 	* [Conversion Functions][ConversionFunctions]
 	* [DateTime Functions][DateTimeFunctions]
@@ -42,6 +47,11 @@
 [Troubleshooting]: https://github.com/Microsoft/MIMWAL/wiki/troubleshooting
 [FAQ]: https://github.com/Microsoft/MIMWAL/wiki/FAQ
 [ActivityAdvancedFeatures]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Advanced-Features
+[AEC]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Execution-Condition
+[QueryResources]: https://github.com/Microsoft/MIMWAL/wiki/Query-Resources
+[Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Iteration
+[RequestActor]: https://github.com/Microsoft/MIMWAL/wiki/Request-Actor
+[ApplyAuthorizationPolicy]: https://github.com/Microsoft/MIMWAL/wiki/Apply-Authorization-Policy
 [AddDelayActivity]: https://github.com/Microsoft/MIMWAL/wiki/Add-Delay-Activity
 [CreateResourceActivity]: https://github.com/Microsoft/MIMWAL/wiki/Create-Resource-Activity
 [DeleteResourcesActivity]: https://github.com/Microsoft/MIMWAL/wiki/Delete-Resources-Activity

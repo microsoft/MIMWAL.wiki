@@ -235,5 +235,5 @@ The `WorkflowData` lookup resolution behaviour is similar to MIM's native behavi
 
 [Variables]: https://github.com/Microsoft/MIMWAL/wiki/Variables
 [VerifyRequest]: https://github.com/Microsoft/MIMWAL/wiki/Verify-Request-Activity
-[Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Activity-Advanced-Features-Iteration
+[Iteration]: https://github.com/Microsoft/MIMWAL/wiki/Iteration
 [GenerateUniqueValue]: https://github.com/Microsoft/MIMWAL/wiki/Generate-Unique-Value-Activity
