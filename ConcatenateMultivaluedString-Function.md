@@ -20,6 +20,6 @@ The first input parameter can be a list of strings or a single string. If the se
 
 ### Examples
 
-`ConcatinateMultivaluedString([//Target/ExplicitMember/Email],";")`
+`ConcatenateMultivaluedString([//Target/ExplicitMember/Email],";")`
 
 
