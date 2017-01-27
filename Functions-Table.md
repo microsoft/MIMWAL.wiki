@@ -100,6 +100,8 @@ Function|Description|
 [ConvertToStringFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertToString-Function
 [ConvertToUniqueIdentifierFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertToUniqueIdentifier-Function
 [CountFunction]: https://github.com/Microsoft/MIMWAL/wiki/Count-Function
+[CreateSqlParameterFunction]: https://github.com/Microsoft/MIMWAL/wiki/CreateSqlParameter-Function
+[CreateSqlParameter2Function]: https://github.com/Microsoft/MIMWAL/wiki/CreateSqlParameter2-Function
 [CRLFFunction]: https://github.com/Microsoft/MIMWAL/wiki/CRLF-Function
 [DateTimeAddFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeAdd-Function
 [DateTimeFormatFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeFormat-Function
@@ -110,6 +112,8 @@ Function|Description|
 [EqFunction]: https://github.com/Microsoft/MIMWAL/wiki/Eq-Function
 [EscapeDNComponentFunction]: https://github.com/Microsoft/MIMWAL/wiki/EscapeDNComponent-Function
 [EvaluateExpressionFunction]: https://github.com/Microsoft/MIMWAL/wiki/EvaluateExpression-Function
+[ExecuteSqlScalarFunction]: https://github.com/Microsoft/MIMWAL/wiki/ExecuteSqlScalar-Function
+[ExecuteSqlNonQueryFunction]: https://github.com/Microsoft/MIMWAL/wiki/ExecuteSqlNonQuery-Function
 [FirstFunction]: https://github.com/Microsoft/MIMWAL/wiki/First-Function
 [FormatMultivaluedListFunction]: https://github.com/Microsoft/MIMWAL/wiki/FormatMultivaluedList-Function
 [GenerateRandomPasswordFunction]: https://github.com/Microsoft/MIMWAL/wiki/GenerateRandomPassword-Function
@@ -152,6 +156,7 @@ Function|Description|
 [TrimFunction]: https://github.com/Microsoft/MIMWAL/wiki/Trim-Function
 [UpperCaseFunction]: https://github.com/Microsoft/MIMWAL/wiki/UpperCase-Function
 [ValueByIndexFunction]: https://github.com/Microsoft/MIMWAL/wiki/ValueByIndex-Function
+[ValueByKeyFunction]: https://github.com/Microsoft/MIMWAL/wiki/ValueByKey-Function
 [ValueTypeFunction]: https://github.com/Microsoft/MIMWAL/wiki/ValueType-Function
 [WordFunction]: https://github.com/Microsoft/MIMWAL/wiki/Word-Function
 [WrapXPathFilterFunction]: https://github.com/Microsoft/MIMWAL/wiki/WrapXPathFilter-Function

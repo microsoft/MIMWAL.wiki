@@ -1,0 +1,35 @@
+### Syntax
+
+`SqlParameter CreateSqlParameter2(parameterName:string, parameterDirection:string, parameterType:string [, parameterSize:integer, parameterValue:object])`
+
+
+### Description
+
+Creates a `SqlParameter` object. While this function provides more control over defining a `SqlParameter`, the [CreateSqlParameter][CreateSqlParameterFunction] function is expected to be sufficient for most typical need of creating an "Input" parameter.
+
+
+### Remarks
+
+The parameter name must start with an "@".
+
+Possible values for the parameter direction are "Input", "Output", "InputOutput" and "ReturnValue".
+
+Possible values for the parameter type are "Int", "NVarChar", "Bit" or any other [SqlDBType](https://msdn.microsoft.com/en-us/library/system.data.sqldbtype(v=vs.110).aspx) or [DbType](https://msdn.microsoft.com/en-us/library/system.data.dbtype%28v=vs.110%29.aspx) enumeration values.
+
+Use [CreateSqlParameter][CreateSqlParameterFunction] or [CreateSqlParameter2][CreateSqlParameter2Function] function to create parameters for the [ExecuteSqlScalar][ExecuteSqlScalarFunction] and [ExecuteSqlNonQuery][ExecuteSqlNonQueryFunction] functions.
+
+### Supported Version
+
+2.17.xxxx.x (to be supported in a future release)
+
+### Examples
+
+`CreateSqlParameter("@AccountName", "Output", "NVarChar", 20)`
+
+`CreateSqlParameter("@EmployeeID", "Output", "Int")`
+
+
+[CreateSqlParameterFunction]: https://github.com/Microsoft/MIMWAL/wiki/CreateSqlParameter-Function
+[CreateSqlParameter2Function]: https://github.com/Microsoft/MIMWAL/wiki/CreateSqlParameter2-Function
+[ExecuteSqlScalarFunction]: https://github.com/Microsoft/MIMWAL/wiki/ExecuteSqlScalar-Function
+[ExecuteSqlNonQueryFunction]: https://github.com/Microsoft/MIMWAL/wiki/ExecuteSqlNonQuery-Function

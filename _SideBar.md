@@ -20,6 +20,7 @@
 	* [Apply Authorization Policy][ApplyAuthorizationPolicy]
 * [Functions][Functions]
 	* [Conversion Functions][ConversionFunctions]
+	* [Data Functions][DataFunctions]
 	* [DateTime Functions][DateTimeFunctions]
 	* [Directory Functions][DirectoryFunctions]
 	* [Inspection Functions][InspectionFunctions]
@@ -64,6 +65,7 @@
 [XPathSearchFilter]: https://github.com/Microsoft/MIMWAL/wiki/XPath-Search-Filter
 [CustomActivityDevelopment]: https://github.com/Microsoft/MIMWAL/wiki/Custom-Activity-Development
 [ConversionFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Conversion-Functions
+[DataFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Data-Functions
 [DateTimeFunctions]: https://github.com/Microsoft/MIMWAL/wiki/DateTime-Functions
 [DirectoryFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Directory-Functions
 [InspectionFunctions]: https://github.com/Microsoft/MIMWAL/wiki/Inspection-Functions

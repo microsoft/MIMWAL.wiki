@@ -22,6 +22,18 @@ Function|Description|
 [FormatMultivaluedList][FormatMultivaluedListFunction]|Formats the multivalued list as per the specified format string.|
 
 
+### Data Functions
+
+
+Function|Description|
+--------|-----------|
+[CreateSqlParameter][CreateSqlParameterFunction]|Creates a `SqlParameter` object.|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+[CreateSqlParameter2][CreateSqlParameter2Function]|Creates a `SqlParameter` object.|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+[ExecuteSqlScalar][ExecuteSqlScalarFunction]|Executes a SQL stored procedure or query against a SQL database.|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+[ExecuteSqlNonQuery][ExecuteSqlNonQueryFunction]|Executes a SQL stored procedure or insert, update, delete statements against a SQL database.|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+[ValueByKey][ValueByKeyFunction]|Retrieves the value at the specified key in the input dictionary of string/object key-pairs.|
+
+
 ### DateTime Functions
 
 
@@ -163,6 +175,8 @@ Function|Description|
 [ConvertToStringFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertToString-Function
 [ConvertToUniqueIdentifierFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertToUniqueIdentifier-Function
 [CountFunction]: https://github.com/Microsoft/MIMWAL/wiki/Count-Function
+[CreateSqlParameterFunction]: https://github.com/Microsoft/MIMWAL/wiki/CreateSqlParameter-Function
+[CreateSqlParameter2Function]: https://github.com/Microsoft/MIMWAL/wiki/CreateSqlParameter2-Function
 [CRLFFunction]: https://github.com/Microsoft/MIMWAL/wiki/CRLF-Function
 [DateTimeAddFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeAdd-Function
 [DateTimeFormatFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeFormat-Function
@@ -173,6 +187,8 @@ Function|Description|
 [EqFunction]: https://github.com/Microsoft/MIMWAL/wiki/Eq-Function
 [EscapeDNComponentFunction]: https://github.com/Microsoft/MIMWAL/wiki/EscapeDNComponent-Function
 [EvaluateExpressionFunction]: https://github.com/Microsoft/MIMWAL/wiki/EvaluateExpression-Function
+[ExecuteSqlScalarFunction]: https://github.com/Microsoft/MIMWAL/wiki/ExecuteSqlScalar-Function
+[ExecuteSqlNonQueryFunction]: https://github.com/Microsoft/MIMWAL/wiki/ExecuteSqlNonQuery-Function
 [FirstFunction]: https://github.com/Microsoft/MIMWAL/wiki/First-Function
 [FormatMultivaluedListFunction]: https://github.com/Microsoft/MIMWAL/wiki/FormatMultivaluedList-Function
 [GenerateRandomPasswordFunction]: https://github.com/Microsoft/MIMWAL/wiki/GenerateRandomPassword-Function
@@ -215,6 +231,7 @@ Function|Description|
 [TrimFunction]: https://github.com/Microsoft/MIMWAL/wiki/Trim-Function
 [UpperCaseFunction]: https://github.com/Microsoft/MIMWAL/wiki/UpperCase-Function
 [ValueByIndexFunction]: https://github.com/Microsoft/MIMWAL/wiki/ValueByIndex-Function
+[ValueByKeyFunction]: https://github.com/Microsoft/MIMWAL/wiki/ValueByKey-Function
 [ValueTypeFunction]: https://github.com/Microsoft/MIMWAL/wiki/ValueType-Function
 [WordFunction]: https://github.com/Microsoft/MIMWAL/wiki/Word-Function
 [WrapXPathFilterFunction]: https://github.com/Microsoft/MIMWAL/wiki/WrapXPathFilter-Function
