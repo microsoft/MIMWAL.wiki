@@ -8,19 +8,19 @@ The following prerequisites are required ***only*** on the build / developer mac
 * [.NET Framework 3.5 SP1](http://go.microsoft.com/fwlink/?LinkId=129538) (if not installed as part of Visual Studio).
 * Copies of the following binaries referenced in the project:
 	* FIM build v[4.1.3496.0](https://support.microsoft.com/en-us/kb/2906832) (recommended)
-		* Microsoft.IdentityManagement.WebUI.Controls.dll
-		* Microsoft.IdentityManagement.WFExtensionInterfaces.dll
-		* Microsoft.ResourceManagement.dll
-		* Microsoft.ResourceManagement.WorkflowContract.dll
+		* [Microsoft.IdentityManagement.WebUI.Controls.dll](https://github.com/Microsoft/MIMWAL/blob/5ff16efc71b7a1fad8c88c8f1d8ad70e20923cdc/src/ReferencedAssemblies/4.1.3496.0/Microsoft.IdentityManagement.WebUI.Controls.dll)
+		* [Microsoft.IdentityManagement.WFExtensionInterfaces.dll](https://github.com/Microsoft/MIMWAL/blob/5ff16efc71b7a1fad8c88c8f1d8ad70e20923cdc/src/ReferencedAssemblies/4.1.3496.0/Microsoft.IdentityManagement.WFExtensionInterfaces.dll)
+		* [Microsoft.ResourceManagement.dll](https://github.com/Microsoft/MIMWAL/blob/5ff16efc71b7a1fad8c88c8f1d8ad70e20923cdc/src/ReferencedAssemblies/4.1.3496.0/Microsoft.ResourceManagement.dll)
+		* [Microsoft.ResourceManagement.WorkflowContract.dll](https://github.com/Microsoft/MIMWAL/blob/5ff16efc71b7a1fad8c88c8f1d8ad70e20923cdc/src/ReferencedAssemblies/4.1.3496.0/Microsoft.ResourceManagement.WorkflowContract.dll)
 			* **Note:** It's purely a (**strong**) recommendation and not a hard and fast requirement that you get these files from FIM build v4.1.3496.0. You will be able to compile the source code with these files from any later FIM or MIM build, but doing so is strongly discouraged. If you attempt to build the source code on a version lower that FIM build v4.1.3496.0, you'll get compilation errors such as "'Microsoft.ResourceManagement.Workflow.Activities.CreateResourceActivity' does not contain a definition for 'AuthorizationWaitTimeInSeconds'..."	
-	* System.Management.Automation.dll v1.0.0.0.
+	* [System.Management.Automation.dll](https://github.com/Microsoft/MIMWAL/tree/5ff16efc71b7a1fad8c88c8f1d8ad70e20923cdc/src/ReferencedAssemblies/System.Management.Automation.dll) v1.0.0.0.
 		* This file is located at C:\Windows\assembly\GAC_MSIL\System.Management.Automation\1.0.0.0__31bf3856ad364e35)
 * Copies of the following [.NET Framework 3.5 SP1 SDK](https://www.microsoft.com/en-us/download/details.aspx?id=18950) utilities:
-	* gacutil.exe
-	* sn.exe
+	* [gacutil.exe](https://github.com/Microsoft/MIMWAL/blob/5ff16efc71b7a1fad8c88c8f1d8ad70e20923cdc/src/Scripts/gacutil.exe)
+	* [sn.exe](https://github.com/Microsoft/MIMWAL/blob/5ff16efc71b7a1fad8c88c8f1d8ad70e20923cdc/src/Scripts/sn.exe)
 		* **Note:** These utilities from .NET Framework 4.0 or later have additional dependencies and hence ensure that your get these files only from [.NET Framework 3.5 SP1 SDK](https://www.microsoft.com/en-us/download/details.aspx?id=18950).
 
-**Note:** These files are **not included** in the MIMWAL project source code or release downloads and should be gathered before building the solution in Visual Studio. For time saving tips on how to gather these files and any other common compilations issues, please take a look the [MIMWAL Project TechNet forum](https://social.technet.microsoft.com/Forums/en-US/35860b8c-0c36-4cd2-832e-9b16e72ecc9e/dll-extraction?forum=Mimwal) thread.
+**Note:** These files are **neither included nor distributed** as part of the MIMWAL project source code or release downloads (as their distribution and usage is governed by the licensing agreement of the respective products they are shipped with) and should be gathered before building the solution in Visual Studio. For time saving tips on how to gather these files and any other common compilations issues, please take a look the [MIMWAL Project TechNet forum](https://social.technet.microsoft.com/Forums/en-US/35860b8c-0c36-4cd2-832e-9b16e72ecc9e/dll-extraction?forum=Mimwal) thread.
 
 **WARNING:** If you do not follow the above recommendations and gather the listed versions of the DLLs and EXEs, you will need expert knowledge of .NET for a successful deployment of MIMWAL.
 
