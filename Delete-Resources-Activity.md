@@ -50,7 +50,7 @@ Optional. When this setting is selected, the child delete requests will be subje
 
 Thoroughly test your activity before deploying into production especially if it's identifying the targets for deletion using a lookup expression or a search filter as it can cause unintended mass deletions. Using this activity in conjunction with an approval workflow is highly recommended.
 
-This activity is not installed as an AuthZ activity by the WAL installer (`Register.ps1` script), but can be installed as an AuthZ activity by editing the AIC for the activity using the MIM Portal. It's also worth noting that in an action workflow that runs on deletion event of a resource, no other attributes of the target resource except [//Target] (i.e. ObjectID of the target resource) is accessible as the object deletion has been already committed in the system by the time action work runs.  
+This activity is not installed as an AuthZ activity by the WAL installer (`Register.ps1` script), but can be installed as an AuthZ activity by editing the AIC for the activity using the MIM Portal. It's also worth noting that in an action workflow that runs on deletion event of a resource, no other attributes of the target resource except [//Target] (i.e. ObjectID of the target resource) is accessible as the object deletion has been already committed in the system by the time action workflow runs.  
 
 
 ### Examples
