@@ -1,20 +1,22 @@
 ### Syntax
 
-`object ExecuteSqlScalar(sqlConnectionStringConfigKey:string, sqlStatement:string [, parameter1:SqlParameter, parameter2:SqlParameter, ...])`
+`object ExecuteSqlScalar(sqlConnectionStringConfigKey:string, sqlStatement:string [, parameter1:DbParameter, parameter2:DbParameter, ...])`
 
 ### Description
 
-Executes a SQL stored procedure or query against a SQL database. Returns the value of the first column of the first row in the result set.
+Executes a SQL stored procedure or query against a SQL Server database or an ODBC data source. Returns the value of the first column of the first row in the result set.
 
 
 ### Remarks
 
-To use this function, first define a [Connection String](https://msdn.microsoft.com/en-us/library/ms254494%28v=vs.110%29.aspx) in the FIMService application config file (Microsoft.ResourceManagement.Service.exe.config). An example connection string is listed below: 
+To use this function, first define a [Connection String](https://msdn.microsoft.com/en-us/library/ms254494%28v=vs.110%29.aspx) in the FIMService application config file (Microsoft.ResourceManagement.Service.exe.config). An example of Native SQL Server and ODBC connection strings is listed below: 
 
 ```xml
 <configuration>
    <connectionStrings>
     <add name="AuxDB" connectionString="Data Source=IDSYS.CONTOSO.COM;Initial Catalog=FIMAuxiliaryDB;Integrated Security=SSPI;" providerName="System.Data.SqlClient" />
+
+    <add name="AuxDB_ODBC" connectionString="DRIVER={SQL Server Native Client 11.0};SERVER=IDSYS.CONTOSO.COM;DATABASE=FIMAuxiliaryDB;Trusted_Connection=Yes;APP=MIMWAL;" providerName="System.Data.Odbc" />
   </connectionStrings>
 </configuration>
 ```
