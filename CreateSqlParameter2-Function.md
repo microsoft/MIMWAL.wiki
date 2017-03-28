@@ -5,12 +5,12 @@
 
 ### Description
 
-Creates a `SqlParameter` or `OdbcParameter` object. While this function provides more control over defining a `SqlParameter`, the [CreateSqlParameter][CreateSqlParameterFunction] function is expected to be sufficient for most typical need of creating an "Input" parameter.
+Creates a `SqlParameter` or `OdbcParameter` or `DbParameter` object. While this function provides more control over defining a `SqlParameter`, the [CreateSqlParameter][CreateSqlParameterFunction] function is expected to be sufficient for most typical need of creating an "Input" parameter.
 
 
 ### Remarks
 
-To use this function, first define a [Connection String](https://msdn.microsoft.com/en-us/library/ms254494%28v=vs.110%29.aspx) in the FIMService application config file (Microsoft.ResourceManagement.Service.exe.config). An example of Native SQL Server and ODBC connection strings is listed below: 
+To use this function, first define a [Connection String](https://msdn.microsoft.com/en-us/library/ms254494%28v=vs.110%29.aspx) in the FIMService application config file (Microsoft.ResourceManagement.Service.exe.config) and restart the FIMService. Only Native SQL Server and ODBC .Net Framework data providers are supported. An example of Native SQL Server and ODBC connection strings is listed below: 
 
 ```xml
 <configuration>
@@ -22,7 +22,7 @@ To use this function, first define a [Connection String](https://msdn.microsoft.
 </configuration>
 ```
 
-The parameter name must start with an "@".
+The parameter names must start with an "@".
 
 Possible values for the parameter direction are "Input", "Output", "InputOutput" and "ReturnValue".
 

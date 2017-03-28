@@ -4,12 +4,12 @@
 
 ### Description
 
-Executes a SQL stored procedure or query against a SQL Server database or an ODBC data source. Returns the value of the first column of the first row in the result set.
+Executes a SQL stored procedure or a SQL query against a SQL Server database or an ODBC data source. Returns the value of the first column of the first row in the result set.
 
 
 ### Remarks
 
-To use this function, first define a [Connection String](https://msdn.microsoft.com/en-us/library/ms254494%28v=vs.110%29.aspx) in the FIMService application config file (Microsoft.ResourceManagement.Service.exe.config). An example of Native SQL Server and ODBC connection strings is listed below: 
+To use this function, first define a [Connection String](https://msdn.microsoft.com/en-us/library/ms254494%28v=vs.110%29.aspx) in the FIMService application config file (Microsoft.ResourceManagement.Service.exe.config) and restart the FIMService. Only Native SQL Server and ODBC .Net Framework data providers are supported. An example of Native SQL Server and ODBC connection strings is listed below: 
 
 ```xml
 <configuration>
