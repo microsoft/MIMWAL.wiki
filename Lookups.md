@@ -131,12 +131,12 @@ The `Request` lookup is used to access the attributes of the current request.
 
 #### Remarks
 
-The WAL extends the `Request` lookup by supporting any attribute on the current request, not just the `CreatedDate`. The deep resolution against the multi-valued references is also supported. To access the attributes populated / modified on the Target of the request, use `[//Request/RequestParameter]` in conjunction with `Parameter*` functions.
+The WAL extends the `Request` lookup by supporting any attribute on the current request, not just the `CreatedTime`. The deep resolution against the multi-valued references is also supported. To access the attributes populated / modified on the Target of the request, use `[//Request/RequestParameter]` in conjunction with `Parameter*` functions.
 
 #### Examples
 
 * `[//Request]`
-* `[//Request/CreatedDate]`
+* `[//Request/CreatedTime]`
 * `[//Request/Creator/DisplayName]`
 * `[//Request/Creator/Manager/DisplayName]`
 * `[//Request/RequestParameter]`
