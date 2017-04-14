@@ -32,7 +32,7 @@ Use [CreateSqlParameter][CreateSqlParameterFunction] or [CreateSqlParameter2][Cr
 
 ### Supported Version
 
-2.17.xxxx.x (to be supported in a future release)
+2.17.0414.0
 
 ### Examples
 

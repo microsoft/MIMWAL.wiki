@@ -15,7 +15,7 @@ Currently, the only way to create a dictionary object for use in this function i
 
 ### Supported Version
 
-2.17.xxxx.x (to be supported in a future release)
+2.17.0414.0
 
 
 ### Examples
