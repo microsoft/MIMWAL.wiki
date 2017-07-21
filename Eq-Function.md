@@ -5,7 +5,7 @@
 
 ### Description
 
-Determines the equivalence between two objects or values and returns true if they are equal.
+Determines the equivalence between two objects or values and returns true if they are equal. By default the comparison is case insensitive unless the optional parameter compare case is supplied as a true value.
 
 
 ### Remarks

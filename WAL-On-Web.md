@@ -12,3 +12,9 @@ Carol's example of MIMWAL use to create a combination of a set, a workflow and a
 
 -----------------------
 
+##### [Howto: Create MIMWAL workflow for changing e-mail address](https://social.technet.microsoft.com/wiki/contents/articles/37997.howto-create-mimwal-workflow-for-changing-e-mail-address.aspx)
+
+A TechNet wiki by [Daniel Malmgren](https://social.technet.microsoft.com/profile/danielmalmgren) on managing ProxyAddresses attribute when the email address of the user changes.
+
+-----------------------
+
