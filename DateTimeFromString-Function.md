@@ -22,6 +22,9 @@ If the second input parameter (cultureName) is null, the `invariant` culture is 
 ### Examples
 
 `DateTimeFromString("7/21/2017")`
+
 `DateTimeFromString("21/7/2017", "en-GB")`
+
 `DateTimeFromString("2017-07-20 4:00 PM -8")`
+
 
