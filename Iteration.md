@@ -10,11 +10,14 @@ To break out of the iteration loop when continuing the iteration till end is not
 
 Prior to build v2.16.0710.0, during each iteration only the expressions using `[//Value/...]` lookups were re-evaluated for updated values. As of build v2.16.0710.0, the expressions using `[//WorkflowData/..]` lookups are also re-evaluated for updated values in each iteration. This implementation now allows a `WorkflowData` value stored in a one iteration to be accessible for further evaluation and manipulation in the next iteration. e.g. using this enhancement, it is now possible to "traversing a reference hierarchy" to reach a level meeting a specified criteria and then terminate the iteration in these activities using Iteration capability.
 
+As of build v2.17.0721.0, Query definitions can contain `[//Value]` lookups i.e. the current iteration value can be used to define a `Query`. However this support is currently only enabled for [Send Email Notification][SendEmailNotificationActivity] activity. This support will be expanded to remaining activities in future releases.
+
 ## Supported Activities
 
 * [Create Resource][CreateResourceActivity]
 * [Delete Resources][DeleteResourcesActivity]
 * [Update Resources][UpdateResourcesActivity]
+* [Send Email Notification][SendEmailNotificationActivity] (as of build v2.17.0721.0)
 
 ## Implementation Guidance
 
@@ -51,8 +54,13 @@ Then for each [//Value] in the collection, determine if it is a User and not a G
     </tr>
 </table>
 
+### Workflow for changing e-mail address / managing ProxyAddresses attribute
+
+See the TechNet wiki titled [MIM2016 MIMWAL: Create workflow for changing e-mail address](https://social.technet.microsoft.com/wiki/contents/articles/37997.mim2016-mimwal-create-workflow-for-changing-e-mail-address.aspx) by [Daniel Malmgren](https://social.technet.microsoft.com/profile/danielmalmgren) on managing ProxyAddresses attribute when the email address of the user changes.
+
 [CreateResourceActivity]: https://github.com/Microsoft/MIMWAL/wiki/Create-Resource-Activity
 [DeleteResourcesActivity]: https://github.com/Microsoft/MIMWAL/wiki/Delete-Resources-Activity
 [UpdateResourcesActivity]: https://github.com/Microsoft/MIMWAL/wiki/Update-Resources-Activity
+[SendEmailNotificationActivity]: https://github.com/Microsoft/MIMWAL/wiki/Send-Email-Notification-Activity
 [QueryResources]: https://github.com/Microsoft/MIMWAL/wiki/Query-Resources
 [ValueLookup]: https://github.com/Microsoft/MIMWAL/wiki/Lookups#value
