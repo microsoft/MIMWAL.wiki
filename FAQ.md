@@ -2,9 +2,9 @@
 * [What is MIMWAL?](#what-is-mimwal)
 * [Why should I use MIMWAL?](#why-should-i-use-mimwal)
 * [How stable is MIMWAL?](#how-stable-is-mimwal)
+* [When was MIMWAL first developed?](#when-was-mimwal-first-developed)
 * [How is MIMWAL licensed?](#how-is-mimwal-licensed)
 * [How is MIMWAL supported?](#how-is-mimwal-supported)
-* [When was MIMWAL first developed?](#when-was-mimwal-first-developed)
 * [Will MIMWAL be included in the MIM Product?](#will-mimwal-be-included-in-the-mim-product)
 
 
@@ -48,14 +48,16 @@ The MIMWAL allows you to build complex FIM / MIM workflows quickly and consisten
 ##### How stable is MIMWAL?
 The MIMWAL is essentially open sourcing of FIMWAL project that has been used in the hundreds of MCS engagements worldwide since 2011. The initial release of FIMWAL got extensive update as FIMWAL "2" in Jun 2014 and the baseline check-in for MIMWAL is essentially the FIMWAL "2" version 2.15.1026.0.
  
+##### When was MIMWAL first developed?
+The concept and early development for the WAL began in 2010, and was developed and deployed in both a FIMWAL "1" version (2011) and a FIMWAL "2" version (2013) before the project was moved to GitHub in 2016, and renamed to MIMWAL.
+
 ##### How is MIMWAL licensed?
 The MIMWAL is published under the MIT License. See the MIMWAL project's [License.txt](https://github.com/Microsoft/MIMWAL/blob/master/LICENSE.txt) for more information.
  
 ##### How is MIMWAL supported?
-Developer support is primarily via [MIMWAL Project TechNet forum community](http://aka.ms/mimwal/forum).
-
-##### When was MIMWAL first developed?
-The concept and early development for the WAL began in 2010, and was developed and deployed in both a FIMWAL "1" version (2011) and a FIMWAL "2" version (2013) before the project was moved to GitHub in 2016, and renamed to MIMWAL.
+Developer support is primarily via [MIMWAL Project TechNet forum community](http://aka.ms/mimwal/forum). Any bug fixes or enhancements can be requested via opening a new issue from the [Issues](https://github.com/Microsoft/MIMWAL/issues) tab.
+ 
+Customers should treat this as custom code with source code made available via the [MIMWAL GitHub Repository](https://github.com/Microsoft/MIMWAL). Microsoft Premier support (with the exception of custom Premier-Maintained Solutions (PMA) contracts) is always on "Best Effort" basis for any custom code solutions and MIMWAL is no different from support perspective.
 
 ##### Will MIMWAL be included in the MIM Product?
 At this time, we do not anticipate the MIMWAL to be included in the Microsoft Identity Manager product itself.   The MIMWAL is a great solution that is built on the extensibility framework that is provided in the MIM product, but it is not part of the MIM core product itself.   This allows customers a choice of developing their own private custom workflow activities, utilizing the open source activities that are included in the MIMWAL, as well as a combination of both if desired.
