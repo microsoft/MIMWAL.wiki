@@ -142,9 +142,9 @@ function InvokeImmediateTermination
         }
         else
         {
-			# Can't easily use stdErrFile as it comes as CLIXML and includes Warning/Verbose/Debug streams as well. So we'll simply use stdOutFile
-            "!!Error!!"
+	     # Can't easily use stdErrFile as it comes as CLIXML and includes Warning/Verbose/Debug streams as well. So we'll simply use stdOutFile
             `$Error
+            "!!Error!!"
         }
     }
 "@
