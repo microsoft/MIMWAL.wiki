@@ -166,7 +166,7 @@ function InvokeImmediateTermination
         
     if ([string]::IsNullOrEmpty($statusLine))
     {
-        Write-Error ((Get-Content $stdOutFile) -join "`r`n") # TODO: Only get the lines after !!Error!! marker
+        throw $((Get-Content $stdOutFile) -join "`r`n") # TODO: Only get the lines after !!Error!! marker
     }
     else
     {
