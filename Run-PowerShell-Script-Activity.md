@@ -144,7 +144,6 @@ function InvokeImmediateTermination
         {
 	     # Can't easily use stdErrFile as it comes as CLIXML and includes Warning/Verbose/Debug streams as well. So we'll simply use stdOutFile
             `$Error
-            "!!Error!!"
         }
     }
 "@
@@ -166,7 +165,7 @@ function InvokeImmediateTermination
         
     if ([string]::IsNullOrEmpty($statusLine))
     {
-        throw $((Get-Content $stdOutFile) -join "`r`n") # TODO: Only get the lines after !!Error!! marker
+        throw $((Get-Content $stdOutFile) -join "`r`n")
     }
     else
     {
