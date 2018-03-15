@@ -71,7 +71,7 @@ The WAL extends the `Delta` lookup by supporting any available attribute on a re
 
 In an AuthZ workflow that is triggered on the creation request of a resource, the a WAL `Target` lookup is automatically substituted with the equivalent WAL `Delta` lookup since the newly created resource is not yet committed at this stage. 
 
-Note that if an attribute is deleted / cleared during a request, it will **not** appear in the `Delta` lookup. Hence using `Delta` lookup it will not be possible to differentiate deleted attribute in a request and existing attribute with no value in the target. If there is a need to know if the attribute is deleted, perform a `ParametersContain([//Request/RequestParameter], "<AttributeName>")` check.
+Note that if an attribute is deleted / cleared during a request, it will **not** appear in the `Delta` lookup. Hence using `Delta` lookup it will not be possible to differentiate a deleted attribute in a request and an existing attribute with no value in the target. If there is a need to know if the attribute is deleted, perform a `ParametersContain([//Request/RequestParameter], "<AttributeName>")` check.
 
 #### Examples
 * `[//Delta/DisplayName]`
@@ -137,7 +137,7 @@ The `Request` lookup is used to access the attributes of the current request.
 
 The WAL extends the `Request` lookup by supporting any attribute on the current request (i.e. those that are defined in Request resource schema), not just the `CreatedTime`. The deep resolution against the multi-valued references is also supported. 
 
-It should be noted that most fields populated / modified by submitting a request are not part of the Request resource schema. They are part of the schema of the Target resource (and  hence accessible via `Target`, `Delta`, etc. lookups). In the scenarios where you want to check if any Target attributes are populated / deleted via the submission of current request, use `[//Request/RequestParameter]` in conjunction with `Parameter*` WAL functions. e.g. if an attribute is deleted / cleared during a request, it will **not** appear in the `Delta` lookup. Hence using `Delta` lookup it will not be possible to differentiate a deleted attribute in a request and an existing attribute with no value in the target. If there is a need to know if the  request has deleted an attribute, perform a `ParametersContain([//Request/RequestParameter], "<AttributeName>")` check.
+It should be noted that most fields populated / modified by submitting a request are not part of the Request resource schema. They are part of the schema of the Target resource (and  hence accessible via `Target`, `Delta`, etc. lookups). In the scenarios where you want to check if any Target attributes are populated / deleted via the submission of the current request, use `[//Request/RequestParameter]` in conjunction with `Parameter*` WAL functions. e.g. if an attribute is deleted / cleared during a request, it will **not** appear in the `Delta` lookup. Hence using `Delta` lookup it will not be possible to differentiate a deleted attribute in a request and an existing attribute with no value in the target. If there is a need to know if the  request has deleted an attribute, perform a `ParametersContain([//Request/RequestParameter], "<AttributeName>")` check.
 
 
 #### Examples
