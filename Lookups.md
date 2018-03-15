@@ -7,17 +7,17 @@ In addition to supporting and extending the capabilities of Lookup Parameters th
 
 ### Lookup Parameters
 
-* Approvers
-* ComparedRequest
-* Delta
-* Effective
-* Request
-* Queries
-* Requestor
-* RequestParameter
-* Target
-* Value
-* WorkflowData
+* [Approvers](#approvers)
+* [ComparedRequest](#comparedrequest)
+* [Delta](#delta)
+* [Effective](#effective)
+* [Request](#request)
+* [Queries](#queries)
+* [Requestor](#requestor)
+* [RequestParameter](#requestparameter)
+* [Target](#target)
+* [Value](#value)
+* [WorkflowData](#workflowdata)
 
 **Note:**  The WAL [Variables][Variables] are not supported for use in Lookups.
 
@@ -63,11 +63,15 @@ This is a WAL-only lookup parameter and not part of the FIM / MIM lookup grammar
 
 #### Description
 
-The WAL offers full support for the delta parameter and leverages it to provide access to request parameter data.  Any attribute populated/modified by a request can be accessed via the delta lookup.  Additionally, modifications to any multivalued attribute can be accessed using the [//Delta/Attribute/Added] and [//Delta/Attribute/Removed] grammar. The deep resolution against the multi-valued references is also supported.
+The WAL offers full support for the delta parameter and leverages it to provide access to request parameter data.  Any attribute populated/modified by a request can be accessed via the `Delta` lookup.  Additionally, modifications to any multivalued attribute can be accessed using the [//Delta/Attribute/Added] and [//Delta/Attribute/Removed] grammar. The deep resolution against the multi-valued references is also supported.
 
 #### Remarks
 
-The WAL extends the `Delta` lookup by supporting any available attribute on a resource, not just `ExplicitMember/Added` and `ExplicitMember/Removed`. Note that if an attribute is deleted / cleared during a request, it will **not** appear in the `Delta` lookup. Hence using `Delta` lookup it will not be possible to differentiate deleted attribute in a request and existing attribute with no value in the target. If there is a need to know if the attribute is deleted, perform a `ParametersContain([//Request/RequestParameter], "<AttributeName>")` check.
+The WAL extends the `Delta` lookup by supporting any available attribute on a resource, not just `ExplicitMember/Added` and `ExplicitMember/Removed`. 
+
+In an AuthZ workflow that is triggered on the creation request of a resource, the a WAL `Target` lookup is automatically substituted with the equivalent WAL `Delta` lookup since the newly created resource is not yet committed at this stage. 
+
+Note that if an attribute is deleted / cleared during a request, it will **not** appear in the `Delta` lookup. Hence using `Delta` lookup it will not be possible to differentiate deleted attribute in a request and existing attribute with no value in the target. If there is a need to know if the attribute is deleted, perform a `ParametersContain([//Request/RequestParameter], "<AttributeName>")` check.
 
 #### Examples
 * `[//Delta/DisplayName]`
@@ -131,7 +135,10 @@ The `Request` lookup is used to access the attributes of the current request.
 
 #### Remarks
 
-The WAL extends the `Request` lookup by supporting any attribute on the current request, not just the `CreatedTime`. The deep resolution against the multi-valued references is also supported. To access the attributes populated / modified on the Target of the request, use `[//Request/RequestParameter]` in conjunction with `Parameter*` functions.
+The WAL extends the `Request` lookup by supporting any attribute on the current request (i.e. those that are defined in Request resource schema), not just the `CreatedTime`. The deep resolution against the multi-valued references is also supported. 
+
+It should be noted that most fields populated / modified by submitting a request are not part of the Request resource schema. They are part of the schema of the Target resource (and  hence accessible via `Target`, `Delta`, etc. lookups). In the scenarios where you want to check if any Target attributes are populated / deleted via the submission of current request, use `[//Request/RequestParameter]` in conjunction with `Parameter*` WAL functions. e.g. if an attribute is deleted / cleared during a request, it will **not** appear in the `Delta` lookup. Hence using `Delta` lookup it will not be possible to differentiate a deleted attribute in a request and an existing attribute with no value in the target. If there is a need to know if the  request has deleted an attribute, perform a `ParametersContain([//Request/RequestParameter], "<AttributeName>")` check.
+
 
 #### Examples
 
@@ -186,7 +193,11 @@ The `Target` lookup is used to access the attributes of the resource that is cur
 
 #### Remarks
 
-The WAL extends the `Target` lookup by supporting create requests, not just update or delete requests. The deep resolution against the multi-valued references is also supported.
+The WAL extends the `Target` lookup by supporting create requests, not just update or delete requests. 
+
+In an AuthZ workflow that is triggered on the creation request of a resource, a WAL `Target` lookup is automatically substituted with the equivalent WAL `Delta` lookup since the newly created resource is not yet committed at this stage. 
+
+The deep resolution against the multi-valued references is also supported.
 
 #### Examples
 * `[//Target]`
