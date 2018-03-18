@@ -20,6 +20,8 @@ To use this function, first define a [Connection String](https://msdn.microsoft.
   </connectionStrings>
 </configuration>
 ```
+If the connection strings contain SQL User's password, it is highly recommended that you do not leave them unencrypted. The connection strings section can be encrypted using the helper script `EncryptConnectionString.ps1` included in the project source code.
+
 The parameter names must start with an "@".
 
 If the optional direction parameter is omitted, the direction is assumed to be "Input". Possible values for the parameter direction are "Input", "Output", "InputOutput" and "ReturnValue".

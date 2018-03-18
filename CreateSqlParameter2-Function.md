@@ -21,6 +21,7 @@ To use this function, first define a [Connection String](https://msdn.microsoft.
   </connectionStrings>
 </configuration>
 ```
+If the connection strings contain SQL User's password, it is highly recommended that you do not leave them unencrypted. The connection strings section can be encrypted using the helper script `EncryptConnectionString.ps1` included in the project source code.
 
 The parameter names must start with an "@".
 
