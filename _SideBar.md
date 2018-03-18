@@ -1,5 +1,6 @@
 # MIM WAL Docs
 * [Home][Home]
+* [Download Latest Release][Releases]
 * [Build and Deployment][Deployment]
 * [Related Projects][RelatedProjects]
 * [Activities][Activities]
@@ -76,3 +77,4 @@
 [ExternalWALExamples]: https://github.com/Microsoft/MIMWAL/wiki/WAL-On-Web
 [CommonConfigurationErrors]: https://github.com/Microsoft/MIMWAL/wiki/Common-Configuration-Errors
 [RelatedProjects]: https://github.com/Microsoft/MIMWAL/wiki/Related-Projects
+[Releases]: https://github.com/Microsoft/MIMWAL/releases

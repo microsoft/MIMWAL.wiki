@@ -14,6 +14,7 @@ Function|Description|
 [ConcatenateMultivaluedString][ConcatenateMultivaluedStringFunction]|Concatenates the values in a multi-valued string.|
 [Contains][ContainsFunction]|Returns a Boolean value indicating whether the value exists in the list of values. Comparisons for strings are performed without case sensitivity.|
 [ConvertFromBase64][ConvertFromBase64Function]|Converts a base64 string to a byte array.|
+[ConvertNumberToList][ConvertNumberToListFunction]|Converts a number to a list of numbers starting from 1 to the specified input number.|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
 [ConvertSIDToString][ConvertSIDToStringFunction]|Converts a byte array containing a security identifier to a string.|
 [ConvertStringToGUID][ConvertStringToGUIDFunction] / [ConvertToGUID][ConvertStringToGUIDFunction]|Converts the string representation of a GUID to a binary representation of the GUID.|
 [ConvertToBase64][ConvertToBase64Function]|Converts a byte array to a base64 encoded string.|
@@ -32,6 +33,7 @@ Function|Description|
 [DateTimeNow][DateTimeNowFunction]|Returns the current date/time in UTC.|
 [DateTimeSubtract][DateTimeSubtractFunction]|Returns the timespan between the two dates.|
 [DateTimeToFileTimeUTC][DateTimeToFileTimeUTCFunction]|Converts a date in the Windows file time format.|
+[Divide][DivideFunction]|Divides the first integer number by the second integer number and returns the integer quotient of the division.|
 [Eq][EqFunction]|Determines the equivalence between two objects or values and returns true if they are equal.|
 [EscapeDNComponent][EscapeDNComponentFunction]|Escapes the DN component of a distinguished name specified in LDAP format.|
 [EvaluateExpression][EvaluateExpressionFunction]|Evaluates the specified expression. The caller activity must read the all lookups used in the expression separately.|
@@ -52,6 +54,8 @@ Function|Description|
 [LowerCase][LowerCaseFunction]|Converts all characters in a string to the lower case based on current culture.|
 [LTrim][LTrimFunction]|Removes leading white spaces or specified characters from a string.|
 [Mid][MidFunction]|Returns a specified number of characters from a specified position in a string.|
+[Mod][ModFunction]|Divides the first integer number by the second integer number and returns the remainder of the division.|
+[Multiply][MultiplyFunction]|Multiplies two numbers|  
 [NormalizeString][NormalizeStringFunction]|Normalizes the first string, first by replacing the character substitutions specified in the second string and then removing all diacritics using the .NET string normalization function.|
 [Not][NotFunction]|Flips the Boolean value of the supplied condition.|
 [Null][NullFunction]|Returns a null value. Typically used in Update Resources activity with the "Allow Null" checkbox to clear the value of an attribute.|
@@ -97,6 +101,7 @@ Function|Description|
 [ConcatenateMultivaluedStringFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConcatenateMultivaluedString-Function
 [ContainsFunction]: https://github.com/Microsoft/MIMWAL/wiki/Contains-Function
 [ConvertFromBase64Function]: https://github.com/Microsoft/MIMWAL/wiki/ConvertFromBase64-Function
+[ConvertNumberToListFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertNumberToList-Function
 [ConvertSIDToStringFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertSIDToString-Function
 [ConvertStringToGUIDFunction]: https://github.com/Microsoft/MIMWAL/wiki/ConvertStringToGUID-Function
 [ConvertToBase64Function]: https://github.com/Microsoft/MIMWAL/wiki/ConvertToBase64-Function
@@ -115,6 +120,7 @@ Function|Description|
 [DateTimeNowFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeNow-Function
 [DateTimeSubtractFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeSubtract-Function
 [DateTimeToFileTimeUTCFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeToFileTimeUTC-Function
+[DivideFunction]: https://github.com/Microsoft/MIMWAL/wiki/Divide-Function
 [EqFunction]: https://github.com/Microsoft/MIMWAL/wiki/Eq-Function
 [EscapeDNComponentFunction]: https://github.com/Microsoft/MIMWAL/wiki/EscapeDNComponent-Function
 [EvaluateExpressionFunction]: https://github.com/Microsoft/MIMWAL/wiki/EvaluateExpression-Function
@@ -135,6 +141,8 @@ Function|Description|
 [LowerCaseFunction]: https://github.com/Microsoft/MIMWAL/wiki/LowerCase-Function
 [LTrimFunction]: https://github.com/Microsoft/MIMWAL/wiki/LTrim-Function
 [MidFunction]: https://github.com/Microsoft/MIMWAL/wiki/Mid-Function
+[ModFunction]: https://github.com/Microsoft/MIMWAL/wiki/Mod-Function
+[MultiplyFunction]: https://github.com/Microsoft/MIMWAL/wiki/Multiply-Function
 [NormalizeStringFunction]: https://github.com/Microsoft/MIMWAL/wiki/NormalizeString-Function
 [NotFunction]: https://github.com/Microsoft/MIMWAL/wiki/Not-Function
 [NullFunction]: https://github.com/Microsoft/MIMWAL/wiki/Null-Function
