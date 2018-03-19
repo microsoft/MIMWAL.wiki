@@ -114,7 +114,8 @@ All MIM/FIM workflows run in a .NET Framework 3.5 runtime. This is a product lim
 
 ```PowerShell
 <#
-This script uses PowerShell.exe to execute ActiveDirectory PowerShell 3.0 cmdlets
+This script uses PowerShell.exe to execute ActiveDirectory PowerShell 3.0 cmdlets.
+By default the script runs under the context of FIMService service account and hence will fail if the service account does not have appropriate rights in AD.
 #>
 
 param
@@ -165,7 +166,7 @@ function InvokeImmediateTermination
         
     if ([string]::IsNullOrEmpty($statusLine))
     {
-        throw $((Get-Content $stdOutFile) -join "`r`n")
+        throw $((Get-Content $stdOutFile) -join "`r`n")	# Communicate error back the parent workflow to abort the workflow
     }
     else
     {
@@ -183,11 +184,12 @@ InvokeImmediateTermination
 ```PowerShell
 <#
 This script uses Remote PowerShell to execute ActiveDirectory PowerShell 3.0 cmdlets
-This script needs Remote PowerShell enabled on each FIMService server.
+This script needs Remote PowerShell enabled on each FIMService server. By default, on Windows Server 2012,this is enabled.
 It also needs FIMService service account permissions to execute remote commands.
-This can be configured using
+These two pre-reqs can be configured using:
 	1. Enable-PSRemoting -Force
 	2. Set-PSSessionConfiguration -Name Microsoft.PowerShell -ShowSecurityDescriptorUI
+By default the script runs under the context of FIMService service account and hence will fail if the service account does not have appropriate rights in AD.
 #>
 
 param
@@ -198,7 +200,7 @@ param
 function InvokeImmediateTermination
 {
     # Any errors during execution of the script or the script block are bubbled up automatically.
-    # Comment out -ComputerName parameter when running interactively
+    # COMMENT OUT -ComputerName parameter when running the interactively in PowerShell ISE.
 	Invoke-Command -ScriptBlock {
             param($AccountName)
 
@@ -209,6 +211,11 @@ function InvokeImmediateTermination
 
             Set-ADUser -Identity $AccountName -Enabled:$false
         } -ArgumentList $AccountName -ComputerName localhost
+
+    if ($Error)
+    {
+        throw $Error	# Communicate error back the parent workflow to abort the workflow
+    }
 }
 
 InvokeImmediateTermination
