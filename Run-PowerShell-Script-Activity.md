@@ -115,7 +115,11 @@ All MIM/FIM workflows run in a .NET Framework 3.5 runtime. This is a product lim
 ```PowerShell
 <#
 This script uses PowerShell.exe to execute ActiveDirectory PowerShell 3.0 cmdlets.
-By default the script runs under the context of FIMService service account and hence will fail if the service account does not have appropriate rights in AD.
+By default the script runs under the context of FIMService service account.
+Hence the script will fail if the service account does not have appropriate rights in AD.
+
+!!NOTE!! For brevity, this script is not instrumented. For a production quality script, please instrument 
+the code as demonstrated in the sample script RunPSLoggingSample.ps1 that is part of the MIMWAL source code.
 #>
 
 param
@@ -143,7 +147,8 @@ function InvokeImmediateTermination
         }
         else
         {
-	     # Can't easily use stdErrFile as it comes as CLIXML and includes Warning/Verbose/Debug streams as well. So we'll simply use stdOutFile
+	     # Can't easily use stdErrFile as it comes as CLIXML and includes Warning/Verbose/Debug streams as well. 
+		 ## So we'll simply use stdOutFile
             `$Error
         }
     }
@@ -184,12 +189,17 @@ InvokeImmediateTermination
 ```PowerShell
 <#
 This script uses Remote PowerShell to execute ActiveDirectory PowerShell 3.0 cmdlets
-This script needs Remote PowerShell enabled on each FIMService server. By default, on Windows Server 2012,this is enabled.
+This script needs Remote PowerShell enabled on each FIMService server. 
+By default, on Windows Server 2012, Remote PowerShellis is enabled.
 It also needs FIMService service account permissions to execute remote commands.
 These two pre-reqs can be configured using:
 	1. Enable-PSRemoting -Force
 	2. Set-PSSessionConfiguration -Name Microsoft.PowerShell -ShowSecurityDescriptorUI
-By default the script runs under the context of FIMService service account and hence will fail if the service account does not have appropriate rights in AD.
+By default the script runs under the context of FIMService service account.
+Hence the script will fail if the service account does not have appropriate rights in AD.
+
+!!NOTE!! For brevity, this script is not instrumented. For a production quality script, please instrument 
+the code as demonstrated in the sample script RunPSLoggingSample.ps1 that is part of the MIMWAL source code.
 #>
 
 param
@@ -263,6 +273,9 @@ from the script to the PSH activity
 $DemoIndex = 1? return a Single Value (Activity Script Return Type = Single Value)
 $DemoIndex = 2? return an Array (Activity Script Return Type = Single Value)
 $DemoIndex = 3? return a Hashtable (Activity Script Return Type = Table of Values)
+
+!!NOTE!! For brevity, this script is not instrumented. For a production quality script, please instrument 
+the code as demonstrated in the sample script RunPSLoggingSample.ps1 that is part of the MIMWAL source code.
 #>
 
 param
