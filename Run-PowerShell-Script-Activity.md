@@ -118,8 +118,9 @@ This script uses PowerShell.exe to execute ActiveDirectory PowerShell 3.0 cmdlet
 By default the script runs under the context of FIMService service account.
 Hence the script will fail if the service account does not have appropriate rights in AD.
 
-!!NOTE!! For brevity, this script is not instrumented. For a production quality script, please instrument 
-the code as demonstrated in the sample script RunPSLoggingSample.ps1 that is part of the MIMWAL source code.
+!!NOTE!! For brevity, this script is not instrumented. For a production quality script, please 
+instrument the code as demonstrated in the sample script RunPSLoggingSample.ps1 
+that is part of the MIMWAL source code.
 #>
 
 param
@@ -147,8 +148,9 @@ function InvokeImmediateTermination
         }
         else
         {
-	     # Can't easily use stdErrFile as it comes as CLIXML and includes Warning/Verbose/Debug streams as well. 
-		 ## So we'll simply use stdOutFile
+	     # Can't easily use stdErrFile as it comes as CLIXML 
+		 # and includes Warning/Verbose/Debug streams as well. 
+		 # So we'll simply use stdOutFile
             `$Error
         }
     }
@@ -171,7 +173,8 @@ function InvokeImmediateTermination
         
     if ([string]::IsNullOrEmpty($statusLine))
     {
-        throw $((Get-Content $stdOutFile) -join "`r`n")	# Communicate error back the parent workflow to abort the workflow
+        # Communicate error back the parent workflow to abort the workflow
+        throw $((Get-Content $stdOutFile) -join "`r`n")	
     }
     else
     {
@@ -198,8 +201,9 @@ These two pre-reqs can be configured using:
 By default the script runs under the context of FIMService service account.
 Hence the script will fail if the service account does not have appropriate rights in AD.
 
-!!NOTE!! For brevity, this script is not instrumented. For a production quality script, please instrument 
-the code as demonstrated in the sample script RunPSLoggingSample.ps1 that is part of the MIMWAL source code.
+!!NOTE!! For brevity, this script is not instrumented. For a production quality script, please 
+instrument the code as demonstrated in the sample script RunPSLoggingSample.ps1 
+that is part of the MIMWAL source code.
 #>
 
 param
@@ -224,7 +228,8 @@ function InvokeImmediateTermination
 
     if ($Error)
     {
-        throw $Error	# Communicate error back the parent workflow to abort the workflow
+        # Communicate error back the parent workflow to abort the workflow
+        throw $Error
     }
 }
 
