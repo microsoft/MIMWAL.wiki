@@ -22,7 +22,7 @@ This setting is used in conjunction with the [Request Actor][RequestActor] confi
 
 ## Examples
 
-The following Update Resources activity submits an automated request to extend end-date for contractors by 6 months (which then triggers an authorization policy for seeking approval from manager):
+The following Update Resources activity submits an automated request to extend the end-date for contractors by 6 months that is subjected to a Manager Approval workflow. For an end-to-end implementation see [Automated Contractors End Date Extension with Approval](https://github.com/Microsoft/MIMWAL/wiki/Automated-Contractors-End-Date-Extension-with-Approval):
 
 <table>
     <tr>
