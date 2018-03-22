@@ -1,8 +1,8 @@
 ## Overview
 
-The **Apply Authorization Policy** configuration of a WAL activity allows the (child)requests generated due to the execution of the activity to be subjected to any authorization MPRs configured.
+The **Apply Authorization Policy** configuration of a WAL activity allows the (child) requests generated due to the execution of the activity to be subjected to any authorization MPRs configured.
 
-When this setting is set to true, the Create/Update/Delete request issued by the activity will be subject to applicable authorization policies. The applicable authorization policies will be dependent on the details of the request and the identity of the requester.
+By default, when a Create/Update/Delete request is made during the exectuion of a workflow, they are not subject to any authorization policies. When "Apply Authorization Policy" setting is set to true, the Create/Update/Delete request issued by the activity will be subject to any applicable AuthZ MPRs. The applicable AuthZ MPRs will be dependent on the details of the request and the identity of the requester as per the [Request Actor][RequestActor] configuration of the activity.
 
 ![Apply Authorization Policy](https://github.com/Microsoft/MIMWAL/wiki/images/AF-ApplyAuthorizationPolicy01.png)
 
@@ -18,7 +18,7 @@ When this setting is set to true, the WAL [Create Resource][CreateResourceActivi
 
 The ability to apply authorization policy to requests originating within workflows allows you to support scenarios where you need to take actions (create subsequent requests) based on the content of the originating request to which you wish authorization to apply. This is sometimes also called as *Request Splitting*.
 
-This setting is used in conjunction with the [Request Actor][RequestActor] configuration to to trigger the authorization MPRs. 
+This setting is typically used in conjunction with the [Request Actor][RequestActor] configuration to trigger the AuthZ MPRs. 
 
 ## Examples
 
