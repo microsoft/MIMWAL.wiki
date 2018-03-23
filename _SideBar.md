@@ -1,6 +1,7 @@
 # MIM WAL Docs
 * [Home][Home]
 * [Download Latest Release][Releases]
+* [MIMWAL TechNet Support Forum][TechNetForum]
 * [Build and Deployment][Deployment]
 * [Related Projects][RelatedProjects]
 * [Activities][Activities]
@@ -78,3 +79,4 @@
 [CommonConfigurationErrors]: https://github.com/Microsoft/MIMWAL/wiki/Common-Configuration-Errors
 [RelatedProjects]: https://github.com/Microsoft/MIMWAL/wiki/Related-Projects
 [Releases]: https://github.com/Microsoft/MIMWAL/releases
+[TechNetForum]: https://aka.ms/mimwal/forum
