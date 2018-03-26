@@ -24,4 +24,6 @@ If the first input parameter (condition) is null, it is treated as false.
 
 `IIF(Not(Eq(1,2)),true,false)`
 
+`IIF(Not(Eq(1,2)),"1 != 2","1 == 2")`
+
 
