@@ -21,5 +21,6 @@ If the first input parameter (condition) is null, it is treated as false.
 ### Examples
 
 `IIF(Eq([//Target/EmployeeType],"Contractor"),"OU=Vendors",[//WorkflowData/OrgOU])`
+`IIF(Not(Eq(1,2)),true,false)`
 
 
