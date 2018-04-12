@@ -5,8 +5,7 @@
 
 ### Description
 
-Returns a random number within the specified interval.
-
+Returns a random number within the specified interval. A random number greater than or equal to start and less than or equal to end is generated.
 
 ### Remarks
 
