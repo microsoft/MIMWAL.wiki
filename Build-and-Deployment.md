@@ -8,7 +8,7 @@ The following prerequisites are required ***only*** on the build / developer mac
 	* Visual Studio 2017 does not support .NET 3.5 Workflow projects and hence cannot be used to open and compile the MIMWAL solution.
 * [.NET Framework 3.5 SP1](http://go.microsoft.com/fwlink/?LinkId=129538) (if not installed as part of Visual Studio).
 * Copies of the following binaries referenced in the project:
-	* FIM build v[4.1.3496.0](https://support.microsoft.com/en-us/kb/2906832) (recommended)
+	* Following files from FIM build v4.1.3496.0
 		* [Microsoft.IdentityManagement.WebUI.Controls.dll](https://github.com/Microsoft/MIMWAL/blob/5ff16efc71b7a1fad8c88c8f1d8ad70e20923cdc/src/ReferencedAssemblies/4.1.3496.0/Microsoft.IdentityManagement.WebUI.Controls.dll)
 		* [Microsoft.IdentityManagement.WFExtensionInterfaces.dll](https://github.com/Microsoft/MIMWAL/blob/5ff16efc71b7a1fad8c88c8f1d8ad70e20923cdc/src/ReferencedAssemblies/4.1.3496.0/Microsoft.IdentityManagement.WFExtensionInterfaces.dll)
 		* [Microsoft.ResourceManagement.dll](https://github.com/Microsoft/MIMWAL/blob/5ff16efc71b7a1fad8c88c8f1d8ad70e20923cdc/src/ReferencedAssemblies/4.1.3496.0/Microsoft.ResourceManagement.dll)
