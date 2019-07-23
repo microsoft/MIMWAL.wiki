@@ -5,7 +5,7 @@
 The following prerequisites are required ***only*** on the build / developer machine: 
 
 * Visual Studio 2012, 2013 or 2015. Visual Studio 2015 Community is available for free [here](https://go.microsoft.com/fwlink/p/?LinkId=534599).
-	* Visual Studio 2017 does not support .NET 3.5 Workflow projects and hence cannot be used to open and compile the MIMWAL solution.
+	* Visual Studio 2017 and above does not support .NET 3.5 Workflow projects. However, if you must, you can compile the MIMWAL solution using Visual Studio 2017 and later as mentioned in the [Issue #77](https://github.com/microsoft/MIMWAL/issues/77).
 * [.NET Framework 3.5 SP1](http://go.microsoft.com/fwlink/?LinkId=129538) (if not installed as part of Visual Studio).
 * Copies of the following binaries referenced in the project:
 	* Following files from FIM build v4.1.3496.0
