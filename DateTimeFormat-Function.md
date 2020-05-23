@@ -1,6 +1,6 @@
 ### Syntax
 
-`string DateTimeFormat(date:datetime, format:string)`
+`string DateTimeFormat(date:datetime, format:string [, culture:name])`
 
 
 ### Description
@@ -21,6 +21,8 @@ If the second input parameter (format string) is null, an exception is thrown. I
 ### Examples
 
 `DateTimeFormat(DateTimeNow(),"dd/MM/yyyy HH:mm:ss.ffff")`
+
+`DateTimeFormat(DateTimeNow(),"dd/MM/yyyy HH:mm:ss.ffff", "es-ES")`
 
 or if you want just a date in a normal format: `DateTimeFormat([//Target/EmployeeEndDate],"yyyy-MM-dd")` - you can store it in `//WorkflowData` and later use it inside a notification template.
 
