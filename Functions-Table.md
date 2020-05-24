@@ -25,6 +25,7 @@ Function|Description|
 [Count][CountFunction]|Returns the number of entries in a list. If an object is passed (single string or resource ID, for example), the count will be 1. If a null value is supplied, the count will be 0.|
 [CreateSqlParameter][CreateSqlParameterFunction]|Creates a `SqlParameter` or `OdbcParameter` or `DbParameter` object.|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
 [CreateSqlParameter2][CreateSqlParameter2Function]|Creates a `SqlParameter` or `OdbcParameter` or `DbParameter` object.|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+[CR][CRFunction]|Generates a Carriage Return.|
 [CRLF][CRLFFunction]|Generates a Carriage Return/Line Feed.|
 [DateTimeAdd][DateTimeAddFunction]|Adds (or Subtracts) a timespan to/from the supplied date/time.|
 [DateTimeFormat][DateTimeFormatFunction]|Formats the value of the first DateTime parameter in the format specified in the second string parameter.|
@@ -33,17 +34,19 @@ Function|Description|
 [DateTimeNow][DateTimeNowFunction]|Returns the current date/time in UTC.|
 [DateTimeSubtract][DateTimeSubtractFunction]|Returns the timespan between the two dates.|
 [DateTimeToFileTimeUTC][DateTimeToFileTimeUTCFunction]|Converts a date in the Windows file time format.|
+[DateTimeUtcToLocalTime][DateTimeUtcToLocalTimeFunction]|Convert a date to the local time or specified time zone.|
 [Divide][DivideFunction]|Divides the first integer number by the second integer number and returns the integer quotient of the division.|
 [Eq][EqFunction]|Determines the equivalence between two objects or values and returns true if they are equal.|
 [EscapeDNComponent][EscapeDNComponentFunction]|Escapes the DN component of a distinguished name specified in LDAP format.|
 [EvaluateExpression][EvaluateExpressionFunction]|Evaluates the specified expression. The caller activity must read the all lookups used in the expression separately.|
-[ExecuteSqlScalar][ExecuteSqlScalarFunction]|Executes a SQL stored procedure or a SQL query against a SQL Server database or an ODBC data source.|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
 [ExecuteSqlNonQuery][ExecuteSqlNonQueryFunction]|Executes a SQL stored procedure or insert, update, delete statements against a SQL database or an ODBC data source.|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+[ExecuteSqlScalar][ExecuteSqlScalarFunction]|Executes a SQL stored procedure or a SQL query against a SQL Server database or an ODBC data source.|                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
 [First][FirstFunction]|Returns the first value in a list.|
-[GenerateRandomPassword][GenerateRandomPasswordFunction]|Generates an alphanumeric password of the specified length.|
 [FormatMultivaluedList][FormatMultivaluedListFunction]|Formats the multivalued list as per the specified format string.|
+[GenerateRandomPassword][GenerateRandomPasswordFunction]|Generates an alphanumeric password of the specified length.|
 [GreaterThan][GreaterThanFunction]|Returns a Boolean value indicating whether the first integer is greater than the second.|
 [IIF][IIFFunction]|Returns the second or third parameter based on the evaluation of the condition specified as first parameter.|
+[IndexByValue][IndexByValueFunction]|Returns the zero-based index of the specified value in the input list.|
 [InsertValues][InsertValuesFunction]|Inserts the specified values in the target list. Typically used inconjuction with the Update Resources / Create Resource activity to specify that a value or list of values should be inserted into a multivalued target attribute.|
 [IsPresent][IsPresentFunction]|Returns false if the supplied value is null. Returns true if it is not.|
 [Last][LastFunction]|Returns the last value in a list.|
@@ -112,6 +115,7 @@ Function|Description|
 [CountFunction]: https://github.com/Microsoft/MIMWAL/wiki/Count-Function
 [CreateSqlParameterFunction]: https://github.com/Microsoft/MIMWAL/wiki/CreateSqlParameter-Function
 [CreateSqlParameter2Function]: https://github.com/Microsoft/MIMWAL/wiki/CreateSqlParameter2-Function
+[CRFunction]: https://github.com/Microsoft/MIMWAL/wiki/CR-Function
 [CRLFFunction]: https://github.com/Microsoft/MIMWAL/wiki/CRLF-Function
 [DateTimeAddFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeAdd-Function
 [DateTimeFormatFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeFormat-Function
@@ -120,17 +124,19 @@ Function|Description|
 [DateTimeNowFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeNow-Function
 [DateTimeSubtractFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeSubtract-Function
 [DateTimeToFileTimeUTCFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeToFileTimeUTC-Function
+[DateTimeUtcToLocalTimeFunction]: https://github.com/Microsoft/MIMWAL/wiki/DateTimeUtcToLocalTime-Function
 [DivideFunction]: https://github.com/Microsoft/MIMWAL/wiki/Divide-Function
 [EqFunction]: https://github.com/Microsoft/MIMWAL/wiki/Eq-Function
 [EscapeDNComponentFunction]: https://github.com/Microsoft/MIMWAL/wiki/EscapeDNComponent-Function
 [EvaluateExpressionFunction]: https://github.com/Microsoft/MIMWAL/wiki/EvaluateExpression-Function
-[ExecuteSqlScalarFunction]: https://github.com/Microsoft/MIMWAL/wiki/ExecuteSqlScalar-Function
 [ExecuteSqlNonQueryFunction]: https://github.com/Microsoft/MIMWAL/wiki/ExecuteSqlNonQuery-Function
+[ExecuteSqlScalarFunction]: https://github.com/Microsoft/MIMWAL/wiki/ExecuteSqlScalar-Function
 [FirstFunction]: https://github.com/Microsoft/MIMWAL/wiki/First-Function
 [FormatMultivaluedListFunction]: https://github.com/Microsoft/MIMWAL/wiki/FormatMultivaluedList-Function
 [GenerateRandomPasswordFunction]: https://github.com/Microsoft/MIMWAL/wiki/GenerateRandomPassword-Function
 [GreaterThanFunction]: https://github.com/Microsoft/MIMWAL/wiki/GreaterThan-Function
 [IIFFunction]: https://github.com/Microsoft/MIMWAL/wiki/IIF-Function
+[IndexByValueFunction]: https://github.com/Microsoft/MIMWAL/wiki/IndexByValue-Function
 [InsertValuesFunction]: https://github.com/Microsoft/MIMWAL/wiki/InsertValues-Function
 [IsPresentFunction]: https://github.com/Microsoft/MIMWAL/wiki/IsPresent-Function
 [LastFunction]: https://github.com/Microsoft/MIMWAL/wiki/Last-Function
