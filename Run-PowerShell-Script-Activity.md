@@ -18,11 +18,11 @@ Optional. The condition which must be satisfied for execution of this activity's
 
 ##### PowerShell Script User
 
-Optional.The username of the user account to use while constructing a PowerShell Credential object to pass the script. The credential object is passed as a  $Credential session variable to the script. The username must be in the Domain\UserName format if "Impersonate PowerShell User" setting is selected. 
+Optional. The username of the user account to use while constructing a PowerShell Credential object to pass the script. The credential object is passed as a  $Credential session variable to the script. The username must be in the Domain\UserName or UPN format if "Impersonate PowerShell User" setting is selected. As of build 2.20.0523.0, use of a WAL expression is supported.
 
 ##### PowerShell Script User Password
 
-Required when "PowerShell Script User" is specified. The password of the user account to use while constructing a PowerShell Credential objects to pass the script. The password value specified is an encrypted value using a certificate, DPAPI or RSA Machine Keys. Using a self-signed certificate is recommended due to ease of deployment. Please see `EncryptedData.ps1` in the "SolutionOutput" folder that demonstrates how the password can be encrypted in the RunPowerShellScript Activity.
+Required when "PowerShell Script User" is specified. The password of the user account to use while constructing a PowerShell Credential objects to pass the script. The password value specified is an encrypted value using a certificate, DPAPI or RSA Machine Keys. Using a self-signed certificate is recommended due to ease of deployment. Please see `EncryptedData.ps1` in the "SolutionOutput" folder that demonstrates how the password can be encrypted in the RunPowerShellScript Activity. As of build 2.20.0523.0, use of a WAL expression is supported.
  
 
 ##### Impersonate PowerShell User
