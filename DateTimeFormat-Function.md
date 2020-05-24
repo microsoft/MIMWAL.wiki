@@ -1,6 +1,6 @@
 ### Syntax
 
-`string DateTimeFormat(date:datetime, format:string [, culture:name])`
+`string DateTimeFormat(date:datetime, format:string [, cultureName:string])`
 
 
 ### Description
@@ -10,7 +10,7 @@ Formats the value of the first DateTime parameter in the format specified in the
 
 ### Remarks
 
-If the second input parameter (format string) is null, an exception is thrown. If the first input parameter (date) is null, a null value is returned.
+If the second input parameter (format string) is null, an exception is thrown. If the first input parameter (date) is null, a null value is returned. If the third option input parameter (cultureName string) is not null and is not a valid culture name, an exception is thrown.
 
 
 ### Supported Version
