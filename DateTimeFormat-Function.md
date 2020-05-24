@@ -5,7 +5,7 @@
 
 ### Description
 
-Formats the value of the first DateTime parameter in the format specified in the second string parameter.
+Formats the value of the first DateTime parameter in the format specified in the second string parameter. If the optional cultureName parameter is not specified, the date is formatted in Invariant culture.
 
 
 ### Remarks
