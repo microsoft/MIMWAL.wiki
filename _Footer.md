@@ -3,4 +3,4 @@
 * MIMWAL Documentation Wiki - [http://aka.ms/MIMWAL/Wiki](http://aka.ms/MIMWAL/Wiki)
 * MIMWAL FAQ - [http://aka.ms/mimwal/faq](http://aka.ms/mimwal/faq)
 * MIMWAL GitHub Code Repo - [http://aka.ms/MIMWAL/Repo](http://aka.ms/MIMWAL/Repo)
-* MIMWAL TechNet Q&A Forum - [http://aka.ms/MIMWAL/Forum](http://aka.ms/MIMWAL/Forum)
+* MIMWAL TechNet Q&A Forum (Now Read-only) - [http://aka.ms/MIMWAL/Forum](http://aka.ms/MIMWAL/Forum)
