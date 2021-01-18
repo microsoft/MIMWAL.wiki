@@ -52,6 +52,7 @@ The following are the prerequisites for the deployment of the compiled WAL assem
 		* Microsoft.IdentityManagement.WFExtensionInterfaces.dll
 		* Microsoft.ResourceManagement.dll
 		* Microsoft.ResourceManagement.WorkflowContract.dll
+	> **Important**. Make sure you have UNBLOCKed all these referenced assemblies by right-clicking on the file and in the properties dialogue clicking the ‘UNBLOCK’ button. Otherwise the compilation will fail.
 
 * Replace the **WAL.snk** file **with your own** strong name key. It is recommended that you keep the filename same as WAL.snk so as to avoid making any changes to the solution / project settings. To generate your own strong name key, you can use the sn.exe –k command from the "src\Scripts" folder with output file path specified as ..\WAL.snk: ``sn.exe -k ..\WAL.snk``.
 	> **WARNING**. If you have already deployed a previous version of WAL in production, it is strongly recommended that you do not generate a new strong name key file, but instead reuse the existing one.
