@@ -20,7 +20,7 @@ This Activity Execution Condition can be any WAL function expression resolving t
 
 ## Implementation Guidance
 
-It should be noted that the processing of a WAL activity happens in the order hinted by the UI elements. Hence those activities that are configured to use [Query Resources][QueryResources] capability, will execute the configured queries first regardless of activity's execution condition and so care must be taken to ensure that the query expressions configured result in a well-formed [XPath Search Filter][XPathSearchFilter] dialect syntax under all data conditions. Since the queries are executed before Activity Execution Condition is evaluated, the query results are available for evaluation in the Activity Execution Condition itself, if required.
+It should be noted that the processing of a WAL activity happens in the order hinted by the UI elements. Hence those activities that are configured to use [Query Resources][QueryResources] capability, will execute the configured queries first regardless of activity's execution condition and so care must be taken to ensure that the query expressions configured result in a well-formed [XPath Search Filter][XPathSearchFilter] dialect syntax under all data conditions. Since the queries are executed before Activity Execution Condition is evaluated, the query results are available for evaluation in the Activity Execution Condition itself, if required. A great example that demonstrates this guidance to skip processing deleted resource correctly is mentioned in [MIMWAL Issue #102](https://github.com/microsoft/MIMWAL/issues/102)
 
 ## Examples
 
@@ -32,6 +32,10 @@ It should be noted that the processing of a WAL activity happens in the order hi
         <td>Not(Eq([//Requestor], [//Target/Manager]))</td>
     </tr>
 </table>
+
+### Execute the activity only for resources that are not deleted
+
+Please see **[MIMWAL Issue #102](https://github.com/microsoft/MIMWAL/issues/102)**
 
 
 [AddDelayActivity]: https://github.com/Microsoft/MIMWAL/wiki/Add-Delay-Activity
