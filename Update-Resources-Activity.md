@@ -102,7 +102,9 @@ An elegant solution to solve this issue is using [Variables][Variables], as depi
 
 To delete an existing target value, "Allow Null" check box must be checked.
 
-When the Target of an update definition is a collection of objects, e.g. a `[//Target/xDirectReports]` lookup, all objects will be updated with the result of the source value expression specified in that definition. 
+When the Target of an update definition is a collection of objects, e.g. a `[//Target/xDirectReports]` lookup, all objects will be updated with the result of the source value expression specified in that definition.
+
+If you have an action workflow that is triggered on the deletion of a resource, care must be taken not to access any attributes of the deleted resource. For a detailed implementation guidance please check [MIMWAL Issue #102](https://github.com/microsoft/MIMWAL/issues/102). 
 
 Do not use this activity simply to do the job that could be done with coding classic management agent rules extensions. Running workflows to do attribute transformations is orders of magnitude slower than executing rules extensions code.
 
