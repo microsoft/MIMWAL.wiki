@@ -33,7 +33,7 @@ As of build v2.16.0130.0, WAL supports defining a "collection" of queries as a s
     </tr>
 </table>
 
-Since the queries get executed before the [Activity Execution Condition][AEC] is evaluated, care must be taken to ensure that query expressions result in a well-formed FIM XPath filter dialect syntax under all data conditions.  
+Since the queries get executed before the [Activity Execution Condition][AEC] is evaluated, care must be taken to ensure that query expressions result in a well-formed FIM XPath filter dialect syntax under all data conditions. A great example that demonstrates this guidance is mentioned in [MIMWAL Issue #102](https://github.com/microsoft/MIMWAL/issues/102)
 
 ## Examples
 
